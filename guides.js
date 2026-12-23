@@ -1,0 +1,16 @@
+// Small helpers for the guides: the eyes follow the pointer, and letters can be copied.
+{
+  const face = document.getElementById("face"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (face && !calm) {
+    const pupils = [...face.querySelectorAll(".pupil")];
+    const look = (x, y) => { const r = face.getBoundingClientRect(), dx = x - r.left - r.width / 2, dy = y - r.top - r.height * .13, far = Math.max(1, Math.hypot(dx, dy) / 160) * 160; for (const p of pupils) p.style.transform = `translate(${dx / far * 44}px, ${dy / far * 44}px)`; };
+    addEventListener("pointermove", e => look(e.clientX, e.clientY), { passive: true });
+    addEventListener("touchmove", e => look(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  }
+  for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
+    const box = b.closest(".letter"), text = box.querySelector("figcaption").textContent + "\n\n" + box.querySelector(".text").textContent, was = b.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents(box.querySelector(".text")); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected. Press copy"; }
+    setTimeout(() => { b.textContent = was; }, 2400);
+  });
+}

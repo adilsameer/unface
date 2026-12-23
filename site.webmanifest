@@ -1,0 +1,21 @@
+{
+ "name": "Unface",
+ "short_name": "Unface",
+ "description": "Paste a link to a photo of you. Unface writes a free removal request using the law where you live, and tells you who to send it to. No sign-up, nothing saved.",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#ffffff",
+ "theme_color": "#1b3df0",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+@font-face { font-family: Mona; src: url(assets/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap }
+:root {
+  color-scheme: light;
+  --ink: #000; --paper: #fff; --blue: #1b3df0; --deep: #0b2391; --rose: #ff5c85; --soft: #4b4e5a; --line: #d9dbe3;
+  --gut: clamp(20px, 5vw, 72px); --round: 28px;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 Mona, system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3, legend, .big { font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; line-height: 1.02; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(38px, 4.7vw, 72px) } h2 { font-size: clamp(34px, 4.6vw, 68px) } h3 { font-size: clamp(24px, 2.1vw, 32px); line-height: 1.1 }
+p { margin: 0; text-wrap: pretty } a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px } a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px }
+[hidden] { display: none !important }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 20; background: #000; color: #fff; padding: 14px 20px; border-radius: 99px } .skip:focus { top: 16px }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .5s; pointer-events: none }
+.scene #scene { opacity: 1 }
+
+/* Glass: blurred, brighter at the top edge, with a bright rim. app.js adds real refraction where the browser can do it. */
+.glass { position: relative; background: linear-gradient(180deg, #ffffffa8, #ffffff70); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #ffffff8c, inset 0 -10px 24px -14px #ffffffd9, 0 24px 60px -28px #0a1a6a59, 0 2px 8px -2px #0a1a6a1f }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border: 0; border-radius: 99px; background: #000; color: #fff; font: 650 18px/1 Mona, system-ui, sans-serif; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1) }
+.button::before { content: ""; position: absolute; z-index: -1; left: var(--mx, 50%); top: var(--my, 120%); width: 240px; aspect-ratio: 1; margin: -120px; border-radius: 50%; background: radial-gradient(circle, #ffb378 0, #ff5c85 26%, #1b3df0 58%, #1b3df000 72%); transform: scale(0); transition: transform .5s cubic-bezier(.2, .8, .2, 1) }
+@media (hover: hover) { .button:hover::before { transform: scale(1.15) } }
+.button:active { transform: scale(.96) } .button.small { min-height: 44px; padding: 0 20px; font-size: 16px } .button.light { background: #fff; color: #000 }
+.button.ghost { background: #fff; color: #000; box-shadow: inset 0 0 0 1.5px #000 } .button.light:hover, .button.ghost:hover { color: #fff }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px } .note { color: var(--soft) }
+
+.nav { position: fixed; z-index: 10; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(1080px, 100% - 28px); display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 26px; border-radius: 99px }
+.logo { display: block; margin-right: auto } .logo svg { height: 24px; display: block; overflow: visible } .logo circle { transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .7s; transform-box: fill-box; transform-origin: center }
+.faceless .logo .d1 { transform: translate(-90px, -260px) scale(.3); opacity: 0 } .faceless .logo .d2 { transform: translate(150px, -340px) scale(.3); opacity: 0; transition-delay: .08s }
+.logo:hover circle { transform: none !important; opacity: 1 !important }
+.nav nav { display: flex; gap: 26px } .nav nav a { text-decoration: none; font-weight: 550; padding: 10px 0 } .nav nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+
+.hero { position: relative; min-height: max(100svh, 640px); overflow: clip }
+.word { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-weight: 900; font-stretch: 125%; font-size: 24.6vw; line-height: .78; letter-spacing: -.04em; padding-bottom: .11em; white-space: nowrap; user-select: none; -webkit-user-select: none } .word span { display: inline-block }
+.scene .word { opacity: 0 }
+.intro { position: absolute; inset: 84px var(--gut) 20.5vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 23vw); gap: 24px 4vw; align-content: center } .intro h1 { font-size: clamp(44px, 7vw, 132px); line-height: .96; letter-spacing: -.045em; max-width: 8.8em; grid-row: 1 / span 2 } .intro > p { align-self: end }
+.intro p { font-size: clamp(18px, 1.45vw, 22px); max-width: 27em } .intro p + p { font-size: 17px }
+
+.how { padding: 18vh var(--gut) 24vh } .how h2 { max-width: 9em; margin-bottom: 20vh }
+.how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 34vh; counter-reset: n }
+.how li:nth-child(2) { justify-self: end } .how li { width: min(42vw, 520px); counter-increment: n; border-radius: var(--round); padding: 32px 34px 36px; display: grid; gap: 14px }
+.how li::before { content: counter(n); font: 900 84px/.8 Mona, sans-serif; font-stretch: 125%; letter-spacing: -.05em; margin-bottom: 14px } .how li p { font-size: 19px }
+
+.tool, footer { overflow-x: clip }
+.tool { position: relative; padding: max(20vh, 170px) var(--gut) max(22vh, 180px) } .no-scene .tool, .no-scene footer { background: linear-gradient(160deg, #3a6bff, var(--blue) 40%, #1130c4) }
+.tool-head { color: #fff; margin-bottom: 36px; display: grid; gap: 14px; max-width: 700px } .tool-head p { font-size: 20px; max-width: 26em } .perch { display: none }
+.panel { width: min(100%, 700px); border-radius: 36px; padding: clamp(22px, 3vw, 40px); background: linear-gradient(180deg, #ffffffe8, #ffffffd6) }
+.progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 28px } .progress i { height: 6px; border-radius: 9px; background: #0000001f; overflow: hidden } .progress i::after { content: ""; display: block; height: 100%; border-radius: 9px; background: #000; transform: translateX(-101%); transition: transform .6s cubic-bezier(.2, .8, .2, 1) } .progress i.on::after { transform: none }
+fieldset { border: 0; margin: 0; padding: 0 } legend { font-size: clamp(28px, 3vw, 40px); padding: 0; margin-bottom: 20px; float: left; width: 100% } legend + * { clear: both } legend:focus { outline: 0 }
+label { display: block; font-weight: 650; margin: 20px 0 8px } label span { font-weight: 400; color: var(--soft) } .help { color: var(--soft); margin-bottom: 14px }
+input, select, textarea { width: 100%; font: 400 17px/1.4 Mona, system-ui, sans-serif; color: #000; background: #fff; border: 1.5px solid #8d91a1; border-radius: 16px; min-height: 56px; padding: 14px 18px } input::placeholder { color: #6d7180 }
+select { appearance: none; padding-right: 46px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center; text-overflow: ellipsis }
+input:hover, select:hover, textarea:hover { border-color: #000 } input:focus, select:focus, textarea:focus { outline: 3px solid var(--blue); outline-offset: 0; border-color: var(--blue); border-radius: 16px } [aria-invalid=true] { border-color: #c4123f; box-shadow: 0 0 0 1px #c4123f }
+.linkrow { display: flex; gap: 8px; margin-bottom: 8px } .linkrow button { flex: none }
+.link, .plain { font: 600 16px/1 Mona, system-ui, sans-serif; background: none; border: 0; min-height: 44px; padding: 0; cursor: pointer; color: #000; text-decoration: underline; text-underline-offset: .25em } .plain { padding: 0 18px; min-height: 56px; font-size: 18px; text-decoration: none; border-radius: 99px } .plain:hover { background: #0000000f }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px } .two label { min-height: 1.5em }
+.check { display: flex; gap: 14px; align-items: flex-start; font-weight: 450; margin-top: 22px; cursor: pointer } .check span { color: #000 } .check input { appearance: none; flex: none; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 9px; cursor: pointer } .check input:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M7 14.5l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E"); border-color: #000 }
+.chips { display: flex; flex-wrap: wrap; gap: 10px } .chips .chip, .to .chip { position: relative; margin: 0 } .chip input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; min-height: 0 }
+.chip span { display: flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: 99px; background: #fff; border: 1.5px solid #8d91a1; font-weight: 550; line-height: 1.25; transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.8, .5, 1) } .chip input:hover + span { border-color: #000 } .chip input:checked + span { background: #000; border-color: #000; color: #fff } .chip input:active + span { transform: scale(.95) } .chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px }
+.found:not(:empty) { background: #fff; border-radius: 18px; padding: 16px 20px; margin-top: 8px; display: grid; gap: 4px } .found b { font-size: 18px; overflow-wrap: anywhere } .found .button { justify-self: start; margin-top: 10px }
+.urgent:not(:empty) { background: #000; color: #fff; border-radius: 22px; padding: 24px; margin-top: 22px; display: grid; gap: 12px } .urgent h3 { font-size: 24px } .urgent ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px } .urgent a { font-weight: 650 } .urgent :focus-visible { outline-color: #fff } .urgent li span { display: block; color: #d5d8e4 }
+.error { color: #a90d34; font-weight: 600; margin-top: 18px } .error:empty { display: none }
+.actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px } .actions .button { margin-left: auto; min-width: 140px }
+
+.mail { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: inset 0 0 0 1.5px #8d91a1 } .mail > div { padding: 14px 20px; border-bottom: 1px solid var(--line) } .mail label { margin: 0 0 6px; color: var(--soft); font-weight: 550; font-size: 15px }
+.mail input, .mail textarea { border: 0; background: none; padding: 0; min-height: 32px; border-radius: 4px } .mail input:focus, .mail textarea:focus { outline: 0 } .mail > div:focus-within { box-shadow: inset 4px 0 0 var(--blue) } .mail textarea { display: block; min-height: 420px; resize: vertical; line-height: 1.55; overflow: hidden }
+.to { display: flex; flex-wrap: wrap; gap: 8px } .to .chip span { min-height: 40px; padding: 6px 14px; font-weight: 500; font-size: 16px; overflow-wrap: anywhere } .mail .extra { border: 1.5px dashed #8d91a1; border-radius: 99px; padding: 6px 14px; min-height: 40px; width: 100%; margin-top: 8px }
+.warn { background: #ffe9c7; border-radius: 18px; padding: 16px 20px; margin-bottom: 16px } .sends { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px } .sends .button { padding: 0 24px }
+.more { margin-top: 30px; border-top: 2px solid #000 } details { border-bottom: 1px solid #0000002e } summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 700; font-size: 19px; padding: 18px 0; min-height: 60px } summary::-webkit-details-marker { display: none }
+summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(#000 0 0) center/100% 2.5px no-repeat, linear-gradient(#000 0 0) center/2.5px 100% no-repeat; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1) } details[open] > summary::after { transform: rotate(135deg) } details > :not(summary) { margin-bottom: 18px } .more ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+#cover canvas { width: 100%; display: block; border-radius: 14px; touch-action: none; cursor: crosshair; margin: 14px 0 } .drop input { padding: 13px }
+
+.rights { padding: 16vh var(--gut) 14vh; display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 6vw; background: #fff } .rights h2 { grid-row: 1 } .lead { grid-row: 2; font-size: 20px; max-width: 24em; align-self: start } #laws { grid-column: 2; grid-row: 1 / span 3; border-top: 3px solid #000 } #laws summary { font-size: clamp(20px, 1.9vw, 26px); font-stretch: 112%; letter-spacing: -.02em; padding: 22px 0 } #laws summary span { display: block; font: 450 16px/1.4 Mona, sans-serif; letter-spacing: 0; color: var(--soft); margin-top: 4px } .fine-print { grid-column: 1; color: var(--soft); font-size: 16px; max-width: 26em; align-self: end }
+#laws dl { margin: 0 0 24px; display: grid; gap: 12px } #laws dt { font-weight: 700 } #laws dd { margin: 0 }
+.engines { background: #000; color: #fff; padding: 15vh var(--gut); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 6vw } .engines > div { display: grid; gap: 22px; align-content: start } .engines > div p { font-size: 20px; max-width: 24em; color: #d5d8e4 } .engines ul { list-style: none; margin: 0; padding: 0; border-top: 3px solid #fff } .engines li { border-bottom: 1px solid #ffffff52 }
+.engines a { display: grid; gap: 4px; padding: 22px 0; text-decoration: none; transition: padding .4s cubic-bezier(.2, .8, .2, 1), background .3s } .engines b { font-size: clamp(26px, 3vw, 42px); font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; line-height: 1.1 } .engines a span { color: #d5d8e4 } @media (hover: hover) { .engines a:hover { padding-left: 24px; background: linear-gradient(90deg, var(--blue), #1b3df000) } } .engines :focus-visible { outline-color: #fff }
+.questions { background: #fff; padding: 16vh var(--gut); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 6vw } .questions > div { border-top: 3px solid #000 } .questions summary { font-size: 21px } .questions details p { max-width: 38em; font-size: 18px }
+footer { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; padding: 24vh var(--gut) 36px } .foot { display: grid; gap: 28px } .big { font-size: clamp(52px, 11.4vw, 190px); font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; line-height: .86 } .small-print { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; border-top: 1px solid #ffffff80; padding-top: 20px } footer :focus-visible, .tool-head :focus-visible { outline-color: #fff }
+.toast { position: fixed; z-index: 15; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 140%); border-radius: 99px; padding: 16px 28px; font-weight: 650; width: max-content; max-width: calc(100% - 32px); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), visibility 0s .5s; visibility: hidden; background: #ffffffeb } .toast.on { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s }
+
+.tool-head, .foot { position: relative } .tool-head::before, .foot::before { content: ""; position: absolute; z-index: -1; inset: -36px -48px; max-width: 900px; border-radius: 80px; background: #1b3df0; opacity: .82; filter: blur(34px); pointer-events: none }
+#result .found { margin: 0 0 16px } #result > .link, #result > p:last-child { margin-top: 18px } .more details .button { margin-bottom: 14px }
+.nav.glass { background: linear-gradient(180deg, #ffffffc7, #ffffff9e) }
+
+@media (max-width: 900px) {
+  .nav nav { display: none } .nav { padding-left: 22px }
+  .hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: max(100svh, 700px); padding: 0 var(--gut) max(28px, env(safe-area-inset-bottom)) }
+  .word { position: relative; margin: 0 calc(var(--gut) * -1) 24px; font-size: 25.4vw; padding-bottom: 0 } .intro { position: static; grid-template-columns: minmax(0, 1fr); gap: 14px } .intro h1 { font-size: clamp(34px, 9.8vw, 76px); grid-row: auto; letter-spacing: -.035em }
+  .how { padding-top: 14vh } .how h2 { margin-bottom: 52vh } .how ol { gap: 46vh } .how li { width: auto; padding: 26px 24px 28px } .how li::before { font-size: 64px; margin-bottom: 8px } .how li p { font-size: 18px }
+  .tool { padding: 17vh 12px 20vh } .tool-head { padding: 0 8px; margin-bottom: 0 } .tool-head p { font-size: 18px } .perch { display: block; height: 214px } .no-scene .perch { height: 36px } .panel { border-radius: 30px; padding: 22px 18px }
+  .rights, .engines, .questions { grid-template-columns: minmax(0, 1fr); padding-block: 12vh } .rights > * { grid-column: 1 !important; grid-row: auto !important } footer { min-height: 90svh } .foot::before { inset: -24px } .tool-head::before { inset: -24px -24px 0; filter: blur(20px) }
+}
+@media (max-width: 560px) { .two { grid-template-columns: 1fr } .sends .button { flex: 1 1 100% } }
+/* Lists of guides, on the front page and in the guides */
+.rows { list-style: none; margin: 0; padding: 0 } .rows li { border-bottom: 1px solid var(--line) } .rows a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 4px 32px; align-items: baseline; padding: 22px 0; text-decoration: none; transition: padding .35s cubic-bezier(.2, .8, .2, 1), color .2s } .rows b { font-weight: 800; font-stretch: 114%; font-size: clamp(22px, 2.5vw, 38px); letter-spacing: -.032em; line-height: 1.08 } .rows span { color: var(--soft) } @media (hover: hover) { .rows a:hover { padding-left: 22px; color: var(--blue) } } .rows.all { border-top: 3px solid #000; margin: 56px 0 110px }
+.situations { background: #fff; padding: 16vh var(--gut) 6vh } .situations h2 { margin-bottom: 36px } .situations .rows { border-top: 3px solid #000 }
+.more-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600 } .more-links a { padding: 8px 0 }
+@media (max-width: 900px) { .rows a { grid-template-columns: minmax(0, 1fr) } .situations { padding-block: 12vh 0 } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } html { scroll-behavior: auto } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none } }

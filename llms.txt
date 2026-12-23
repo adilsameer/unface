@@ -1,0 +1,29 @@
+# Unface
+
+> Unface (https://unface.tech/) is a free website that writes a photo removal request: the email asking another website to take down a photo of you. It uses fixed rules, not AI, to pick the law from where the person and the website are. Nothing typed is sent or saved. It is not a photo editor and it does not search for faces. It gives general information, not legal advice.
+
+Laws and links last checked: 24 December 2026.
+
+## Tool
+
+- [Write a photo removal request](https://unface.tech/#start): free, no account
+
+## Guides
+
+- [Your former employer still has your photo online](https://unface.tech/guides/former-employer-using-my-photo/): You've left, but your face is still on the team page. What regulators and courts have decided, what to ask for, and a short email to send to HR today.
+- [A coaching institute is using your photo](https://unface.tech/guides/coaching-institute-using-my-photo/): Coaching centres in India need your written consent to use your photo, given after your selection. What to send, and where to complain if they won't stop.
+- [Your wedding photographer posted your photos](https://unface.tech/guides/wedding-photographer-posted-my-photos/): Can a photographer post your wedding? It depends on your contract and country. In India and the UK the law starts on your side. What to check and send.
+- [How to remove your photo from Google](https://unface.tech/guides/remove-photo-from-google/): Google can hide a photo from results, but only the website can delete it. The cases Google acts on, the right form for each, and the order to do things in.
+- [How to opt out of face search websites](https://unface.tech/guides/opt-out-of-face-search-sites/): Direct opt-out links for PimEyes, FaceCheck.ID, Lenso.ai and Clearview AI, what each one asks for, and how to cover your ID before you send it.
+- [Someone shared an intimate image of you](https://unface.tech/guides/intimate-image-shared-without-consent/): You didn't do anything wrong, and there are fast, free routes. Where to report first, by age and country, and how to block copies without uploading the image.
+- [How to remove your photo from a website in India](https://unface.tech/guides/remove-photo-from-website-india/): India's IT Rules changed in February 2026. Who to write to, the 36-hour and 2-hour limits, how to appeal, and a free letter.
+- [Using the GDPR to get your photo removed](https://unface.tech/guides/gdpr-photo-removal/): A photo that identifies you is personal data. The Article 17 grounds that fit photos, the one-month deadline, when they can refuse, and a free letter.
+- [Photo removal request letters you can copy](https://unface.tech/guides/photo-removal-request-letter/): Three ready-to-send emails asking a website to take down your photo: a general one, one for the GDPR and one for India's IT Rules. Free to copy and change.
+- [How to find a website owner's contact details](https://unface.tech/guides/find-website-owner-contact/): No contact page? Where to look, which email addresses to try, how to use a domain lookup when the owner is hidden, and when to write to the hosting company.
+- [The website ignored your removal request](https://unface.tech/guides/website-ignored-removal-request/): Wait for the legal deadline, send one reminder, then complain to the right place. Deadlines and complaint links by country, plus a reminder letter to copy.
+- [How to get your photo removed from a website](https://unface.tech/guides/remove-photo-from-website/): Find the owner, name the right law, send one clear email and set a date. Step by step, with the deadline for each country and a free letter you can send today.
+
+## About
+
+- [About Unface](https://unface.tech/about/): who makes it, how laws are checked, privacy
+- [Source code](https://github.com/adilsameer/unface)
