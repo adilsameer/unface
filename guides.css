@@ -16,3 +16,5 @@
 @media (max-width: 640px) { .answer { display: block; border-radius: 28px } .answer .face { width: 128px; margin: 34px 0 calc(-1 * clamp(26px, 4vw, 60px) - 1px) auto } .read table { font-size: 16px } .read thead { display: none } .read tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line) } .read td { display: block; width: auto !important; padding: 2px 0; border: 0 } }
 @media (prefers-reduced-motion: reduce) { .face g { animation: none } }
 @media print { .nav, .toc, .next, .end, .answer .face, .letter button { display: none !important } }
+
+.read .apart { margin-top: 2.4em; color: var(--soft); font-size: 15px } .read ol { padding-left: 1.3em } .read ol li { margin: .5em 0 } .read .queries { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px } .read .queries li { margin: 0; padding: 8px 16px; border-radius: 99px; background: #f1f2f6 }

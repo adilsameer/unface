@@ -1,0 +1,233 @@
+Fotoğrafını onların sitesinden kaldırt.
+Fotoğrafının olduğu sayfanın bağlantısını yapıştır. Unface, yaşadığın yerin yasasına göre kaldırma talebini yazar.
+Talebimi yaz
+Ücretsiz. Üyelik yok.
+Nasıl çalışır
+Rehberler
+Hakların
+Sorular
+Talep yaz
+Üç adım, sonuncusu senin
+Bağlantıyı yapıştır
+Unface web adresini okur. Sitenin kendi formu varsa bağlantısını alırsın. Yoksa sahibine ulaşma ihtimali en yüksek adresleri alırsın.
+Sorunun ne olduğunu söyle
+Nedenlerini ve yaşadığın yeri seç. Uygun yasaları sabit kurallar seçer. Tahmin yürüten bir yapay zekâ yok.
+Kendin gönder
+Kontrol edip değiştirebileceğin ve kendi hesabından göndereceğin hazır bir e-posta alırsın. Sen olmadan hiçbir şey gitmez.
+Talebini yaz
+Buraya yazdığın hiçbir şey gönderilmez veya kaydedilmez. Sekmeyi kapat, hepsi silinir.
+Fotoğraf nerede?
+Aynı sitedeki başka bir fotoğrafı ekle
+Hangi fotoğrafa bakmalılar?
+İsteğe bağlı
+Üçüncü fotoğraf, kırmızı ceket, solda
+İleri
+Web sitesinden fotoğrafımı kaldırma: ücretsiz mektup | Unface
+Fotoğrafının olduğu sayfanın bağlantısını yapıştır. Unface, yaşadığın yerin yasasına göre kaldırma talebini ücretsiz yazar ve kime göndereceğini söyler. Üyelik yok.
+Fotoğrafını onların sitesinden kaldırt
+Sorun ne?
+Doğru olan her şeyi seç. Her neden mektupta yer alır.
+Fotoğrafı benim çektiğimden ve telif hakkının bende olduğundan eminim. Telif hakkı bildirimi ekle. Yanlış beyan yasal sorumluluk doğurur.
+Kimin için ve nerede?
+Fotoğrafta kim var?
+Adı
+Site hangi ülkede?
+Bir yer seç
+Adın
+E-postan
+Yanıtları için
+Kontrol et, sonra gönder
+Geri
+Hindistan
+Avrupa Birliği, İzlanda, Lihtenştayn veya Norveç
+Birleşik Krallık
+ABD: Kaliforniya
+ABD: başka bir eyalet
+Brezilya
+Kanada
+Avustralya
+Başka bir yer
+Buna hiç izin vermedim
+Önceden izin vermiştim, artık vermiyorum
+Bir şey satmak için kullanılıyor
+Sahte, değiştirilmiş veya benim yerime geçiyor
+Yüz arama sitesinde veya yapay zekâ veritabanında
+Fotoğrafta çocuktum
+Eski veya yanıltıcı
+Beni riske atıyor
+Bu fotoğrafı ben çektim
+Çıplak veya cinsel içerikli bir görüntü
+Ben, 18 yaşında veya daha büyüğüm
+Ben, 18 yaşından küçüğüm
+Çocuğum
+Benden yardım isteyen biri
+Emin değilim
+Kaldır
+Resmî sayfayı aç
+Yine de burada bir mektup yazıp formlarına yapıştırabilirsin.
+Bu sayfa {site} üzerinde barındırılıyor, bu yüzden sahibinin e-postasını tahmin edemeyiz. Sitede bir iletişim sayfası ara.
+Bu site için adresleri son adımda önereceğiz.
+Adres {ending} ile bitiyor, yani merkezi orada olabilir. Sitenin iletişim veya yasal bilgiler sayfasına bak.
+Genellikle iletişim, yasal bilgiler veya gizlilik sayfasında yazar. Daha güçlü bir yasanın uygulanmasını sağlayabilir.
+Çocuğun nerede yaşıyor?
+Bu kişi nerede yaşıyor?
+Nerede yaşıyorsun?
+Buradaki her şey doğru ve ben bu çocuğun ebeveyni veya vasisiyim.
+Buradaki her şey doğru ve bunu göndermemi kendisi istedi.
+Buradaki her şey doğru ve fotoğraftaki kişi benim.
+Bu bağlantı başka bir siteden. Önce {site} için talebi bitir, sonra yenisini yaz.
+En az bir neden seç.
+Bu görüntü için e-posta yerine yukarıdaki bağlantıları kullan.
+Yardım ettiğin kişinin adını ekle.
+Bir yer seç. Mektuptaki yasa buna göre belirlenir.
+Adını ekle. Mektubun imzalı olması gerekir.
+Yanıt verebilecekleri bir e-posta ekle, örneğin name@example.com.
+Doğru olduğunu onaylamak için kutuyu işaretle.
+Mektubumu yaz
+Adım {n} / 4
+Merhaba. Bu, sitenizden bir fotoğrafın kaldırılması talebidir. Ayrıntılar ve ilgili yasa aşağıda İngilizce olarak yer alıyor. Lütfen {date} tarihine kadar yanıt verin.
+Sitede bulduğun bir adresi ekle
+E-posta uygulamamda aç
+E-postanda bir kez daha kontrol et, sonra gönder.
+Kopyala
+Kopyalandı. E-postaya veya formlarına yapıştır.
+Kopyala'ya bas: mektup seçili.
+Bu bir taslaktır, hukuki tavsiye değildir.
+Her satırı kontrol et. Konu çok önemliyse göndermeden önce bir avukata danış.
+{site} için resmî yolu kullan
+Doğrudan {site} üzerinde bildir
+Mektubu kopyala ve formlarının istediği bölümleri yapıştır.
+Kime: bunlar yaygın adresler, doğrulanmış değil. Bazıları geri dönebilir.
+Kime: sitenin iletişim sayfasında sahibinin adresini bul.
+Konu
+Mesaj
+Kendi dilimde kısa bir giriş ekle. Mektubun geri kalanı İngilizce, böylece her site sahibi işleme alabilir.
+E-posta uygulaman boş açılırsa Kopyala'yı kullan.
+Gerçek adresi bul
+Doğrulanmış bir adres tahminden iyidir.
+Bu sitenin gizlilik iletişimini ara
+Alan adını kimin aldığına bak
+Neden bu yasalar
+Anlattıklarına uyan belirli bir yasa yok, bu yüzden mektup hiçbir yasaya dayanmıyor.
+Yanıt vermezlerse
+{date} tarihine kadar bekle. Sonra kısa bir hatırlatma gönder, işe yaramazsa şikâyet et.
+Takvime hatırlatıcı kaydet
+Burada hiçbir şey kaydedilmez, bu yüzden ikinci mektubun hatırlatıcının içinde, o gün göndermeye hazır olur.
+Fotoğraf kalkınca Google'dan sonuçlarını yenilemesini iste.
+Göndermeden önce kimliğini kapat
+Kimliği yalnızca isterlerse gönder. Fotoğrafını seç, sonra ihtiyaç duymadıkları her şeyin üzerini sürükleyerek kapat. Cihazından çıkmaz.
+Kapatılmış bir kimlik ekliyorum. Mektupta belirt. (Dosyayı kendin eklemelisin.)
+Yeni bir talep başlat
+{site} fotoğrafı kaldırdı mı bak
+Talebimi takip et
+Fotoğraf hâlâ orada mı? İlk e-postana şununla yanıt ver:
+Dosya açılamadı. JPG veya PNG dene.
+Kapatılmış kopyayı kaydet
+Geri al
+Fotoğrafı kaldır
+Bir arama motoru
+Gönderiyi aç, bildirme seçeneğini kullan ve gizlilik ya da “bu benim ve burada olmasını istemiyorum” nedenini seç.
+Meta bunları kendi gizlilik formuyla ele alır. Hesabın olması gerekmez.
+YouTube'un kendi gizlilik şikâyeti süreci var.
+X özel fotoğrafları kendi bildirimleriyle ele alır.
+Arama sonucu yalnızca fotoğrafı gösterir. Sonucu aç ve fotoğrafın bulunduğu sayfanın bağlantısını kullan. Google'ın bu sayfası sonuçlarından neleri kaldırdığını anlatır.
+PimEyes'ın yetişkinler için ücretsiz bir çıkış formu var. Her talep için bir fotoğraf ve ayrıntıları kapatılmış bir kimlik ister.
+FaceCheck.ID'nin ücretsiz bir kaldırma sayfası var. Sen olduğunu canlı selfie veya ayrıntıları kapatılmış bir kimlikle doğrular.
+Lenso.ai'nin kendi çıkış sayfası var. Yalnızca senin olduğun net bir fotoğraf ister.
+Clearview AI'nin, Kaliforniya ve Illinois dahil 13 ABD eyaletinde yaşayanlar için formları var.
+Fotoğrafının olduğu sayfanın adresini yapıştır.
+İçinde boşluk var. Adresi doğrudan tarayıcının adres çubuğundan kopyala.
+Bu bir web adresine benzemiyor. Şöyle görünmeli: https://example.com/page.
+Reddedebilirler. Habercilik, kamu yararı, yasal yükümlülükler ve davalar yaygın nedenlerdir.
+Hindistan'ın yeni veri koruma yasasında da silme hakkı var, ancak Mayıs 2027'den önce başlaması beklenmiyor. Bu mektup bu yüzden IT Rules'u kullanıyor.
+Kaliforniya yasası büyük işletmeleri kapsar ve herkese açık birçok bilgiyi dışarıda bırakır.
+ABD eyaletlerinin çoğu fotoğraf kaldırtmak için genel bir hak tanımaz, bu yüzden mektup talep dayatmaz, rica eder.
+Avustralya'daki birçok küçük işletme Privacy Act kapsamında değildir.
+Telif hakkı bildiriminde yanlış beyan yasal sorumluluk doğurur. Fotoğrafın sana ait olduğundan emin değilsen çıkar. Selfie genellikle senindir; başkasının çektiği fotoğrafın genellikle değildir.
+Ülken için henüz özel kurallarımız yok, bu yüzden bu açık ve kibar bir rica. Hangi yasanın yardımcı olacağını yerel bir avukat söyleyebilir.
+Lütfen bunun için e-posta gönderme
+18 yaşından küçük birinin cinsel görüntüleri için başka bir yol gerekir, görüntüyü sen çekmiş olsan bile. Yanlış bir şey yapmadın. Görüntüyü gönderme, kaydetme, ekran görüntüsünü alma, kanıt olarak bile.
+18 yaşından küçüksen güvendiğin bir yetişkine anlat. Şu anda tehlikedeysen bulunduğun yerin acil numarasını ara.
+18 yaşından önce çekilmiş cinsel görüntülerin yayılmasını durdurmaya yardım eden ücretsiz NCMEC hizmeti. Kimliğini gizli tutabilirsin.
+Çocukların cinsel görüntülerinin kaldırılması için bildirim alan, Birleşik Krallık merkezli kuruluş.
+Ya da Hindistan'da 1930'u ara. Acil durumda 112'yi ara.
+Bu tür görüntüler için daha hızlı yollar da var
+Bunları talebinle birlikte kullan. Görüntüyü asla e-postaya ekleme.
+Biri seni bir görüntüyle tehdit ediyorsa mesajları sakla ve polise başvur.
+18 yaşında veya daha büyükken çekilmiş görüntüler için. Cihazında görüntünün bir parmak izini oluşturur, böylece ortak siteler kopyaları engelleyebilir.
+ABD'de, geçerli bir talebi 48 saat görmezden gelen platformu bildir.
+Mahrem görüntülerin kaldırılmasına yardım edebilir.
+Seni tanınır kılan bir fotoğraf dahil, kişisel verilerinin silinmesini isteme hakkı.
+Yanıt için 1 ay. Karmaşıksa 2 ay daha ekleyebilirler, ama sana bildirmeleri gerekir.
+Bir veri koruma kurumuna şikâyet et
+Sitenin şikâyet görevlisine (Grievance Officer) başvurma hakkı. Başkalarının paylaşımlarını barındıran siteleri kapsar.
+Alındı bildirimi için 24 saat. Mahremiyetini ihlal eden bir şeyin kaldırılması talebi için 36 saat, diğer şikâyetler için 7 gün. Mahrem, oynanmış veya başkasının yerine geçen görüntüler için 2 saat.
+30 gün içinde Grievance Appellate Committee'ye itiraz et
+Büyük işletmelerden, senden topladıkları kişisel bilgileri silmelerini isteme hakkı.
+Yanıt için 45 gün. Sana bildirirlerse 45 gün daha ekleyebilirler.
+Kaliforniya gizlilik kurumuna (CPPA) şikâyet et
+Gereksiz, aşırı veya hukuka aykırı işlenen kişisel verilerin silinmesi hakkı.
+Yasada silme için sabit bir süre yok. 15 gün öneriyoruz.
+ANPD'ye dilekçe gönder
+Bir işletmenin kişisel bilgilerini kullanmasına verdiğin onayı belirli sınırlar içinde geri çekme hakkı.
+Yasada kaldırma için sabit bir süre yok. 30 gün öneriyoruz.
+Gizlilik Komiserine şikâyet et
+Kapsamdaki kuruluşların kişisel bilgilerini nasıl kullanacağına dair sınırlar. Genel bir silme hakkı yok.
+Şikâyet etmeden önce onlara 30 gün ver.
+OAIC'ye şikâyet et
+Rıza olmadan paylaşılan mahrem görüntüleri, kullanıcı paylaşımlarını barındıran ABD platformlarından kaldırtma hakkı. Yapay zekâ sahteleri de dahil.
+Geçerli bir talepten sonra 48 saat.
+Seni görmezden gelen platformu FTC'ye bildir
+Fotoğrafı sen çektiysen, telif hakkı sahibi olarak kaldırtmanın bir yolu.
+“Süratle”, belirli bir gün sayısı yok.
+Sitenin telif hakkı iletişimini bul
+Yasa sana ne veriyor
+Nerede yaşadığına ve sitenin nerede olduğuna bağlı. Unface bunlar arasından seçer ve nedenini söyler.
+Ne elde edersin
+Ne kadar süreleri var
+Seni görmezden gelirlerse
+Oku
+Resmî sayfa
+Avrupa ve Birleşik Krallık
+Kaliforniya
+ABD, mahrem görüntüler
+Her yerde, fotoğrafı sen çektiysen
+Son kontrol: {date}.
+Hindistan'ın yeni veri koruma yasası silme hakkını da getirecek, Mayıs 2027'de bekleniyor.
+Biri yüzünle internette arama yapabilir
+Bu siteler bir fotoğrafını internetteki diğer fotoğraflarla eşleştirir. Her birinden çıkış yolu farklıdır, bu yüzden tek tek ilerle.
+Durumunu bul
+Rehberler şimdilik İngilizce.
+Eski şirketim hâlâ fotoğrafımı kullanıyor
+Bir kurs beni afişe koymuş
+Düğün fotoğrafçım fotoğraflarımızı paylaştı
+Fotoğrafım Google'da çıkıyor
+Yüzüm bir yüz arama sitesinde
+Biri mahrem bir görüntümü paylaştı
+Hindistan'dayım
+Avrupa'dayım veya Birleşik Krallık'tayım
+Yalnızca mektuba ihtiyacım var
+Beni görmezden geldiler
+Göndermeden önce
+Unface nedir?
+Unface, başka bir siteden fotoğrafını kaldırmasını isteyen e-postayı yazan ücretsiz bir sitedir. Yaşadığın yerin yasasını kullanır ve kime göndereceğini önerir. Fotoğraf düzenleyici değildir ve yüz aramaz.
+Bu fotoğrafımı siler mi?
+Hayır. Talebi yazar. Fotoğrafı kaldırıp kaldırmamaya site karar verir ve bazen reddetme hakkı vardır, örneğin haberlerde. Bir siteden kaldırmak başka yerlerdeki kopyaları da kaldırmaz.
+Beni görmezden gelirlerse?
+Hazır talebin hangi tarihe kadar bekleyeceğini ve sonra nereye şikâyet edeceğini gösterir, örneğin bir veri koruma kurumu. Takvimine hatırlatıcı kaydedebilirsin.
+Kimliğimi göndermem gerekir mi?
+İlk e-postada hayır. Mektup, yalnızca gerekirse istemelerini söyler. İsterlerse son adımdaki araçla ihtiyaç duymadıkları her şeyi karart.
+Bilgilerim nereye gidiyor?
+Hiçbir yere. Formun arkasında sunucu yok ve sayfanın veri göndermesi engellenmiş. Talebin yalnızca e-postayı gönderdiğinde veya Gmail ya da Outlook'ta açtığında çıkar.
+E-posta adresini nasıl biliyorsunuz?
+Bilmiyoruz. Unface sitelerin sık kullandığı adresleri önerir ve bazıları geri dönebilir. Sitenin gizlilik veya iletişim sayfasında gerçek bir adres varsa onu kullan.
+Bu hukuki tavsiye mi?
+Hayır. Başlamana yardım eden bir taslak. Her satırı kontrol et ve konu çok önemliyse bir avukatla veya adli yardım hizmetiyle konuş.
+Yüzün senindir.
+Unface hakkında
+Gizlilik
+Dil
+Unface taslak yazar. Hukuk bürosu değildir ve bu hukuki tavsiye değildir.
+GitHub'da açık kaynak
+Bu sayfa yapay zekâ yardımıyla çevrildi. Yanlış gelen bir şey varsa bize söyle.
+Mektubu yazmak için JavaScript gerekir.

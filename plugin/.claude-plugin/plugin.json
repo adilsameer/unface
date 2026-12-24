@@ -1,0 +1,11 @@
+{
+  "name": "unface",
+  "displayName": "Unface",
+  "version": "1.0.0",
+  "description": "Get your photo taken down from a website. Finds who to write to, picks the law where you live, and drafts the removal request for you to check and send. Also covers opting out of PimEyes, FaceCheck.ID and Clearview AI, and chasing sites that don't reply. It never searches for faces.",
+  "author": { "name": "Adil Sameer", "url": "https://github.com/adilsameer" },
+  "homepage": "https://unface.tech",
+  "repository": "https://github.com/adilsameer/unface",
+  "license": "MIT",
+  "keywords": ["privacy", "photo removal", "gdpr", "right to erasure", "takedown", "opt out"]
+}

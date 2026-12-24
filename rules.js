@@ -34,10 +34,10 @@ const PLATFORMS = [
   [["tiktok.com"], "TikTok", null, REPORT], [["reddit.com", "redd.it"], "Reddit", null, REPORT], [["linkedin.com"], "LinkedIn", null, REPORT],
   [["snapchat.com"], "Snapchat", null, REPORT], [["tumblr.com"], "Tumblr", null, REPORT], [["pinterest.com", "pin.it"], "Pinterest", null, REPORT],
   [["google.com", "bing.com", "yahoo.com", "duckduckgo.com"], "A search engine", "https://support.google.com/websearch/answer/3143948", "A search result only points to the photo. Open the result and use the link of the page the photo is on. This Google page covers what it will remove from its own results."],
-  [["pimeyes.com"], "PimEyes", "https://pimeyes.com/en/opt-out-request-form", "PimEyes has an opt-out form. It asks for a photo of you and an ID with details covered."],
+  [["pimeyes.com"], "PimEyes", "https://pimeyes.com/en/opt-out-request-form", "PimEyes has a free opt-out form for adults. It asks for one photo per request, and an ID with details covered."],
   [["facecheck.id"], "FaceCheck.ID", "https://facecheck.id/en/RemoveMyPhotos", "FaceCheck.ID has a free removal page. It confirms it's you with a live selfie, or an ID with details covered."],
-  [["lenso.ai"], "Lenso.ai", "https://lenso.ai/en/opt-out", "Lenso.ai has its own opt-out page."],
-  [["clearview.ai"], "Clearview AI", "https://www.clearview.ai/privacy-and-requests", "Clearview AI's forms are for people who live in certain US states."],
+  [["lenso.ai"], "Lenso.ai", "https://lenso.ai/en/opt-out", "Lenso.ai has its own opt-out page. It asks for one clear photo with only you in it."],
+  [["clearview.ai"], "Clearview AI", "https://www.clearview.ai/privacy-and-requests", "Clearview AI has forms for people who live in 13 US states, including California and Illinois."],
 ].map(([hosts, name, link, note]) => ({ hosts, name, link, note }));
 
 const HOSTED = ["blogspot.com", "wordpress.com", "github.io", "wixsite.com", "weebly.com", "substack.com", "medium.com", "webflow.io", "squarespace.com", "carrd.co", "netlify.app", "vercel.app", "pages.dev", "web.app", "notion.site"];
@@ -112,7 +112,7 @@ export const URGENT = {
     links: [
       ["StopNCII", "https://stopncii.org/", "For images taken when you were 18 or over. It makes a fingerprint of the image on your device, so partner sites can block copies."],
       ["TakeItDown.ftc.gov", "https://takeitdown.ftc.gov/", "In the US, report a platform that ignores a valid request for 48 hours."],
-      ["National Cyber Crime Portal, India", "https://cybercrime.gov.in/", "Or call 1930."],
+      ["National Cyber Crime Portal, India", "https://cybercrime.gov.in/", "Or call 1930. In an emergency, call 112."],
       ["eSafety, Australia", "https://www.esafety.gov.au/report", "Can help get intimate images removed."],
     ],
     after: "If someone is threatening you with an image, keep the messages and contact the police.",
@@ -120,6 +120,15 @@ export const URGENT = {
 };
 
 export function urgentFor(a) { return !has(a, "intimate") ? null : ["minor", "child"].includes(a.who) || has(a, "child") ? "minor" : "adult"; }
+
+// Who to complain to. Named in the letter, so they know what comes next.
+const REGULATOR = { gdpr: "my data protection authority", india: "the Grievance Appellate Committee", ccpa: "the California Privacy Protection Agency", lgpd: "Brazil's data protection authority, the ANPD", pipeda: "the Office of the Privacy Commissioner of Canada", australia: "the Office of the Australian Information Commissioner", tida: "the Federal Trade Commission" };
+
+// The second letter, for when the date passes with no answer.
+export function remind(a, made, sent = new Date()) {
+  const many = a.links.length > 1, week = addDays(made.deadline, 8);
+  return { subject: `Second request: ${made.subject}`, body: ["Hello,", `On ${longDate(sent)} I asked you to take down ${many ? "photos" : "a photo"} from your website, and I haven't had an answer. My first email is below.`, `${many ? "They're" : "It's"} still here:\n${a.links.join("\n")}`, `Please remove ${many ? "them" : "it"} and reply by ${longDate(week)}.${made.regulator ? ` If you don't, I may send both emails to ${made.regulator}.` : ""}`, `Thank you,\n${(a.name || "").trim()}${a.email ? "\n" + a.email.trim() : ""}${a.ref ? `\nReference: ${a.ref}` : ""}`].join("\n\n") };
+}
 
 export function write(a, today = new Date()) {
   const me = a.who === "me" || a.who === "minor", v = (mine, theirs) => me ? mine : theirs;
@@ -153,7 +162,7 @@ export function write(a, today = new Date()) {
   const asks = [`Remove the ${photo} from your website, and delete the image ${many ? "files so their" : "file so its"} direct ${many ? "links stop" : "link stops"} working.`, "Delete any copies, thumbnails and cached versions you control."];
   if (has(a, "facesearch")) asks.push(`Delete any face template or other biometric data made from the ${photo}, and don't add ${v("me", "them")} again.`);
   if (on("gdpr")) asks.push(`Tell anyone you shared the ${photo} with that ${v("I've", "they've")} asked for ${it} to be erased.`);
-  asks.push("Email me when it's done.");
+  asks.push(`Don't publish the ${photo} again, or pass ${it} to anyone else.`, "Reply to this email when it's done.");
   p.push("What I'm asking you to do:\n" + asks.map((x, i) => `${i + 1}. ${x}`).join("\n"));
 
   for (const l of laws) {
@@ -176,15 +185,19 @@ export function write(a, today = new Date()) {
   }
   if (!laws.length) p.push(`${v("I can", "The person shown can")} be recognised in the ${photo}, and ${v("I don't", "they don't")} want ${it} on your website. Please also treat this as a report under your own privacy policy and terms.`);
 
-  p.push(a.attach
+  const proof = a.who === "child" ? " I can also show that I'm their parent or guardian." : a.who === "other" ? " I can also send proof that they've asked me to act for them." : "";
+  p.push((a.attach
     ? "I've attached an ID with the details you don't need covered up. Please use it only to confirm who I am, then delete it."
-    : "If you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.");
-  p.push(`Please reply by ${longDate(deadline)}. If you think you can keep the ${photo} online, tell me the legal reason in writing.`);
+    : "If you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.") + proof);
+  const body = laws.map(l => l.id === "gdpr" && a.home === "uk" ? "the Information Commissioner's Office" : REGULATOR[l.id]).find(Boolean);
+  p.push(`Please reply by ${longDate(deadline)}. If you think you can keep the ${photo} online, tell me the legal reason in writing.${body ? ` If I don't hear from you by then, I may complain to ${body}.` : ""}`);
+  p.push("If this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.");
   const sign = (a.name || "").trim();
-  p.push(`Thank you,\n${on("tida") || on("dmca") ? "/s/ " : ""}${sign}${a.email ? "\n" + a.email.trim() : ""}`);
+  p.push(`Thank you,\n${on("tida") || on("dmca") ? "/s/ " : ""}${sign}${a.email ? "\n" + a.email.trim() : ""}${a.ref ? `\nReference: ${a.ref}` : ""}`);
 
-  const subject = on("tida") ? `Urgent: TAKE IT DOWN Act removal request for ${a.domain}` : on("gdpr") ? `Erasure request (Article 17 GDPR): ${photo} on ${a.domain}` : on("india") ? `Complaint to the Grievance Officer: remove ${photo} from ${a.domain}` : on("dmca") ? `Copyright notice and removal request: ${photo} on ${a.domain}` : `Please remove ${many ? "photos of" : "a photo of"} ${v("me", a.who === "child" ? "my child" : "someone I'm helping")} from ${a.domain}`;
-  return { subject, body: p.join("\n\n"), laws: laws.map(l => ({ ...LAWS[l.id], id: l.id })), deadline, limits: limits(a, id) };
+  const title = on("tida") ? `Urgent: TAKE IT DOWN Act removal request for ${a.domain}` : on("gdpr") ? `Erasure request (Article 17 GDPR): ${photo} on ${a.domain}` : on("india") ? `Complaint to the Grievance Officer: remove ${photo} from ${a.domain}` : on("dmca") ? `Copyright notice and removal request: ${photo} on ${a.domain}` : `Please remove ${many ? "photos of" : "a photo of"} ${v("me", a.who === "child" ? "my child" : "someone I'm helping")} from ${a.domain}`;
+  const subject = title + (a.ref ? ` (ref. ${a.ref})` : "");
+  return { subject, body: p.join("\n\n"), regulator: body, laws: laws.map(l => ({ ...LAWS[l.id], id: l.id })), deadline, limits: limits(a, id) };
 }
 
 // What each law is, in plain words, with the official page.

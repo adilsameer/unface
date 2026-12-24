@@ -9,19 +9,32 @@
 
 <p align="center"><a href="https://unface.tech"><b>Use it now →</b></a></p>
 
+<p align="center">English · हिन्दी · বাংলা · मराठी · తెలుగు · தமிழ் · ಕನ್ನಡ · اردو · Español · Português · Français · Deutsch · Italiano · Türkçe · Русский · العربية · Indonesia · 中文 · 日本語 · 한국어</p>
+
 ## What it does
 
 1. **Reads the link.** If the site has its own form, such as Instagram or PimEyes, you get the official page. If not, you get the addresses most likely to reach the owner.
 2. **Picks the law.** Fixed rules choose from the GDPR, India's IT Rules, California's CCPA, Brazil's LGPD, Canada's PIPEDA, Australia's Privacy Act, the US TAKE IT DOWN Act and US copyright law.
 3. **Writes the email.** You check it, change it and send it from your own inbox.
 
+Each letter has its own reference code, asks them not to publish the photo again, and says which regulator you may go to. The calendar reminder carries your follow-up letter inside it.
+
 It also covers your ID, tells you how long to wait, and shows where to complain if they ignore you.
 
 There are also [guides for real situations](https://unface.tech/guides/): an old employer, a coaching institute, a wedding photographer, Google, face search sites, and what to do if they ignore you.
 
+## Use it inside an AI assistant
+
+There's a free plugin with the same rules. You describe the problem in a chat, and it finds the site's real contact and writes the same letter.
+
+- **Claude Code:** `/plugin install unface --marketplace adilsameer/unface`
+- **Claude app:** open Plugins, choose Add, then Add marketplace, and enter `adilsameer/unface`
+
+The company behind your assistant sees what you type there. On the website, nobody does. [More about the plugin](plugin/README.md).
+
 ## Private by design
 
-- No server, no account, no analytics, no AI.
+- The website has no server, no account, no analytics and no AI.
 - The page's security policy blocks it from contacting anything. Look for `connect-src 'none'` in [index.html](index.html).
 - Nothing you type is saved. Close the tab and it's gone.
 
@@ -34,7 +47,7 @@ There are also [guides for real situations](https://unface.tech/guides/): an old
 
 ## Run it
 
-There's nothing to install or build.
+There's nothing to install.
 
 ```bash
 git clone https://github.com/adilsameer/unface.git
@@ -46,16 +59,24 @@ Open http://localhost:8000.
 
 ## Help out
 
-- **Add your country.** All the law lives in [rules.js](rules.js). Please link the official source, and update the matching guide.
-- **Fix a form link** that has moved.
-- **Translate it.**
+- **Fix a translation.** They were made with the help of AI and need native speakers. Each language is one text file in [`build/i18n`](build/i18n), lined up with `en.txt`.
+- **Add your country.** All the law lives in [`rules.js`](rules.js). Please link the official source.
+- **Fix a form link that has moved.**
+
+After a change, run this to rebuild every page and check it:
+
+```bash
+cd build
+node export.mjs && python3 build.py && node plugin.mjs && python3 check.py && python3 i18n_check.py
+```
 
 | File | What's in it |
-| --- | --- |
+|---|---|
 | `rules.js` | Which law applies, and what the letter says |
 | `app.js` | The form and the page |
-| `guides/` | One page per situation, plain HTML with sources |
 | `scene.js` | The water, and the letters that turn to liquid, in plain WebGL 2 |
+| `build/` | The guides' text, the translations, and the scripts that turn them into pages |
+| `plugin/` | The plugin for AI assistants |
 
 If Unface helped you, a ⭐ helps the next person find it.
 

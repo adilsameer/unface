@@ -1,0 +1,8 @@
+{
+  "name": "unface",
+  "owner": { "name": "Adil Sameer", "url": "https://github.com/adilsameer" },
+  "metadata": { "description": "Get your face off their website." },
+  "plugins": [
+    { "name": "unface", "source": "./plugin", "description": "Get your photo taken down from a website: finds who to write to, picks the law where you live, and drafts the request.", "category": "productivity", "homepage": "https://unface.tech", "license": "MIT" }
+  ]
+}

@@ -1,0 +1,25 @@
+/* One family for every script. The browser only downloads the ones a page uses. */
+@font-face { font-family: Mona; src: url(assets/mona-ext.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/anek.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/bengali.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0980-09FF,U+0964-0965; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/tamil.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0B80-0BFF; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/telugu.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0C00-0C7F; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/kannada.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0C80-0CFF; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/arabic.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFC; font-display: swap }
+@font-face { font-family: Mona; src: url(assets/cyrillic.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; font-display: swap }
+
+/* Scripts with marks above and below need more air, and letters that join must not be squeezed. */
+:is([data-script=indic], [data-script=arabic]) :is(h1, h2, h3, legend, .button) { letter-spacing: 0 } [data-script=indic] :is(h1, h2, h3, legend) { line-height: 1.22 } [data-script=arabic] :is(h1, h2, h3, legend) { line-height: 1.32 } [data-script=indic] .intro h1 { line-height: 1.16 } [data-script=arabic] .intro h1 { line-height: 1.24 }
+[data-script=cjk] :is(h1, h2, h3, legend) { letter-spacing: -.02em; line-height: 1.16; font-weight: 800 } [data-script=cjk] { line-break: strict; word-break: normal } html[lang=ko] { word-break: keep-all } [data-script=cyrillic] :is(h1, h2, h3, legend) { letter-spacing: -.035em; line-height: 1.06 }
+.intro h1 { max-width: none; overflow-wrap: anywhere } html[lang=ja] .intro h1, html[lang=zh] .intro h1 { word-break: auto-phrase }
+/* Right to left */
+[dir=rtl] .logo { margin-right: 0; margin-left: auto } [dir=rtl] .nav { padding: 8px 26px 8px 8px } [dir=rtl] input[type=url] { direction: ltr; text-align: right } [dir=rtl] .progress i::after { transform: translateX(101%) } [dir=rtl] .progress i.on::after { transform: none } [dir=rtl] .actions .button { margin: 0 auto 0 0 }
+@media (max-width: 900px) { [dir=rtl] .nav { padding: 8px 20px 8px 8px } }
+
+/* The big name stays in Latin letters, left to right */
+.word { direction: ltr } [dir=rtl] :is(input[type=email], #subject, #body, .to) { direction: ltr; text-align: left } .letter-note { color: var(--soft) }
+[dir=rtl] .rows a, [dir=rtl] .engines a { text-align: right }
+:is([data-script=indic], [data-script=arabic]) :is(.big, .rows b, .engines b, summary) { letter-spacing: 0 } [data-script=indic] :is(.big, .rows b, summary) { line-height: 1.28 } [data-script=arabic] :is(.big, .rows b, summary) { line-height: 1.4 } [data-script=cjk] .big { line-height: 1.2 }
+html:not([lang=en]) .big { overflow-wrap: anywhere; hyphens: auto } html:not([lang=en]) :is(h2, h3, legend) { overflow-wrap: break-word; hyphens: auto } .situations .letter-note { margin-bottom: 26px }
+[data-script=indic] .big { font-size: clamp(36px, 7.4vw, 120px) } html:is([lang=ta], [lang=te], [lang=kn]) h2 { font-size: clamp(27px, 3.7vw, 56px) } html:is([lang=ta], [lang=te], [lang=kn]) .big { font-size: clamp(32px, 6.4vw, 104px) } html:is([lang=de], [lang=ru], [lang=tr], [lang=id]) h2 { font-size: clamp(31px, 4.2vw, 62px) }
+@media (max-width: 900px) { html:is([lang=ta], [lang=te], [lang=kn]) .tool h2 { font-size: 27px } }

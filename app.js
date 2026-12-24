@@ -1,27 +1,33 @@
 import { createScene } from "./scene.js";
-import { LAWS, PLACES, REASONS, URGENT, WHO, addresses, longDate, readLink, urgentFor, write } from "./rules.js";
+import { LAWS, remind as second, PLACES, REASONS, URGENT, WHO, addresses, longDate, readLink, urgentFor, write } from "./rules.js";
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const out = (text, href) => el("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text });
+// Each language page carries its own words (see the "words" block in its HTML). English is the fallback. The letter itself stays in English.
+const words = JSON.parse($("words")?.textContent || "{}"), t = (s, v = {}) => (words[s] ?? s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m), english = root.lang === "en";
+const localDate = d => english ? longDate(d) : d.toLocaleDateString(root.lang, { day: "numeric", month: "long", year: "numeric" });
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// If the anonymous counter is on (count.js), say that a letter was finished. Never which site, why, or who. Never for intimate images or children.
+const told = new Set(), tell = what => { if (told.has(what) || urgentFor(answers()) || ["minor", "child"].includes($("who").value) || reasons().includes("child")) return; told.add(what); window.count?.(what); };
 
 /* ---------- The form ---------- */
 
 const form = $("form"), steps = [...form.querySelectorAll("[data-step]")];
 let step = 1, sent = false, scene = null, linkCount = 0, letter = null, edited = false;
 
-for (const [id, label] of Object.entries(REASONS)) $("reasons").append(el("label", { className: "chip" }, el("input", { type: "checkbox", value: id, id: "reason-" + id }), el("span", { textContent: label })));
-for (const [id, label] of Object.entries(WHO)) $("who").add(new Option(label, id));
-$("based").add(new Option("I'm not sure", "unsure"));
-for (const [id, label] of Object.entries(PLACES)) { $("home").add(new Option(label, id)); $("based").add(new Option(label, id)); }
+for (const [id, label] of Object.entries(REASONS)) $("reasons").append(el("label", { className: "chip" }, el("input", { type: "checkbox", value: id, id: "reason-" + id }), el("span", { textContent: t(label) })));
+for (const [id, label] of Object.entries(WHO)) $("who").add(new Option(t(label), id));
+$("based").add(new Option(t("I'm not sure"), "unsure"));
+for (const [id, label] of Object.entries(PLACES)) { $("home").add(new Option(t(label), id)); $("based").add(new Option(t(label), id)); }
 
 function addLink() {
   const n = ++linkCount, id = "link-" + n, first = n === 1;
   const input = el("input", { id, type: "url", inputMode: "url", autocomplete: "off", spellcheck: false, placeholder: "https://example.com/page" });
-  input.setAttribute("autocapitalize", "off"); input.setAttribute("aria-label", first ? "Web address of the page" : "Another web address");
+  input.setAttribute("autocapitalize", "off"); input.setAttribute("aria-label", t(first ? "Where is the photo?" : "Add another photo on the same site"));
   const row = el("div", { className: "linkrow" }, input);
-  if (!first) row.append(el("button", { type: "button", className: "link", textContent: "Remove", onclick: () => { row.remove(); showSite(); } }));
+  if (!first) row.append(el("button", { type: "button", className: "link", textContent: t("Remove"), onclick: () => { row.remove(); showSite(); } }));
   input.oninput = () => { input.removeAttribute("aria-invalid"); say(""); showSite(); };
   $("links").append(row); if (!first) input.focus();
   $("addLink").hidden = $("links").children.length >= 5;
@@ -33,15 +39,15 @@ const site = () => { const r = readLink(linkInputs()[0]?.value); return r.error 
 function showSite() {
   const s = site(), box = $("site"); box.replaceChildren(); $("addLink").hidden = linkInputs().length >= 5;
   if (!s) return;
-  box.append(el("b", { textContent: s.platform ? s.platform.name : s.domain }));
+  box.append(el("b", { textContent: s.platform ? t(s.platform.name) : s.domain }));
   if (s.platform) {
-    box.append(el("p", { textContent: s.platform.note }));
-    if (s.platform.link) box.append(Object.assign(out("Open the official page", s.platform.link), { className: "button small" }));
-    box.append(el("p", { className: "note", textContent: "You can still write a letter here and paste it into their form." }));
-  } else if (s.hosted) box.append(el("p", { textContent: `This page is hosted by ${s.hosted}, so we can't guess the owner's email. Look for a contact page on the site.` }));
-  else box.append(el("p", { textContent: "We'll suggest addresses for this site in the last step." }));
+    box.append(el("p", { textContent: t(s.platform.note) }));
+    if (s.platform.link) box.append(Object.assign(out(t("Open the official page"), s.platform.link), { className: "button small" }));
+    box.append(el("p", { className: "note", textContent: t("You can still write a letter here and paste it into their form.") }));
+  } else if (s.hosted) box.append(el("p", { textContent: t("This page is hosted by {site}, so we can't guess the owner's email. Look for a contact page on the site.", { site: s.hosted }) }));
+  else box.append(el("p", { textContent: t("We'll suggest addresses for this site in the last step.") }));
   if (!$("based").dataset.touched) $("based").value = s.place || "unsure";
-  $("basedHelp").textContent = s.place ? `The address ends in ${s.ending}, so it may be based there. Check the site's contact or legal page.` : "Often shown on the contact, imprint or privacy page. It can bring in a stronger law.";
+  $("basedHelp").textContent = s.place ? t("The address ends in {ending}, so it may be based there. Check the site's contact or legal page.", { ending: s.ending }) : t("Often shown on the contact, imprint or privacy page. It can bring in a stronger law.");
 }
 $("based").onchange = () => { $("based").dataset.touched = 1; };
 
@@ -58,18 +64,18 @@ function showUrgent() {
   if (!kind) return;
   requestAnimationFrame(() => box.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }));
   const u = URGENT[kind];
-  box.append(el("h3", { textContent: u.title }), el("p", { textContent: u.text }), el("ul", {}, ...u.links.map(([name, href, note]) => el("li", {}, out(name, href), el("span", { textContent: note })))), el("p", { textContent: u.after }));
+  box.append(el("h3", { textContent: t(u.title) }), el("p", { textContent: t(u.text) }), el("ul", {}, ...u.links.map(([name, href, note]) => el("li", {}, out(name, href), el("span", { textContent: t(note) })))), el("p", { textContent: t(u.after) }));
 }
 $("reasons").onchange = () => { say(""); showUrgent(); };
 $("who").onchange = () => {
   const w = $("who").value; $("personBox").hidden = w !== "other";
-  $("homeLabel").textContent = w === "child" ? "Where does your child live?" : w === "other" ? "Where do they live?" : "Where do you live?";
-  $("trueText").textContent = w === "child" ? "Everything here is true, and I'm this child's parent or guardian." : w === "other" ? "Everything here is true, and they've asked me to send this." : "Everything here is true, and I'm the person in the photo.";
+  $("homeLabel").textContent = t(w === "child" ? "Where does your child live?" : w === "other" ? "Where do they live?" : "Where do you live?");
+  $("trueText").textContent = t(w === "child" ? "Everything here is true, and I'm this child's parent or guardian." : w === "other" ? "Everything here is true, and they've asked me to send this." : "Everything here is true, and I'm the person in the photo.");
   $("true").checked = false; showUrgent();
 };
 
 const say = text => { $("error").textContent = text; };
-const fail = (input, text) => { say(text); if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); } return false; };
+const fail = (input, text) => { say(t(text)); if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); } return false; };
 form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
 
 function valid() {
@@ -78,7 +84,7 @@ function valid() {
     let domain;
     for (const input of linkInputs()) {
       const r = readLink(input.value); if (r.error) return fail(input, r.error);
-      if (domain && r.domain !== domain) return fail(input, `That's on a different site. Finish the request for ${domain} first, then write another.`);
+      if (domain && r.domain !== domain) return fail(input, t("That's on a different site. Finish the request for {site} first, then write another.", { site: domain }));
       domain = r.domain;
     }
   }
@@ -97,9 +103,9 @@ function valid() {
 
 function go(to) {
   const from = form.offsetHeight; steps.forEach(s => { s.hidden = +s.dataset.step !== to; });
-  step = to; $("back").hidden = to === 1; $("next").hidden = to === 4; $("next").textContent = to === 3 ? "Write my letter" : "Next"; say("");
-  $("progress").setAttribute("aria-label", `Step ${to} of 4`); [...$("progress").children].forEach((bar, i) => bar.classList.toggle("on", i < to));
-  if (to === 4) showLetter();
+  step = to; $("back").hidden = to === 1; $("next").hidden = to === 4; $("next").textContent = t(to === 3 ? "Write my letter" : "Next"); say("");
+  $("progress").setAttribute("aria-label", t("Step {n} of 4", { n: to })); [...$("progress").children].forEach((bar, i) => bar.classList.toggle("on", i < to));
+  if (to === 4) { showLetter(); tell("letter-finished"); }
   const after = form.offsetHeight;
   if (!calm) form.animate([{ height: from + "px", overflow: "clip" }, { height: after + "px", overflow: "clip" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
   const top = form.getBoundingClientRect().top; if (top < 88 || top > innerHeight * .6) form.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
@@ -112,15 +118,17 @@ $("back").onclick = () => go(step - 1);
 /* ---------- The finished letter ---------- */
 
 function showLetter() {
-  const a = answers(), s = site(), box = $("result"), old = letter; letter = { attach: old?.attach || false }; a.attach = letter.attach;
+  const a = answers(), s = site(), box = $("result"), old = letter; letter = { attach: old?.attach || false, ref: old?.ref || reference(), hello: old?.hello ?? !!$("words")?.dataset.hello }; a.attach = letter.attach; a.ref = letter.ref;
   const made = write(a), options = addresses(s, a); edited = false;
+  // On a language page, a short note in that language can go above the English letter.
+  const hello = () => english || !letter.hello ? "" : t("Hello. This is a request to remove a photo from your website. The details and the law are below, in English. Please reply by {date}.", { date: localDate(made.deadline) }) + "\n\n";
   const chosen = new Set(options.filter(o => /^(grievance|abuse|privacy)@/.test(o.address)).slice(0, 2).map(o => o.address)); if (chosen.size < 2 && options.length) chosen.add(options.find(o => /^contact@/.test(o.address)).address);
-  const extra = el("input", { className: "extra", id: "extra", type: "email", placeholder: "Add an address you found on the site", inputMode: "email", autocomplete: "off" }); extra.setAttribute("aria-label", "Add an address you found on the site");
-  const subject = el("input", { id: "subject", value: made.subject }), body = el("textarea", { id: "body", value: made.body, spellcheck: true });
+  const extra = el("input", { className: "extra", id: "extra", type: "email", placeholder: t("Add an address you found on the site"), inputMode: "email", autocomplete: "off" }); extra.setAttribute("aria-label", t("Add an address you found on the site"));
+  const subject = el("input", { id: "subject", value: made.subject }), body = el("textarea", { id: "body", value: hello() + made.body, spellcheck: true });
   const fit = () => { body.style.height = "auto"; body.style.height = body.scrollHeight + 2 + "px"; }; body.oninput = () => { edited = true; fit(); };
   const to = () => [...chosen, ...extra.value.split(/[\s,;]+/).filter(x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))];
   const chips = options.map(o => { const i = el("input", { type: "checkbox", checked: chosen.has(o.address), onchange: () => { i.checked ? chosen.add(o.address) : chosen.delete(o.address); links(); } }); const c = el("label", { className: "chip", title: o.why }, i, el("span", { textContent: o.address })); return c; });
-  const mailApp = el("a", { className: "button", textContent: "Open in my email app" }), gmail = Object.assign(out("Gmail", "#"), { className: "button ghost" }), outlook = Object.assign(out("Outlook", "#"), { className: "button ghost" });
+  const mailApp = el("a", { className: "button", textContent: t("Open in my email app") }), gmail = Object.assign(out("Gmail", "#"), { className: "button ghost" }), outlook = Object.assign(out("Outlook", "#"), { className: "button ghost" });
   const links = () => {
     const t = to().join(","), q = encodeURIComponent;
     mailApp.href = `mailto:${to().map(q).join(",").replaceAll("%40", "@")}?subject=${q(subject.value)}&body=${q(body.value.replace(/\n/g, "\r\n"))}`;
@@ -128,35 +136,38 @@ function showLetter() {
     outlook.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${q(t)}&subject=${q(subject.value)}&body=${q(body.value)}`;
   };
   for (const i of [extra, subject, body]) i.addEventListener("input", links); links();
-  for (const l of [mailApp, gmail, outlook]) l.addEventListener("click", () => celebrate("Check it once more in your email, then send it."));
-  const copy = el("button", { type: "button", className: "button ghost", textContent: "Copy", onclick: async () => {
+  for (const l of [mailApp, gmail, outlook]) l.addEventListener("click", () => celebrate(t("Check it once more in your email, then send it.")));
+  const copy = el("button", { type: "button", className: "button ghost", textContent: t("Copy"), onclick: async () => {
     const text = `To: ${to().join(", ")}\nSubject: ${subject.value}\n\n${body.value}`;
-    try { await navigator.clipboard.writeText(text); celebrate("Copied. Paste it into an email or their form."); } catch { body.focus(); body.select(); toast("Press copy: the letter is selected."); }
+    try { await navigator.clipboard.writeText(text); celebrate(t("Copied. Paste it into an email or their form.")); } catch { body.focus(); body.select(); toast(t("Press copy: the letter is selected.")); }
   } });
 
   const attach = el("input", { type: "checkbox", id: "attach", checked: letter.attach, onchange: () => {
     letter.attach = attach.checked; const fresh = write({ ...a, attach: attach.checked }).body, before = write({ ...a, attach: !attach.checked }).body;
-    const line = (t, other) => t.split("\n\n").find(x => !other.split("\n\n").includes(x)); body.value = edited ? body.value.replace(line(before, fresh), line(fresh, before)) : fresh; fit(); links();
+    const line = (all, other) => all.split("\n\n").find(x => !other.split("\n\n").includes(x)); body.value = edited ? body.value.replace(line(before, fresh), line(fresh, before)) : hello() + fresh; fit(); links();
   } });
-  const details = (title, ...kids) => el("details", {}, el("summary", { textContent: title }), ...kids);
+  const greet = english ? null : el("input", { type: "checkbox", id: "hello", checked: letter.hello, onchange: () => { const was = hello(); letter.hello = greet.checked; body.value = was && body.value.startsWith(was) ? body.value.slice(was.length) : hello() + body.value; fit(); links(); } });
+  const details = (title, ...kids) => el("details", {}, el("summary", { textContent: t(title) }), ...kids);
   const search = `https://duckduckgo.com/?q=${encodeURIComponent(`site:${s.domain} privacy contact email`)}`;
 
   box.replaceChildren(...[
-    el("p", { className: "warn" }, el("b", { textContent: "This is a draft, not legal advice. " }), "Check every line. If a lot is at stake, ask a lawyer before you send it."),
-    s.platform ? el("div", { className: "found" }, el("b", { textContent: s.platform.link ? `Use the official route for ${s.platform.name}` : `Report it on ${s.platform.name} itself` }), el("p", { textContent: s.platform.note + " Copy the letter and paste in the parts their form asks for." }), s.platform.link ? Object.assign(out("Open the official page", s.platform.link), { className: "button small" }) : null) : null,
+    el("p", { className: "warn" }, el("b", { textContent: t("This is a draft, not legal advice.") + " " }), t("Check every line. If a lot is at stake, ask a lawyer before you send it.")),
+    s.platform ? el("div", { className: "found" }, el("b", { textContent: t(s.platform.link ? "Use the official route for {site}" : "Report it on {site} itself", { site: t(s.platform.name) }) }), el("p", { textContent: t(s.platform.note) + " " + t("Copy the letter and paste in the parts their form asks for.") }), s.platform.link ? Object.assign(out(t("Open the official page"), s.platform.link), { className: "button small" }) : null) : null,
     el("div", { className: "mail" },
-      s.platform ? null : el("div", {}, el("label", { htmlFor: "extra", textContent: options.length ? "To: these are common addresses, not confirmed ones. Some may bounce." : "To: find the owner's address on the site's contact page." }), el("div", { className: "to" }, ...chips), extra),
-      el("div", {}, el("label", { htmlFor: "subject", textContent: "Subject" }), subject), el("div", {}, el("label", { htmlFor: "body", textContent: "Message" }), body)),
+      s.platform ? null : el("div", {}, el("label", { htmlFor: "extra", textContent: t(options.length ? "To: these are common addresses, not confirmed ones. Some may bounce." : "To: find the owner's address on the site's contact page.") }), el("div", { className: "to" }, ...chips), extra),
+      el("div", {}, el("label", { htmlFor: "subject", textContent: t("Subject") }), subject), el("div", {}, el("label", { htmlFor: "body", textContent: t("Message") }), body)),
+    english ? null : el("label", { className: "check" }, greet, el("span", { textContent: t("Add a short introduction in my language. The rest of the letter is in English, so any website's owner can deal with it.") })),
     el("div", { className: "sends" }, s.platform ? null : mailApp, s.platform ? null : gmail, s.platform ? null : outlook, copy),
-    s.platform ? null : el("p", { className: "note", textContent: "If your email app opens empty, use Copy instead." }),
+    s.platform ? null : el("p", { className: "note", textContent: t("If your email app opens empty, use Copy instead.") }),
     el("div", { className: "more" },
-      s.platform ? null : details("Find the real address", el("p", {}, "A confirmed address beats a guess. ", out("Search this site for its privacy contact", search), ", or ", out("look up who registered the domain", `https://lookup.icann.org/en/lookup?name=${encodeURIComponent(s.domain)}`), ".", made.laws.some(l => l.id === "dmca") ? el("span", {}, " For the copyright part, ", out("find its registered copyright contact", LAWS.dmca.next[1]), ".") : null)),
-      details("Why these laws", made.laws.length ? el("ul", {}, ...made.laws.map(l => el("li", {}, out(l.name, l.source), ". " + l.gives))) : el("p", { textContent: "No specific law fits what you told us, so the letter doesn't claim one." }), el("ul", {}, ...made.limits.map(t => el("li", { textContent: t })))),
-      details("If they don't reply", el("p", { textContent: `Wait until ${longDate(made.deadline)}. Then send one short reminder, and complain if that doesn't work.` }), made.laws.length ? el("ul", {}, ...made.laws.map(l => el("li", {}, out(l.next[0], l.next[1])))) : null,
-        el("button", { type: "button", className: "button small", textContent: "Save a calendar reminder", onclick: () => remind(made.deadline, s.domain) }),
-        el("p", {}, "Once the photo is gone, ", out("ask Google to refresh its results", "https://support.google.com/websearch/answer/6349986"), ".")),
-      details("Cover your ID before you send it", el("p", { textContent: "Only send ID if they ask. Choose a photo of it, then drag over everything they don't need. It stays on your device." }), coverTool(), el("label", { className: "check" }, attach, el("span", { textContent: "I'm attaching a covered ID. Say so in the letter. (You'll need to attach the file yourself.)" })))),
-    el("p", {}, el("button", { type: "button", className: "link", textContent: "Start another request", onclick: again })),
+      s.platform ? null : details("Find the real address", el("p", { textContent: t("A confirmed address beats a guess.") }), el("ul", {}, el("li", {}, out(t("Search this site for its privacy contact"), search)), el("li", {}, out(t("Look up who registered the domain"), `https://lookup.icann.org/en/lookup?name=${encodeURIComponent(s.domain)}`)), made.laws.some(l => l.id === "dmca") ? el("li", {}, out(t(LAWS.dmca.next[0]), LAWS.dmca.next[1])) : null)),
+      details("Why these laws", made.laws.length ? el("ul", {}, ...made.laws.map(l => el("li", {}, out(l.name, l.source), ". " + t(l.gives)))) : el("p", { textContent: t("No specific law fits what you told us, so the letter doesn't claim one.") }), el("ul", {}, ...made.limits.map(x => el("li", { textContent: t(x) })))),
+      details("If they don't reply", el("p", { textContent: t("Wait until {date}. Then send one short reminder, and complain if that doesn't work.", { date: localDate(made.deadline) }) }), made.laws.length ? el("ul", {}, ...made.laws.map(l => el("li", {}, out(t(l.next[0]), l.next[1])))) : null,
+        el("button", { type: "button", className: "button small", textContent: t("Save a calendar reminder"), onclick: () => remind(made.deadline, s.domain, urgentFor(a) ? null : second(a, made)) }),
+        urgentFor(a) ? null : el("p", { className: "note", textContent: t("Nothing is saved here, so your follow-up letter goes inside the reminder, ready to send on the day.") }),
+        el("p", {}, out(t("Once the photo is gone, ask Google to refresh its results."), "https://support.google.com/websearch/answer/6349986"))),
+      details("Cover your ID before you send it", el("p", { textContent: t("Only send ID if they ask. Choose a photo of it, then drag over everything they don't need. It stays on your device.") }), coverTool(), el("label", { className: "check" }, attach, el("span", { textContent: t("I'm attaching a covered ID. Say so in the letter. (You'll need to attach the file yourself.)") })))),
+    el("p", {}, el("button", { type: "button", className: "link", textContent: t("Start another request"), onclick: again })),
   ].filter(Boolean));
   fit(); requestAnimationFrame(fit);
 }
@@ -166,33 +177,38 @@ function again() {
 }
 
 function save(blob, name) { const l = el("a", { href: URL.createObjectURL(blob), download: name }); l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000); }
-function remind(day, domain) {
+// A short code, made on this device, so replies can be matched to the request.
+function reference() { const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return "UF-" + [...crypto.getRandomValues(new Uint8Array(5))].map(n => abc[n % abc.length]).join(""); }
+// Calendar files need long lines folded and punctuation escaped.
+const fold = line => { const out = []; let now = "", size = 0; for (const c of line) { const n = new TextEncoder().encode(c).length; if (size + n > 73) { out.push(now); now = " "; size = 1; } now += c; size += n; } return [...out, now].join("\r\n"); };
+const plain = t => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+function remind(day, domain, next) {
   const d = n => { const x = new Date(day); x.setDate(x.getDate() + n); return `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}`; }, stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
-  save(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unface//EN", "BEGIN:VEVENT", `UID:${stamp}@unface.tech`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d(1)}`, `DTEND;VALUE=DATE:${d(2)}`, `SUMMARY:Check if ${domain} removed the photo`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" }), "unface-reminder.ics");
+  save(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unface//EN", "BEGIN:VEVENT", `UID:${stamp}@unface.tech`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d(1)}`, `DTEND;VALUE=DATE:${d(2)}`, next ? fold(`SUMMARY:${plain(t("Check if {site} removed the photo", { site: domain }))}`) : fold(`SUMMARY:${plain(t("Follow up on my request"))}`), ...(next ? [fold(`DESCRIPTION:${plain(`${t("Is the photo still there? Reply to your first email with this:")}\n\nSubject: ${next.subject}\n\n${next.body}`)}`)] : []), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" }), "unface-reminder.ics");
 }
 
 // Black out parts of an ID. The picture never leaves the page, and saving redraws it, which drops hidden data such as location.
 function coverTool() {
   const canvas = el("canvas", { hidden: true }), pen = canvas.getContext("2d"), file = el("input", { type: "file", accept: "image/*", id: "idFile" }), problem = el("p", { className: "error" }), bar = el("div", { className: "sends", hidden: true });
-  let picture, boxes = [], drag = null; canvas.setAttribute("aria-label", "Your ID. Drag to cover parts of it."); file.setAttribute("aria-label", "Choose a photo of your ID");
+  let picture, boxes = [], drag = null; canvas.setAttribute("aria-label", t("Cover your ID before you send it")); file.setAttribute("aria-label", t("Cover your ID before you send it"));
   const paint = () => { pen.drawImage(picture, 0, 0, canvas.width, canvas.height); for (const b of drag ? [...boxes, drag] : boxes) pen.fillRect(...b); };
   const at = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height]; };
   const close = () => { picture = null; boxes = []; canvas.width = canvas.height = 1; canvas.hidden = bar.hidden = true; file.value = ""; };
   file.onchange = async () => {
     if (!file.files[0]) return; problem.textContent = "";
-    try { picture = await createImageBitmap(file.files[0], { imageOrientation: "from-image" }); } catch { close(); problem.textContent = "That file couldn't be opened. Try a JPG or PNG."; return; }
+    try { picture = await createImageBitmap(file.files[0], { imageOrientation: "from-image" }); } catch { close(); problem.textContent = t("That file couldn't be opened. Try a JPG or PNG."); return; }
     const k = Math.min(1, 1800 / Math.max(picture.width, picture.height)); canvas.width = Math.round(picture.width * k); canvas.height = Math.round(picture.height * k); boxes = []; canvas.hidden = bar.hidden = false; paint();
   };
   canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); drag = [...at(e), 0, 0]; };
   canvas.onpointermove = e => { if (drag) { const [x, y] = at(e); drag[2] = x - drag[0]; drag[3] = y - drag[1]; paint(); } };
   canvas.onpointerup = () => { if (drag && Math.abs(drag[2]) > 4 && Math.abs(drag[3]) > 4) boxes.push(drag); drag = null; paint(); }; canvas.onpointercancel = () => { drag = null; paint(); };
-  const b = (t, f, c = "button small ghost") => el("button", { type: "button", className: c, textContent: t, onclick: f });
+  const b = (name, f, c = "button small ghost") => el("button", { type: "button", className: c, textContent: t(name), onclick: f });
   bar.append(b("Save covered copy", () => canvas.toBlob(x => save(x, "id-covered.png")), "button small"), b("Undo", () => { boxes.pop(); paint(); }), b("Remove photo", close));
   return el("div", { id: "cover", className: "drop" }, file, problem, canvas, bar);
 }
 
-let toastTimer; const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 4500); };
-function celebrate(t) { toast(t); sent = true; if (!calm) scene?.splash(); place(); }
+let toastTimer; const toast = text => { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 4500); };
+function celebrate(text) { tell("letter-taken"); toast(text); sent = true; if (!calm) scene?.splash(); place(); }
 
 /* ---------- Arriving from a guide: ?place=in&why=ads ticks those answers for you ---------- */
 
@@ -237,10 +253,10 @@ function place() {
   root.classList.toggle("faceless", scrollY > H * .2 && !inFoot);
 
   // the big letter: beside the steps, then beside the form
-  const card = how.querySelector("li").getBoundingClientRect(), centre = smooth(clamp(1 - (card.top - H * .35) / (H * .6))), room = W - panel.right;
+  const card = how.querySelector("li").getBoundingClientRect(), centre = smooth(clamp(1 - (card.top - H * .35) / (H * .6))), rtl = root.dir === "rtl", room = rtl ? panel.left : W - panel.right;
   const one = phone ? { x: W / 2, y: w.top - (w.top + scrollY - 100) * .5 + 8, em: Math.min(W * 1.12, (w.top + scrollY - 100) * 1.16) } : { x: W * .74, y: H * 1.6, em: H * .8 };
   const two = phone ? { x: W / 2, y: H * mix(.72, .34, centre), em: Math.min(H * .52, W * 1.12) } : { x: mix(W * .74, W * .5, centre), y: H * .57, em: Math.min(H * .92, W * .62) };
-  const three = phone ? { x: W / 2, y: p.top + 104, em: 236 } : { x: panel.right + room / 2, y: H * .54, em: Math.min(H * .84, room * 1.02) };
+  const three = phone ? { x: W / 2, y: p.top + 104, em: 236 } : { x: rtl ? room / 2 : panel.right + room / 2, y: H * .54, em: Math.min(H * .84, room * 1.02) };
   for (const k in one) want[k] = mix(mix(one[k], two[k], a), three[k], b);
   if (phone && ((a < .02 && b < .02) || (b > .98 && f.top > H))) scene.now.y = want.y;
   const through = clamp((H * .55 - h.top) / Math.max(1, h.height - H * .75));

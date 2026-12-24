@@ -1,0 +1,105 @@
+{
+ "laws": {
+  "gdpr": {
+   "name": "GDPR, Article 17",
+   "gives": "The right to ask for personal data to be erased, including a photo that identifies you.",
+   "when": "One month to respond. They can add two more if it's complex, but must tell you.",
+   "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "next": [
+    "Complain to a data protection authority",
+    "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
+   ]
+  },
+  "india": {
+   "name": "IT Rules, 2021, Rule 3(2)",
+   "gives": "The right to complain to a site's Grievance Officer. It covers sites that host what other people post.",
+   "when": "24 hours to acknowledge. 36 hours to settle a request to remove something that invades your privacy, 7 days for other complaints. 2 hours for intimate, morphed or impersonating images.",
+   "source": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+   "next": [
+    "Appeal to the Grievance Appellate Committee within 30 days",
+    "https://gac.gov.in/"
+   ]
+  },
+  "ccpa": {
+   "name": "California Consumer Privacy Act",
+   "gives": "The right to ask larger businesses to delete personal information they collected from you.",
+   "when": "45 days to respond. They can add 45 more if they tell you.",
+   "source": "https://oag.ca.gov/privacy/ccpa",
+   "next": [
+    "Complain to the California Privacy Protection Agency",
+    "https://cppa.ca.gov/"
+   ]
+  },
+  "lgpd": {
+   "name": "LGPD, Article 18",
+   "gives": "The right to have unnecessary, excessive or unlawfully handled personal data deleted.",
+   "when": "The law sets no fixed deadline for deletion. We suggest 15 days.",
+   "source": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "next": [
+    "Send a petition to the ANPD",
+    "https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd"
+   ]
+  },
+  "pipeda": {
+   "name": "PIPEDA, principle 4.3",
+   "gives": "The right to withdraw consent for how a business uses your personal information, within some limits.",
+   "when": "The law sets no fixed deadline for removal. We suggest 30 days.",
+   "source": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/",
+   "next": [
+    "Complain to the Privacy Commissioner",
+    "https://www.priv.gc.ca/en/report-a-concern/"
+   ]
+  },
+  "australia": {
+   "name": "Privacy Act 1988",
+   "gives": "Limits on how covered organisations use your personal information. There's no general right to erasure.",
+   "when": "Give them 30 days before you complain.",
+   "source": "https://www.oaic.gov.au/privacy/your-privacy-rights/social-media-and-online-privacy/photos-and-videos",
+   "next": [
+    "Complain to the OAIC",
+    "https://www.oaic.gov.au/privacy/privacy-complaints"
+   ]
+  },
+  "tida": {
+   "name": "TAKE IT DOWN Act, section 3",
+   "gives": "The right to have intimate images shared without consent removed from US platforms that host users' posts. It covers AI fakes too.",
+   "when": "48 hours after a valid request.",
+   "source": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+   "next": [
+    "Report a platform that ignores you to the FTC",
+    "https://takeitdown.ftc.gov/"
+   ]
+  },
+  "dmca": {
+   "name": "US copyright law, section 512",
+   "gives": "If you took the photo, a way to have it taken down as a copyright owner.",
+   "when": "“Expeditiously”, with no set number of days.",
+   "source": "https://www.copyright.gov/512/",
+   "next": [
+    "Find a site's copyright contact",
+    "https://www.copyright.gov/dmca-directory/"
+   ]
+  }
+ },
+ "checked": "24 December 2026",
+ "plain": {
+  "subject": "Please remove a photo of me from [website]",
+  "body": "Hello,\n\nI'm the person shown in a photo on your website. Please remove it.\n\nWhere it is:\n[link to the page]\n\nWhy:\n- I never agreed to this being published.\n\nWhat I'm asking you to do:\n1. Remove the photo from your website, and delete the image file so its direct link stops working.\n2. Delete any copies, thumbnails and cached versions you control.\n3. Don't publish the photo again, or pass it to anyone else.\n4. Reply to this email when it's done.\n\nI can be recognised in the photo, and I don't want it on your website. Please also treat this as a report under your own privacy policy and terms.\n\nIf you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.\n\nPlease reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing.\n\nIf this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.\n\nThank you,\n[Your name]\n[Your email]"
+ },
+ "gdpr": {
+  "subject": "Erasure request (Article 17 GDPR): photo on [website]",
+  "body": "Hello,\n\nI'm the person shown in a photo on your website. Please remove it.\n\nWhere it is:\n[link to the page]\n\nWhy:\n- I agreed to this before. I'm withdrawing that consent now.\n\nWhat I'm asking you to do:\n1. Remove the photo from your website, and delete the image file so its direct link stops working.\n2. Delete any copies, thumbnails and cached versions you control.\n3. Tell anyone you shared the photo with that I've asked for it to be erased.\n4. Don't publish the photo again, or pass it to anyone else.\n5. Reply to this email when it's done.\n\nThis is a request for erasure under Article 17 of the General Data Protection Regulation (GDPR), to the extent it applies to you. A photo in which I can be recognised is my personal data. The request relies on:\n- Article 17(1)(b), because consent is withdrawn\n- Article 17(1)(c), because I object under Article 21(1) to it being used\nArticle 12(3) asks you to respond without undue delay, and within one month at the latest.\n\nIf you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.\n\nPlease reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing. If I don't hear from you by then, I may complain to my data protection authority.\n\nIf this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.\n\nThank you,\n[Your name]\n[Your email]"
+ },
+ "uk": {
+  "subject": "Erasure request (Article 17 GDPR): photo on [website]",
+  "body": "Hello,\n\nI'm the person shown in a photo on your website. Please remove it.\n\nWhere it is:\n[link to the page]\n\nWhy:\n- I never agreed to this being published.\n\nWhat I'm asking you to do:\n1. Remove the photo from your website, and delete the image file so its direct link stops working.\n2. Delete any copies, thumbnails and cached versions you control.\n3. Tell anyone you shared the photo with that I've asked for it to be erased.\n4. Don't publish the photo again, or pass it to anyone else.\n5. Reply to this email when it's done.\n\nThis is a request for erasure under Article 17 of the UK GDPR, to the extent it applies to you. A photo in which I can be recognised is my personal data. The request relies on:\n- Article 17(1)(c), because I object under Article 21(1) to it being used\n- Article 17(1)(d), because I don't believe there's a lawful basis for it\nArticle 12(3) asks you to respond without undue delay, and within one month at the latest.\n\nIf you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.\n\nPlease reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing. If I don't hear from you by then, I may complain to the Information Commissioner's Office.\n\nIf this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.\n\nThank you,\n[Your name]\n[Your email]"
+ },
+ "india": {
+  "subject": "Complaint to the Grievance Officer: remove photo from [website]",
+  "body": "Hello,\n\nI'm the person shown in a photo on your website. Please remove it.\n\nWhere it is:\n[link to the page]\n\nWhy:\n- I never agreed to this being published.\n\nWhat I'm asking you to do:\n1. Remove the photo from your website, and delete the image file so its direct link stops working.\n2. Delete any copies, thumbnails and cached versions you control.\n3. Don't publish the photo again, or pass it to anyone else.\n4. Reply to this email when it's done.\n\nIf you're an intermediary under India's Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, please treat this as a complaint to your Grievance Officer under Rule 3(2). The content invades my privacy (Rule 3(1)(b)(ii)), and this is a request to remove it. As amended in February 2026, Rule 3(2)(a)(i) asks you to acknowledge it within 24 hours and resolve it within 36 hours. For other complaints the limit is 7 days.\n\nIf you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.\n\nPlease reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing. If I don't hear from you by then, I may complain to the Grievance Appellate Committee.\n\nIf this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.\n\nThank you,\n[Your name]\n[Your email]"
+ },
+ "work": {
+  "subject": "Erasure request (Article 17 GDPR): photo on [website]",
+  "body": "Hello,\n\nI'm the person shown in a photo on your website. Please remove it.\n\nWhere it is:\n[link to the page]\n\nWhy:\n- I agreed to this before. I'm withdrawing that consent now.\n- It's out of date, or gives a misleading picture of me.\n\nWhat I'm asking you to do:\n1. Remove the photo from your website, and delete the image file so its direct link stops working.\n2. Delete any copies, thumbnails and cached versions you control.\n3. Tell anyone you shared the photo with that I've asked for it to be erased.\n4. Don't publish the photo again, or pass it to anyone else.\n5. Reply to this email when it's done.\n\nThis is a request for erasure under Article 17 of the General Data Protection Regulation (GDPR), to the extent it applies to you. A photo in which I can be recognised is my personal data. The request relies on:\n- Article 17(1)(b), because consent is withdrawn\n- Article 17(1)(a), because it's no longer needed\n- Article 17(1)(c), because I object under Article 21(1) to it being used\nArticle 12(3) asks you to respond without undue delay, and within one month at the latest.\n\nIf you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.\n\nPlease reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing. If I don't hear from you by then, I may complain to my data protection authority.\n\nIf this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.\n\nThank you,\n[Your name]\n[Your email]"
+ }
+}
