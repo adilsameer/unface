@@ -99,7 +99,7 @@ guide("remove-photo-from-website-india",
 <p>A site may argue that your photo doesn't invade your privacy, and treat it as an ordinary complaint. Then the 7-day limit applies.</p>
 <h2>Which websites have to follow this?</h2>
 <p>The rule is for <b>intermediaries</b>: services that carry what other people post. Social networks, forums, marketplaces, video sites and blog hosts are examples.</p>
-<p>It doesn't fit a company that put your photo on its own website. You can still write and ask, and the letter says "if you're an intermediary" for that reason. If your case is a <a href="../coaching-institute-using-my-photo/">coaching institute</a> or a <a href="../wedding-photographer-posted-my-photos/">wedding photographer</a>, there's a more useful rule.</p>
+<p>It doesn't fit a company that put your photo on its own website. You can still write and ask. When the form asks who put the photo up, choose “The website itself”, and the letter leaves this rule out. If you're not sure, it says “if you're an intermediary” instead. If your case is a <a href="../coaching-institute-using-my-photo/">coaching institute</a> or a <a href="../wedding-photographer-posted-my-photos/">wedding photographer</a>, there's a more useful rule.</p>
 <h2>How to find the Grievance Officer</h2>
 <p>The rules say an intermediary must publish the officer's name and contact details. Look at the bottom of the site for "Grievance", "Contact" or "Legal", or in its terms. If there's nothing, try <code>grievance@</code> followed by the site's address.</p>
 <h2>The letter</h2>
@@ -145,7 +145,7 @@ guide("former-employer-using-my-photo",
  title="Former employer still using your photo? How to stop it", h1="Your former employer still has your photo online", row="My old company still has my photo",
  desc="You've left, but your face is still on the team page. What regulators and courts have decided, what to ask for, and a short email to send to HR today.",
  answer="Email HR and the company's privacy contact, say when you left, list every page and post your photo is on, and ask for all of them to be removed. In Europe and the UK, regulators and courts have often sided with people who left: Belgium's authority says a few weeks is enough time to take your details and photo down.",
- cta=("why=changed,wrong","Write to my old employer"),
+ cta=("why=changed,wrong&by=site","Write to my old employer"),
  body="""
 <h2>What to ask for</h2>
 <p>Companies often fix the team page and forget the rest. List all of it:</p>
@@ -188,7 +188,7 @@ guide("coaching-institute-using-my-photo",
  title="Coaching institute using your photo? You can stop it", h1="A coaching institute is using your photo", row="A coaching institute put me on a banner",
  desc="Coaching centres in India need your written consent to use your photo, given after your selection. What to send, and where to complain if they won't stop.",
  answer="In India, a coaching centre can't use your name, photo, video or testimonial in an advert without your written consent, and that consent has to be taken after your selection, not when you joined. Ask them in writing to stop. If they don't, complain to the National Consumer Helpline on 1915.",
- cta=("place=in&why=ads,noconsent","Write a letter for their website"),
+ cta=("place=in&why=ads,noconsent&by=site","Write a letter for their website"),
  body="""
 <h2>The rule</h2>
 <p>It comes from the <b>Guidelines for Prevention of Misleading Advertisement in Coaching Sector, 2024</b>, issued by the Central Consumer Protection Authority on 13 November 2024. Clause 4(2) says a successful candidate's name, photo, testimonial or video can't be used in an advert without written consent, taken after the selection.</p>
@@ -226,7 +226,7 @@ guide("wedding-photographer-posted-my-photos",
  title="Wedding photographer posted your photos? Your rights", h1="Your wedding photographer posted your photos", row="My wedding photographer posted us",
  desc="Can a photographer post your wedding? It depends on your contract and country. In India and the UK the law starts on your side. What to check and send.",
  answer="Check your contract first, because a line about \"portfolio use\" may allow it. If the contract says nothing, the law is often on your side in India, where the person who paid is normally the first owner of the copyright, and in the UK, where people who commission private photos have a right to stop them being shown publicly.",
- cta=("why=noconsent","Write to the photographer"),
+ cta=("why=noconsent&by=site","Write to the photographer"),
  body="""
 <h2>Your country makes a big difference</h2>
 <div class="scroll"><table><thead><tr><th>Where</th><th>If the contract says nothing</th></tr></thead><tbody>

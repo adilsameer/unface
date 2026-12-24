@@ -140,6 +140,8 @@ Fotoğrafının olduğu sayfanın adresini yapıştır.
 Bu bir web adresine benzemiyor. Şöyle görünmeli: https://example.com/page.
 Reddedebilirler. Habercilik, kamu yararı, yasal yükümlülükler ve davalar yaygın nedenlerdir.
 Hindistan'ın yeni veri koruma yasasında da silme hakkı var, ancak Mayıs 2027'den önce başlaması beklenmiyor. Bu mektup bu yüzden IT Rules'u kullanıyor.
+Bu fotoğrafı sitenin kendisi yayınladı, bu yüzden Hindistan'ın IT Rules kuralları uymuyor: bunlar başkalarının paylaşımlarını barındıran siteler için. Hindistan'ın yeni veri koruma yasasında silme hakkı var, ancak Mayıs 2027'den önce başlaması beklenmiyor. O zamana kadar bu bir rica, talep değil.
+Bu fotoğrafı sitenin kendisi yayınladıysa Hindistan'ın IT Rules kuralları onu kapsamayabilir. Mektup bunu hesaba katıyor.
 Kaliforniya yasası büyük işletmeleri kapsar ve herkese açık birçok bilgiyi dışarıda bırakır.
 ABD eyaletlerinin çoğu fotoğraf kaldırtmak için genel bir hak tanımaz, bu yüzden mektup talep dayatmaz, rica eder.
 Avustralya'daki birçok küçük işletme Privacy Act kapsamında değildir.
@@ -231,3 +233,7 @@ Unface taslak yazar. Hukuk bürosu değildir ve bu hukuki tavsiye değildir.
 GitHub'da açık kaynak
 Bu sayfa yapay zekâ yardımıyla çevrildi. Yanlış gelen bir şey varsa bize söyle.
 Mektubu yazmak için JavaScript gerekir.
+Fotoğrafı kim yayınladı?
+Hangi kuralın uyduğu buna bağlı.
+Sitenin kendisi, örneğin bir şirket, okul veya mağaza
+Siteyi kullanan biri, örneğin bir gönderide veya ilanda

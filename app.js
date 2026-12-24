@@ -1,5 +1,5 @@
 import { createScene } from "./scene.js";
-import { LAWS, remind as second, PLACES, REASONS, URGENT, WHO, addresses, longDate, readLink, urgentFor, write } from "./rules.js";
+import { LAWS, remind as second, PLACES, POSTED, REASONS, URGENT, WHO, addresses, lawsFor, longDate, readLink, urgentFor, write } from "./rules.js";
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -19,6 +19,7 @@ let step = 1, sent = false, scene = null, linkCount = 0, letter = null, edited =
 
 for (const [id, label] of Object.entries(REASONS)) $("reasons").append(el("label", { className: "chip" }, el("input", { type: "checkbox", value: id, id: "reason-" + id }), el("span", { textContent: t(label) })));
 for (const [id, label] of Object.entries(WHO)) $("who").add(new Option(t(label), id));
+for (const [id, label] of Object.entries(POSTED)) $("posted").add(new Option(t(label), id));
 $("based").add(new Option(t("I'm not sure"), "unsure"));
 for (const [id, label] of Object.entries(PLACES)) { $("home").add(new Option(t(label), id)); $("based").add(new Option(t(label), id)); }
 
@@ -54,9 +55,15 @@ $("based").onchange = () => { $("based").dataset.touched = 1; };
 const reasons = () => [...$("reasons").querySelectorAll("input:checked")].map(i => i.value);
 const answers = () => ({
   who: $("who").value, person: $("person").value, reasons: reasons(), owns: $("owns").checked, about: $("about").value, home: $("home").value, site: $("based").value,
-  name: $("name").value, email: $("email").value, domain: site()?.domain || "", attach: letter?.attach || false,
+  own: ownPage(), name: $("name").value, email: $("email").value, domain: site()?.domain || "", attach: letter?.attach || false,
   links: linkInputs().map(i => readLink(i.value)).filter(r => !r.error).map(r => r.url),
 });
+
+// Only ask who put the photo up when the answer changes the letter. On social media and hosted blogs, it's always a user.
+const usersPost = () => { const s = site(); return !!(s?.platform || s?.hosted); };
+const ownPage = () => usersPost() ? false : $("postedBox").hidden ? undefined : { self: true, user: false }[$("posted").value] ?? "unsure";
+function showPosted() { $("postedBox").hidden = usersPost() || !lawsFor({ home: $("home").value, site: $("based").value, reasons: reasons() }).some(l => l.id === "india" || l.id === "tida"); }
+form.addEventListener("change", showPosted);
 
 function showUrgent() {
   const a = answers(), kind = urgentFor(a), box = $("urgent"); box.replaceChildren();
@@ -103,7 +110,7 @@ function valid() {
 
 function go(to) {
   const from = form.offsetHeight; steps.forEach(s => { s.hidden = +s.dataset.step !== to; });
-  step = to; $("back").hidden = to === 1; $("next").hidden = to === 4; $("next").textContent = t(to === 3 ? "Write my letter" : "Next"); say("");
+  step = to; showPosted(); $("back").hidden = to === 1; $("next").hidden = to === 4; $("next").textContent = t(to === 3 ? "Write my letter" : "Next"); say("");
   $("progress").setAttribute("aria-label", t("Step {n} of 4", { n: to })); [...$("progress").children].forEach((bar, i) => bar.classList.toggle("on", i < to));
   if (to === 4) { showLetter(); tell("letter-finished"); }
   const after = form.offsetHeight;
@@ -173,7 +180,7 @@ function showLetter() {
 }
 
 function again() {
-  form.reset(); $("links").replaceChildren(); linkCount = 0; addLink(); letter = null; delete $("based").dataset.touched; $("site").replaceChildren(); $("result").replaceChildren(); $("who").onchange(); showUrgent(); go(1); linkInputs()[0].focus();
+  form.reset(); $("links").replaceChildren(); linkCount = 0; addLink(); letter = null; delete $("based").dataset.touched; $("site").replaceChildren(); $("result").replaceChildren(); $("who").onchange(); showUrgent(); showPosted(); go(1); linkInputs()[0].focus();
 }
 
 function save(blob, name) { const l = el("a", { href: URL.createObjectURL(blob), download: name }); l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000); }
@@ -213,7 +220,7 @@ function celebrate(text) { tell("letter-taken"); toast(text); sent = true; if (!
 /* ---------- Arriving from a guide: ?place=in&why=ads ticks those answers for you ---------- */
 
 {
-  const ask = new URLSearchParams(location.search), place = ask.get("place"), who = ask.get("who");
+  const ask = new URLSearchParams(location.search), place = ask.get("place"), who = ask.get("who"); if (ask.get("by") === "site") $("posted").value = "self";
   if (Object.hasOwn(WHO, who ?? "")) { $("who").value = who; $("who").onchange(); } if (Object.hasOwn(PLACES, place ?? "")) $("home").value = place;
   for (const r of (ask.get("why") || "").split(",")) if (Object.hasOwn(REASONS, r)) $("reason-" + r).checked = true;
   if (place || who || ask.get("why")) showUrgent();

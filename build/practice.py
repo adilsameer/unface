@@ -27,7 +27,8 @@ write("practice/index.html",head("Practice page: try Unface on a made-up company
   <div class="cols"><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#before">Before you start</a></li>{"".join(f'<li><a href="#{i}">{E(t)}</a></li>' for i,t,_,_ in CASES)}<li><a href="#compare">Compare it with a plain chat</a></li></ul></nav>
   <article class="read">
     <h2 id="before">Before you start</h2>
-    <ol><li><a href="https://github.com/adilsameer/unface/tree/master/plugin#install" target="_blank" rel="noopener noreferrer">Add the Unface plugin</a> to your assistant.</li><li>Start a new chat for each message, so one answer doesn't help the next.</li><li>In ChatGPT, choose Unface with <b>@</b> before you paste.</li></ol>{cases}
+    <ol><li><a href="https://github.com/adilsameer/unface/tree/master/plugin#install" target="_blank" rel="noopener noreferrer">Add the Unface plugin</a> to your assistant.</li><li>Start a new chat for each message, so one answer doesn't help the next.</li><li>In ChatGPT, choose Unface with <b>@</b> before you paste.</li></ol>
+    <p>No plugin? You can try the first one on <a href="../?place=in&amp;why=wrong&amp;by=site#start">the website</a> too. Paste <code>{TEAM}</code> as the link.</p>{cases}
     <h2 id="compare">Compare it with a plain chat</h2>
     <p>Turn the plugin off, start a new chat, and paste the same message without the words “Use Unface”. Then score both answers:</p>
     <ul>{"".join(f"<li>{x}</li>" for x in SCORE)}</ul>

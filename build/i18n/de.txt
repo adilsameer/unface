@@ -140,6 +140,8 @@ Darin sind Leerzeichen. Kopiere die Adresse direkt aus der Adresszeile des Brows
 Das sieht nicht nach einer Webadresse aus. Sie sollte so aussehen: https://example.com/page.
 Sie dürfen ablehnen. Häufige Gründe sind Berichterstattung, öffentliches Interesse, gesetzliche Pflichten und Gerichtsverfahren.
 Indiens neues Datenschutzgesetz kennt auch ein Recht auf Löschung, es gilt aber voraussichtlich erst ab Mai 2027. Deshalb nutzt dieses Schreiben die IT Rules.
+Die Website hat dieses Foto selbst veröffentlicht, deshalb passen Indiens IT Rules nicht: Sie gelten für Seiten, auf denen andere etwas veröffentlichen. Indiens neues Datenschutzgesetz kennt ein Recht auf Löschung, es gilt aber voraussichtlich erst ab Mai 2027. Bis dahin ist das eine Bitte, keine Forderung.
+Falls die Website dieses Foto selbst veröffentlicht hat, gelten Indiens IT Rules für sie vielleicht nicht. Das Schreiben berücksichtigt das.
 Das Gesetz in Kalifornien gilt für größere Unternehmen und nimmt viele öffentliche Informationen aus.
 Die meisten US-Bundesstaaten kennen kein allgemeines Recht auf Entfernung eines Fotos. Dieses Schreiben bittet deshalb, statt zu fordern.
 Viele kleine Unternehmen in Australien fallen nicht unter den Privacy Act.
@@ -231,3 +233,7 @@ Unface schreibt Entwürfe. Es ist keine Kanzlei, und das ist keine Rechtsberatun
 Quelloffen auf GitHub
 Diese Seite wurde mit Hilfe von KI übersetzt. Wenn etwas falsch klingt, sag es uns.
 Für das Schreiben wird JavaScript benötigt.
+Wer hat das Foto veröffentlicht?
+Davon hängt ab, welche Regel passt.
+Die Website selbst, etwa eine Firma, Schule oder ein Geschäft
+Jemand, der die Website nutzt, etwa in einem Beitrag oder Inserat

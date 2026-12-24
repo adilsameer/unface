@@ -140,6 +140,8 @@ Há espaços no endereço. Copie direto da barra do navegador.
 Isso não parece um endereço de site. Deveria ser como https://example.com/page.
 Eles podem dizer não. Motivos comuns são jornalismo, interesse público, obrigações legais e processos judiciais.
 A nova lei de proteção de dados da Índia também tem direito ao apagamento, mas não deve começar antes de maio de 2027. Por isso esta carta usa as IT Rules.
+O próprio site publicou esta foto, então as IT Rules da Índia não se encaixam: elas valem para sites que hospedam o que outras pessoas publicam. A nova lei de proteção de dados da Índia tem direito ao apagamento, mas não deve começar antes de maio de 2027. Até lá, isto é um pedido, não uma exigência.
+Se o próprio site publicou esta foto, as IT Rules da Índia podem não valer para ele. A carta já leva isso em conta.
 A lei da Califórnia vale para empresas maiores e deixa de fora muita informação pública.
 A maioria dos estados dos EUA não dá um direito geral de remover uma foto, então esta carta pede em vez de exigir.
 Muitas pequenas empresas da Austrália não estão sujeitas à Privacy Act.
@@ -231,3 +233,7 @@ O Unface escreve rascunhos. Não é um escritório de advocacia, e isto não é 
 Código aberto no GitHub
 Esta página foi traduzida com ajuda de IA. Se algo soar errado, avise.
 Para escrever a carta é preciso JavaScript.
+Quem publicou a foto?
+Isso define qual regra se aplica.
+O próprio site, como uma empresa, escola ou loja
+Alguém que usa o site, por exemplo em um post ou anúncio

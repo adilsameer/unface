@@ -39,7 +39,7 @@ Follow `references/find-the-contact.md`. If you can open web pages, read the sit
 
 Check two more things while you're there:
 
-- **Who put the photo up?** If it's the site's own page, such as a team page, an advert or a portfolio, set `own` to `true`. If a user posted it on a forum, marketplace or social site, leave it out. India's grievance rule only fits the second kind.
+- **Who put the photo up?** If it's the site's own page, such as a team page, an advert or a portfolio, set `own` to `true`. If a user posted it on a forum, marketplace or social site, leave it out. If you can't tell, use `"unsure"`. India's grievance rule only fits the second kind.
 - **Does their privacy policy cover requests to erase personal data?** If you read that there, put the link in `policy`. It's often the strongest point in the letter. Tell the user the exact wording if it's limited, for example to people with an account.
 
 ## 3. Write the letter with the script
@@ -74,7 +74,7 @@ JSON
 | `links` | The pages that show the photo. For the image file's own address, use `about`, or the letter will talk about two photos. |
 | `about` | What to look for on the page, in a few words. Add the image file's address here if you know it. |
 | `note` | One short, true sentence in the user's own words that explains the reason. Optional. |
-| `own` | `true` if the website put the photo up itself |
+| `own` | `true` if the website put the photo up itself, `"unsure"` if you can't tell |
 | `listing` | `true` if their name or profile is next to the photo and they want that gone too |
 | `policy` | Link to the site's privacy policy, only if you read there that it covers erasure requests |
 | `owns` | `true` only if the user took the photo and says they own the copyright. It adds a notice made under penalty of perjury, so ask first. |

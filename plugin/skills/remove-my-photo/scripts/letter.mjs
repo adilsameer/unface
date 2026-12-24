@@ -26,7 +26,7 @@ if (given.policy && !/^https:\/\//.test(given.policy)) stop("`policy` is the ful
 const code = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", ref = given.ref ?? (second ? "" : "UF-" + [...crypto.getRandomValues(new Uint8Array(5))].map(n => code[n % code.length]).join(""));
 const a = {
   links: pages.map(p => p.url), domain: page.domain, who, person: given.person, reasons, home: given.home, site: given.site && given.site !== "unsure" ? given.site : page.place ?? "unsure",
-  about: given.about ?? "", note: given.note ?? "", own: given.own === true, listing: given.listing === true, policy: /^https:\/\//.test(given.policy ?? "") ? given.policy : "", owns: given.owns === true, attach: given.attach === true, name: given.name?.trim() || "[Your name]", email: given.email?.trim() || "[Your email]", ref,
+  about: given.about ?? "", note: given.note ?? "", own: given.own === "unsure" || given.own === true ? given.own : undefined, listing: given.listing === true, policy: /^https:\/\//.test(given.policy ?? "") ? given.policy : "", owns: given.owns === true, attach: given.attach === true, name: given.name?.trim() || "[Your name]", email: given.email?.trim() || "[Your email]", ref,
 };
 
 const urgent = urgentFor(a);

@@ -140,6 +140,8 @@ Ci sono degli spazi. Copia l'indirizzo direttamente dalla barra del browser.
 Non sembra un indirizzo web. Dovrebbe essere come https://example.com/page.
 Possono rifiutare. I motivi comuni sono informazione giornalistica, interesse pubblico, obblighi di legge e cause in corso.
 Anche la nuova legge indiana sui dati prevede un diritto alla cancellazione, ma non dovrebbe partire prima di maggio 2027. Per questo la lettera usa le IT Rules.
+Il sito ha pubblicato questa foto da sé, quindi le IT Rules indiane non sono adatte: valgono per i siti che ospitano ciò che pubblicano altri. La nuova legge indiana sui dati prevede un diritto alla cancellazione, ma non dovrebbe partire prima di maggio 2027. Fino ad allora questa è una richiesta, non una pretesa.
+Se il sito ha pubblicato questa foto da sé, le IT Rules indiane potrebbero non valere. La lettera ne tiene conto.
 La legge della California riguarda le aziende più grandi ed esclude molte informazioni pubbliche.
 La maggior parte degli stati USA non dà un diritto generale a far rimuovere una foto, quindi questa lettera chiede invece di pretendere.
 Molte piccole aziende australiane non rientrano nel Privacy Act.
@@ -231,3 +233,7 @@ Unface scrive bozze. Non è uno studio legale e questa non è consulenza legale.
 Codice aperto su GitHub
 Questa pagina è stata tradotta con l'aiuto dell'IA. Se qualcosa suona strano, diccelo.
 Per scrivere la lettera serve JavaScript.
+Chi ha pubblicato la foto?
+Da questo dipende quale regola si applica.
+Il sito stesso, come un'azienda, una scuola o un negozio
+Qualcuno che usa il sito, per esempio in un post o un annuncio

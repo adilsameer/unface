@@ -140,6 +140,8 @@ That has spaces in it. Copy the address straight from your browser's address bar
 That doesn't look like a web address. It should look like https://example.com/page.
 They can say no. News reporting, public interest, legal duties and court cases are common reasons.
 India's newer data protection law also has a right to erasure, but it isn't expected to start until May 2027. That's why this letter uses the IT Rules.
+The site put this photo up itself, so India's IT Rules don't fit: they're for sites that host what other people post. India's newer data protection law has a right to erasure, but it isn't expected to start until May 2027. Until then this is a request, not a demand.
+If the website put this photo up itself, India's IT Rules may not cover it. The letter allows for that.
 California's law covers larger businesses, and leaves out a lot of publicly available information.
 Most US states don't give you a general right to have a photo removed, so this letter asks rather than demands.
 Many small Australian businesses aren't covered by the Privacy Act.
@@ -231,3 +233,7 @@ Unface writes drafts. It isn't a law firm, and this isn't legal advice.
 Open source on GitHub
 This page was translated with the help of AI. If something sounds wrong, tell us.
 The letter writer needs JavaScript.
+Who put the photo up?
+It changes which rule fits.
+The website itself, like a company, school or shop
+Someone who uses the site, like in a post or listing

@@ -140,6 +140,8 @@ Ada spasi di dalamnya. Salin alamat langsung dari bilah alamat browser.
 Itu tidak seperti alamat web. Seharusnya seperti https://example.com/page.
 Mereka bisa menolak. Alasan umumnya pemberitaan, kepentingan umum, kewajiban hukum, dan kasus pengadilan.
 Undang-undang data baru India juga punya hak penghapusan, tetapi diperkirakan baru berlaku Mei 2027. Karena itu surat ini memakai IT Rules.
+Situs itu sendiri yang memasang foto ini, jadi IT Rules India tidak cocok: aturan itu untuk situs yang memuat kiriman orang lain. Undang-undang data baru India punya hak penghapusan, tetapi diperkirakan baru berlaku Mei 2027. Sampai saat itu, ini permintaan, bukan tuntutan.
+Jika situs itu sendiri yang memasang foto ini, IT Rules India mungkin tidak berlaku untuknya. Surat ini sudah memperhitungkannya.
 Hukum California berlaku untuk bisnis besar dan mengecualikan banyak informasi yang sudah publik.
 Sebagian besar negara bagian AS tidak memberi hak umum untuk menghapus foto, jadi surat ini meminta, bukan menuntut.
 Banyak bisnis kecil di Australia tidak tercakup Privacy Act.
@@ -231,3 +233,7 @@ Unface menulis draf. Ini bukan firma hukum, dan ini bukan nasihat hukum.
 Sumber terbuka di GitHub
 Halaman ini diterjemahkan dengan bantuan AI. Jika ada yang terdengar salah, beri tahu kami.
 Penulis surat ini membutuhkan JavaScript.
+Siapa yang memasang foto itu?
+Ini menentukan aturan mana yang cocok.
+Situs itu sendiri, seperti perusahaan, sekolah, atau toko
+Seseorang yang memakai situs itu, misalnya dalam kiriman atau iklan

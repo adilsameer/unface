@@ -62,17 +62,20 @@ export function readLink(text) {
 
 const has = (a, ...r) => r.some(x => a.reasons.includes(x));
 
+// Who published it: "self" is the site's own page, "user" is somebody's post. It decides whether rules for hosting sites fit.
+export const POSTED = { "": "I'm not sure", self: "The website itself, like a company, school or shop", user: "Someone who uses the site, like in a post or listing" };
+
 export function lawsFor(a) {
   const from = (place, live) => a.home === place ? live : null, there = place => a.site === place ? "The website is based there" : null;
   const list = [];
   const eu = from("eu", "You live there") || there("eu"), uk = from("uk", "You live there") || there("uk");
   if (eu || uk) list.push({ id: "gdpr", eu, uk });
-  if ((from("in", 1) || there("in")) && !a.own) list.push({ id: "india" }); // that rule is for sites hosting other people's posts
+  if ((from("in", 1) || there("in")) && a.own !== true) list.push({ id: "india" }); // that rule is for sites hosting other people's posts
   if (a.home === "ca_us") list.push({ id: "ccpa" });
   if (from("br", 1) || there("br")) list.push({ id: "lgpd" });
   if (from("ca", 1) || there("ca")) list.push({ id: "pipeda" });
   if (from("au", 1) || there("au")) list.push({ id: "australia" });
-  if (has(a, "intimate") && !a.own && (["us", "ca_us"].includes(a.home) || a.site === "us" || a.site === "unsure")) list.push({ id: "tida" });
+  if (has(a, "intimate") && a.own !== true && (["us", "ca_us"].includes(a.home) || a.site === "us" || a.site === "unsure")) list.push({ id: "tida" });
   if (has(a, "mine") && a.owns) list.push({ id: "dmca" });
   return list;
 }
@@ -192,15 +195,15 @@ export function write(a, today = new Date()) {
   p.push((a.attach
     ? "I've attached an ID with the details you don't need covered up. Please use it only to confirm who I am, then delete it."
     : "If you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.") + proof);
-  const body = laws.map(l => l.id === "gdpr" && a.home === "uk" ? "the Information Commissioner's Office" : REGULATOR[l.id]).find(Boolean);
-  p.push(`Please reply by ${longDate(deadline)}. If you think you can keep the ${photo} online, tell me the legal reason in writing.${body ? ` If I don't hear from you by then, I may complain to ${body}.` : ""}`);
+  const body = laws.map(l => l.id === "gdpr" && a.home === "uk" ? "the Information Commissioner's Office" : REGULATOR[l.id]).find(Boolean), maybe = a.own === "unsure" && body === REGULATOR.india;
+  p.push(`Please reply by ${longDate(deadline)}. If you think you can keep the ${photo} online, tell me the legal reason in writing.${maybe ? ` If those rules cover you and I don't hear from you by then, I may complain to ${body}.` : body ? ` If I don't hear from you by then, I may complain to ${body}.` : ""}`);
   p.push("If this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.");
   const sign = (a.name || "").trim();
   p.push(`Thank you,\n${on("tida") || on("dmca") ? "/s/ " : ""}${sign}${a.email ? "\n" + a.email.trim() : ""}${a.ref ? `\nReference: ${a.ref}` : ""}`);
 
-  const title = on("tida") ? `Urgent: TAKE IT DOWN Act removal request for ${a.domain}` : on("gdpr") ? `Erasure request (Article 17 GDPR): ${photo} on ${a.domain}` : on("india") ? `Complaint to the Grievance Officer: remove ${photo} from ${a.domain}` : on("dmca") ? `Copyright notice and removal request: ${photo} on ${a.domain}` : `Please remove ${many ? "photos of" : "a photo of"} ${v("me", a.who === "child" ? "my child" : "someone I'm helping")} from ${a.domain}`;
+  const title = on("tida") ? `Urgent: TAKE IT DOWN Act removal request for ${a.domain}` : on("gdpr") ? `Erasure request (Article 17 GDPR): ${photo} on ${a.domain}` : on("india") && !maybe ? `Complaint to the Grievance Officer: remove ${photo} from ${a.domain}` : on("dmca") ? `Copyright notice and removal request: ${photo} on ${a.domain}` : `Please remove ${many ? "photos of" : "a photo of"} ${v("me", a.who === "child" ? "my child" : "someone I'm helping")} from ${a.domain}`;
   const subject = title + (a.ref ? ` (ref. ${a.ref})` : "");
-  return { subject, body: p.join("\n\n"), regulator: body, laws: laws.map(l => ({ ...LAWS[l.id], id: l.id })), deadline, limits: limits(a, id) };
+  return { subject, body: p.join("\n\n"), regulator: maybe ? null : body, laws: laws.map(l => ({ ...LAWS[l.id], id: l.id })), deadline, limits: limits(a, id) };
 }
 
 // What each law is, in plain words, with the official page.
@@ -218,7 +221,8 @@ export const LAWS = {
 function limits(a, id) {
   const out = ["They can say no. News reporting, public interest, legal duties and court cases are common reasons."];
   if (id.includes("india")) out.push("India's newer data protection law also has a right to erasure, but it isn't expected to start until May 2027. That's why this letter uses the IT Rules.");
-  if (a.own && a.home === "in") out.push("The site put this photo up itself, so India's IT Rules don't fit: they're for sites that host what other people post. India's newer data protection law has a right to erasure, but it isn't expected to start until May 2027. Until then this is a request, not a demand.");
+  if (a.own === true && (a.home === "in" || a.site === "in")) out.push("The site put this photo up itself, so India's IT Rules don't fit: they're for sites that host what other people post. India's newer data protection law has a right to erasure, but it isn't expected to start until May 2027. Until then this is a request, not a demand.");
+  if (a.own === "unsure" && id.includes("india")) out.push("If the website put this photo up itself, India's IT Rules may not cover it. The letter allows for that.");
   if (a.policy) out.push("The letter points to their own privacy policy. That isn't a law, but it's fair to quote it back if they refuse. Read the exact words first: some policies only promise this to people with an account.");
   if (id.includes("ccpa")) out.push("California's law covers larger businesses, and leaves out a lot of publicly available information.");
   if (a.home === "us" && !id.some(x => ["gdpr", "india", "lgpd", "pipeda", "australia", "tida", "dmca"].includes(x))) out.push("Most US states don't give you a general right to have a photo removed, so this letter asks rather than demands.");

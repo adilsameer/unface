@@ -140,6 +140,8 @@ Tiene espacios. Copia la dirección directamente de la barra del navegador.
 Eso no parece una dirección web. Debería ser como https://example.com/page.
 Pueden negarse. Los motivos habituales son la labor informativa, el interés público, las obligaciones legales y los procesos judiciales.
 La nueva ley de protección de datos de la India también incluye un derecho de supresión, pero no se espera que empiece hasta mayo de 2027. Por eso esta carta usa las IT Rules.
+El propio sitio publicó esta foto, así que las IT Rules de la India no encajan: son para sitios que alojan lo que publican otros. La nueva ley de protección de datos de la India incluye un derecho de supresión, pero no se espera que empiece hasta mayo de 2027. Hasta entonces, esto es una petición, no una exigencia.
+Si el propio sitio publicó esta foto, puede que las IT Rules de la India no se le apliquen. La carta ya lo tiene en cuenta.
 La ley de California se aplica a empresas grandes y deja fuera mucha información pública.
 La mayoría de los estados de EE. UU. no dan un derecho general a retirar una foto, así que esta carta pide en lugar de exigir.
 Muchas empresas pequeñas de Australia no están sujetas a la Privacy Act.
@@ -231,3 +233,7 @@ Unface escribe borradores. No es un bufete y esto no es asesoramiento legal.
 Código abierto en GitHub
 Esta página se tradujo con ayuda de IA. Si algo suena mal, dínoslo.
 Para escribir la carta hace falta JavaScript.
+¿Quién publicó la foto?
+De esto depende qué norma se aplica.
+El propio sitio, como una empresa, un colegio o una tienda
+Alguien que usa el sitio, por ejemplo en una publicación o un anuncio

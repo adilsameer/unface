@@ -140,6 +140,8 @@ Il y a des espaces. Copiez l'adresse directement depuis la barre du navigateur.
 Cela ne ressemble pas à une adresse web. Elle devrait être de la forme https://example.com/page.
 Ils peuvent refuser. Les raisons courantes sont l'information, l'intérêt public, les obligations légales et les procédures judiciaires.
 La nouvelle loi indienne sur les données prévoit aussi un droit à l'effacement, mais il ne devrait pas s'appliquer avant mai 2027. Cette lettre s'appuie donc sur les IT Rules.
+Le site a publié cette photo lui-même, donc les IT Rules indiennes ne conviennent pas : elles visent les sites qui hébergent ce que d'autres publient. La nouvelle loi indienne sur les données prévoit un droit à l'effacement, mais il ne devrait pas s'appliquer avant mai 2027. D'ici là, c'est une demande, pas une exigence.
+Si le site a publié cette photo lui-même, les IT Rules indiennes ne s'appliquent peut-être pas à lui. La lettre en tient compte.
 La loi californienne vise les grandes entreprises et exclut beaucoup d'informations publiques.
 La plupart des États américains ne donnent pas de droit général au retrait d'une photo, cette lettre demande donc sans exiger.
 Beaucoup de petites entreprises australiennes ne sont pas soumises au Privacy Act.
@@ -231,3 +233,7 @@ Unface rédige des brouillons. Ce n'est pas un cabinet d'avocats et ceci n'est p
 Code ouvert sur GitHub
 Cette page a été traduite avec l'aide de l'IA. Si quelque chose sonne faux, dites-le-nous.
 L'outil de rédaction a besoin de JavaScript.
+Qui a publié la photo ?
+Cela détermine la règle qui s'applique.
+Le site lui-même, comme une entreprise, une école ou une boutique
+Quelqu'un qui utilise le site, par exemple dans un post ou une annonce
