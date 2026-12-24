@@ -283,24 +283,28 @@ function place() {
   scene.redraw();
 }
 
+// No graphics chip, or too slow for the animation: a still picture of the letter instead.
+function stillPicture() {
+  if (root.classList.contains("no-scene")) return;
+  scene = null; root.classList.remove("scene", "faceless"); root.classList.add("no-scene"); const home = new URL("assets/", import.meta.url);
+  document.querySelector(".hero").prepend(el("img", { className: "still", src: home + "u.svg", alt: "" })); document.querySelector(".tool").append(el("img", { className: "still", src: home + "u-white.svg", alt: "" }));
+}
+
 async function startScene() {
   try { await document.fonts.load("900 expanded 100px Mona"); scene = await createScene($("scene"), { still: calm }); } catch (e) { console.warn(e); }
-  if (!scene) { // no graphics support: a still picture of the letter instead
-    root.classList.add("no-scene"); const home = new URL("assets/", import.meta.url);
-    document.querySelector(".hero").prepend(el("img", { className: "still", src: home + "u.svg", alt: "" })); document.querySelector(".tool").append(el("img", { className: "still", src: home + "u-white.svg", alt: "" })); return;
-  }
-  root.classList.add("scene"); drawWord(); place(); Object.assign(scene.now, scene.want, { level: -.2 });
+  if (!scene) return stillPicture();
+  scene.onstop = stillPicture; root.classList.add("scene"); drawWord(); place(); Object.assign(scene.now, scene.want, { level: -.2 });
   // the eyes watch the field you're filling in
   scene.gaze = () => { const e = document.activeElement; if (!form.contains(e) || !e.matches("input, select, textarea") || scene.now.y > innerHeight * 1.2) return null; const r = e.getBoundingClientRect(); return [r.left + Math.min(r.width / 2, 20 + (e.value?.length || 0) * 9), r.top + Math.min(r.height / 2, innerHeight)]; };
   if (!calm) scene.onframe = place; else addEventListener("scroll", place, { passive: true });
-  new ResizeObserver(() => { if (word.offsetWidth !== sheetWidth) { drawWord(); place(); } }).observe(hero);
+  new ResizeObserver(() => { if (scene && word.offsetWidth !== sheetWidth) { drawWord(); place(); } }).observe(hero);
   let wiped = 0;
-  addEventListener("pointermove", e => { scene.move(e.clientX, e.clientY); wiped++; }, { passive: true });
-  addEventListener("pointerdown", e => { scene.move(e.clientX, e.clientY, true); scene.drop(e.clientX, e.clientY); }, { passive: true });
-  addEventListener("touchmove", e => { const t = e.touches[0]; scene.move(t.clientX, t.clientY); }, { passive: true });
+  addEventListener("pointermove", e => { scene?.move(e.clientX, e.clientY); wiped++; }, { passive: true });
+  addEventListener("pointerdown", e => { scene?.move(e.clientX, e.clientY, true); scene?.drop(e.clientX, e.clientY); }, { passive: true });
+  addEventListener("touchmove", e => { const t = e.touches[0]; scene?.move(t.clientX, t.clientY); }, { passive: true });
   // run a finger across the name once, to show what it does
   if (!calm && scrollY < 50) setTimeout(() => {
-    const t0 = performance.now(), run = now => { const t = (now - t0) / 1500; if (t > 1 || wiped > 3 || scrollY > 80) return; const r = word.getBoundingClientRect(); scene.move(r.left + r.width * (.02 + smooth(t) * .96), r.top + dots.base - dots.size * (.26 + Math.sin(t * 7) * .12), t < .02); requestAnimationFrame(run); }; requestAnimationFrame(run);
+    const t0 = performance.now(), run = now => { const t = (now - t0) / 1500; if (!scene || t > 1 || wiped > 3 || scrollY > 80) return; const r = word.getBoundingClientRect(); scene.move(r.left + r.width * (.02 + smooth(t) * .96), r.top + dots.base - dots.size * (.26 + Math.sin(t * 7) * .12), t < .02); requestAnimationFrame(run); }; requestAnimationFrame(run);
   }, 2400);
 }
 

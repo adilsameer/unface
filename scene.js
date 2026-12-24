@@ -100,7 +100,9 @@ void main(){
 }`;
 
 export async function createScene(canvas, { still = false } = {}) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  // No graphics chip means the processor would draw every pixel, and the page would freeze. Then there's a still picture instead.
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
+  const chip = gl?.getExtension("WEBGL_debug_renderer_info"); if (chip && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(chip.UNMASKED_RENDERER_WEBGL))) return null;
   if (!gl || !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) return null;
 
   const program = (v, f) => {
@@ -147,7 +149,7 @@ export async function createScene(canvas, { still = false } = {}) {
   // What the page asks for. Everything eases towards these values.
   const want = { x: innerWidth / 2, y: innerHeight * 2, em: 500, show: 0, gone: 0, nameGone: 0, level: 0, fill: 0, top: 1e5, bottom: 2e5 }, is = { ...want };
   const word = { box: [0, 0, 1, 1], name: [0, 0, 1, 0], tex: texture(1, 1, gl.R8, gl.RED, gl.UNSIGNED_BYTE), glyph: texture(1, 1, gl.R8, gl.RED, gl.UNSIGNED_BYTE) };
-  let W = 0, H = 0, dpr = 1, soup = [], last = 0, id = 0, slow = 0, frames = 0, quality = 1, splash = null;
+  let stopped = false, W = 0, H = 0, dpr = 1, soup = [], last = 0, id = 0, spent = 0, frames = 0, quality = 1, splash = null;
   const mouse = { x: .5, y: .5, lx: .5, ly: .5, push: 0, seen: 0 }, look1 = [0, 0], look2 = [0, 0], api = {};
 
   function resize() {
@@ -172,6 +174,15 @@ export async function createScene(canvas, { still = false } = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 3); soup.reverse();
   }
 
+  // Draw fewer pixels on slower devices, and stop altogether if that isn't enough. Long gaps are ignored: the tab was in the background.
+  function pace(gap) {
+    if (gap > 3000) return;
+    spent += gap; if (++frames < 90 && spent < 2500) return;
+    const usual = spent / frames; spent = frames = 0;
+    if (usual > 50 && quality <= .5) stop(); else if (usual > 24 && quality > .5) { quality = usual > 90 ? .5 : quality * .75; resize(); }
+  }
+  function stop() { stopped = true; cancelAnimationFrame(id); api.onstop?.(); }
+
   // Eyes follow the pointer, or the field you're filling in, and wander when there's neither.
   function follow(look, x, y, time, ease) {
     const [gx, gy] = still ? [x, y] : api.gaze?.() ?? (mouse.seen ? [mouse.x * W, mouse.y * H] : [x + Math.sin(time * .6) * 300, y + Math.cos(time * .43) * 160]);
@@ -183,8 +194,7 @@ export async function createScene(canvas, { still = false } = {}) {
     if (!W) return;
     api.onframe?.();
     const gap = t - last, dt = Math.min(gap / 1000, .05) || .016; last = t;
-    // draw fewer pixels on slower devices
-    if (!still && gap < 400 && ++frames > 20) { slow = slow * .95 + gap * .05; if (frames > 90 && slow > 24 && quality > .5) { quality *= .75; frames = 0; slow = 0; resize(); } }
+    if (!still) { pace(gap); if (stopped) return; }
     const ease = still ? 1 : 1 - Math.exp(-dt * 6), time = still ? 8 : t / 1000;
     for (const k in want) is[k] += (want[k] - is[k]) * ease;
     if (!still) {
@@ -201,11 +211,11 @@ export async function createScene(canvas, { still = false } = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const loop = t => { draw(t); id = requestAnimationFrame(loop); };
-  const run = () => { cancelAnimationFrame(id); if (!document.hidden && !still) id = requestAnimationFrame(loop); };
+  const loop = t => { draw(t); if (!stopped) id = requestAnimationFrame(loop); };
+  const run = () => { cancelAnimationFrame(id); if (!document.hidden && !still && !stopped) id = requestAnimationFrame(loop); };
   resize(); new ResizeObserver(resize).observe(canvas);
   document.addEventListener("visibilitychange", run); run();
-  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(id); document.documentElement.classList.add("no-scene"); });
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); stop(); });
 
   return Object.assign(api, {
     want, now: is,
