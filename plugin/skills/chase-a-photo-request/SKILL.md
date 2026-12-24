@@ -1,6 +1,6 @@
 ---
 name: chase-a-photo-request
-description: Follow a photo removal request until the photo is gone. Checks whether the photo is still on the page, says what to do next, writes the second letter or a complaint, and keeps a dated before-and-after record. Use when someone wants their photo request followed up or checked, says a website ignored or refused them, the deadline passed, they need proof or evidence, a scheduled check on a request like UF-7K2MP is due, or asks where to complain about a photo that's still online.
+description: Follow a photo removal request until the photo is gone. Checks whether the photo is still on the page, says what to do next, writes the second letter or a complaint, and keeps a dated before-and-after record. Use when someone wants their photo request followed up or checked, says a website ignored or refused them, the deadline passed, they need proof or evidence, a scheduled check on a request with a UF- code is due, or asks where to complain about a photo that's still online.
 ---
 
 # Stay on it until the photo is gone
@@ -16,7 +16,7 @@ You look at the page, write down what you saw, and let the script pick the next 
 - **Don't get around a block.** If a site blocks automated reading or asks for a sign-in, stop there. Don't look for a way around it. Ask the user to open the page themselves.
 - **If you couldn't read the page, say so.** An error, a sign-in wall or a blank page is `unclear`, never `gone`.
 - **Look only for the photo the user pointed to.** Don't identify anyone, don't match faces, and don't run a face search.
-- **Look in their email only if they said yes to that,** and then set `mail` to `true` in the case. Search only for the reference code (like `UF-7K2MP`), and read nothing else.
+- **Look in their email only if they said yes to that,** and then set `mail` to `true` in the case. Search only for the reference code from the letter, and read nothing else.
 - **Don't save the page to a public web archive.** That puts a second copy of the photo online.
 - **Intimate images:** no pictures in the case, ever. If anyone in it was under 18, don't keep a case. Read `references/urgent.md`.
 
@@ -32,7 +32,7 @@ Keep one file, `case.json`. Start it before the first letter goes out, so there'
 
 ```json
 {
-  "letter": { "links": ["https://example.com/team"], "who": "me", "reasons": ["wrong"], "home": "in", "own": true, "name": "", "email": "", "ref": "UF-7K2MP" },
+  "letter": { "links": ["https://example.com/team"], "who": "me", "reasons": ["wrong"], "home": "in", "own": true, "name": "", "email": "", "ref": "[the code from their first letter]" },
   "image": "https://example.com/img/me.webp",
   "sent": "2026-12-24",
   "second": "",
@@ -46,7 +46,7 @@ Keep one file, `case.json`. Start it before the first letter goes out, so there'
 }
 ```
 
-- `letter`: the same answers as the first letter, with its reference code. If they wrote the first letter without Unface, make up a code in the same form.
+- `letter`: the same answers as the first letter, with its reference code. If they wrote the first letter without Unface, make a code: `UF-`, the first three letters of the website's name in capitals, and the day it was sent in two digits.
 - `page` and `file`: `there`, `gone` or `unclear`. Leave out `file` if there's no separate address.
 - `reply`: `none`, `agreed`, `refused` or `asked` (they want proof of identity). Put their reason in `reply_said`, in their words.
 - `sent` and `second`: the days the user really sent them. Ask; don't assume.

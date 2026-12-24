@@ -9,37 +9,40 @@ const date = t => t.replace(/Please reply by .*?\. If/, "Please reply by [date].
 const why = r => only({ reasons: [r] }, /^Why:/).split("\n")[1];
 const parts = [["India", { home: "in" }, /^If you're an intermediary/, "7 days (36 hours is the rule for privacy complaints)"], ["EU, Iceland, Liechtenstein or Norway", { home: "eu", reasons: ["changed", "noconsent"] }, /^This is a request for erasure/, "one month"], ["United Kingdom", { home: "uk", reasons: ["changed", "noconsent"] }, /^This is a request for erasure/, "one month"], ["California", { home: "ca_us" }, /California resident/, "45 days"], ["Brazil", { home: "br" }, /^This is a request under Article 18/, "15 days (the law sets none)"], ["Canada", { home: "ca" }, /^If Canada's/, "30 days (the law sets none)"], ["Australia", { home: "au" }, /^If Australia's/, "30 days"], ["US, intimate images only", { home: "us", reasons: ["intimate"] }, /^If you're a covered platform/, "2 days"], ["Anywhere else", {}, /^I can be recognised/, "14 days"]];
 // The letter also goes inside SKILL.md itself: some assistants can't run the script, and don't open a second file.
-const strip = x => x.replace(/^Subject: /, ""), extra = (o, starts) => w({ home: "in", own: true, ...o }).body.split(/\n+/).find(p => starts.test(p));
-const text = `### The frame
-
-Subject: ${strip(w({}).subject)} (ref. [code])
+const CODE = "[code]", whole = w({ home: "in", own: true, listing: true, links: ["[link to the page]"], about: "[where the photo is on the page]. The image file is [its own address]", reasons: ["wrong"], note: "[one short, true sentence from the user, such as when they left]", policy: "https://policy.example", ref: CODE });
+const letter = date(whole.body).replace(why("wrong"), "- [the reason line, copied from Reasons below]").replace("https://policy.example", "[link to their privacy policy]");
+const lawless = only({ home: "in", own: true, policy: "https://policy.example" }, /^I can be recognised/), report = only({}, /^I can be recognised/).replace(lawless + " ", "");
+const text = `### The whole letter
 
 \`\`\`text
-${date(w({}).body).replace("[link to the page]", "[link to the page]\nWhat to look for: [where the photo is on the page]. The image file is [its own address, if you know it]").replace(/$/, "\nReference: [code]").replace(why("noconsent"), "[one line for each reason, from the list below]").replace(only({}, /^I can be recognised/), "[the paragraph for where they live, from below]")}
+Subject: ${whole.subject}
+
+${letter}
 \`\`\`
 
-**The code** is \`UF-\` and five characters you make up from A to Z and 2 to 9, such as UF-7K2MP. Use the same one in the subject and the last line. It's how a reply gets found later.
+This is the letter for a page the site put up itself, when its privacy policy covers erasure requests. Change only these things:
 
-If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "${extra({ listing: true }, /name and profile/).replace(/^\d+\. /, "")}"
+- **[code]:** \`UF-\`, then the first three letters of the website's name in capitals, then today's day of the month in two digits. Work it out each time. The same code goes in the subject and the last line. It's how a reply gets found later.
+- **Line 3, their name and profile:** take it out and renumber if they want to keep those, or if there's no name next to the photo.
+- **No privacy policy, or it says nothing about erasure:** replace that sentence and its link with "${report}"
+- **A law fits (see the list below):** replace "${lawless}" with that law's paragraph, and use its reply date. Keep the privacy policy sentence if their policy covers erasure.
+- **No sentence from the user for the second reason:** leave that line out.
+- **More than one reason:** one line each, word for word.
+
+The reply date is 14 days from today, unless the law below gives another one.
 
 ### Reasons
 
 ${Object.keys(REASONS).filter(r => !["mine"].includes(r)).map(r => `- \`${r}\`: ${why(r).slice(2)}`).join("\n")}
 
-### Their own privacy policy
-
-If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy. It replaces "Please also treat this as a report under your own privacy policy and terms.", so take that sentence out:
-
-${only({ home: "in", own: true, policy: "https://example.com/privacy" }, /^Your privacy policy covers/).split("\n")[0]}
-
 ### The law, by where they live
 
-${parts.map(([n, o, s, d]) => `**${n}${n === "India" ? ", when the site hosts what other people post" : ""}.** Reply date: ${d}.\n\n${only(o, s)}`).join("\n\n")}
+${parts.filter(([n]) => n !== "Anywhere else").map(([n, o, s, d]) => `**${n}${n === "India" ? ", only when the site hosts what other people post" : ""}.** Reply date: ${d}.\n\n${only(o, s)}`).join("\n\n")}
 
-For someone in India whose photo was put up by the site itself, such as an employer or a school, use "Anywhere else".
+**Anywhere else, and in India when the site put the photo up itself** (an employer, a school, a shop): no law. Use the whole letter as it is.
 
 In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.`;
-const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("### The frame");
+const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("### The whole letter");
 writeFileSync(file, top + text + "\n");
 copyFileSync(R + "references/urgent.md", P + "chase-a-photo-request/references/urgent.md");
 writeFileSync(R + "references/the-laws.md", `# What each law gives\n\n${Object.values(LAWS).map(l => `- **${l.name}.** ${l.gives} ${l.when} ${l.source}`).join("\n")}\n`);

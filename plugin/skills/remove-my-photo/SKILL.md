@@ -48,7 +48,7 @@ Check two more things while you're there:
 
 ## 3. Write the letter with the script
 
-Run this from the skill's folder. It holds the same rules as unface.tech, so the same answers always give the same letter.
+Always try this first. Run it from the skill's folder. It holds the same rules as unface.tech, so the same answers always give the same letter.
 
 ```bash
 node scripts/letter.mjs <<'JSON'
@@ -84,7 +84,7 @@ JSON
 | `owns` | `true` only if the user took the photo and says they own the copyright. It adds a notice made under penalty of perjury, so ask first. |
 | `to` | Addresses you found on the site itself |
 
-Only include reasons the user gave. If you can't run the script, use the text at the end of this file, word for word.
+Only include reasons the user gave. If the script really can't run here, copy the whole letter at the end of this file.
 
 If the script says the site has its own form, send the user there first. The letter is then text to paste into it.
 
@@ -93,16 +93,19 @@ If the script says the site has its own form, send the user there first. The let
 Show, in this order:
 
 1. The address, and whether you found it on the site or it's a guess. If the photo isn't on the page any more, say that before anything else.
-2. The subject line and the letter, in a block that's easy to copy. Fill in the reply date.
+2. The letter in one plain text block that starts with `Subject:`, so nothing gets lost when they copy it. Fill in the reply date.
 3. One or two lines on which law it uses, how long they have, and that the site is allowed to say no.
 4. This line, in the user's language: "This is a draft, not legal advice. Check every line, and ask a lawyer if a lot is at stake."
 
 **Before you send your reply, check that it has all of these.** Add what's missing:
 
-- [ ] A subject line, with the reference code
+- [ ] The block starts with "Subject:", and the subject has the reference code
+- [ ] The code is this request's own, not one copied from an example
+- [ ] Every line is word for word. If you reworded one, put the original back
 - [ ] The image file's own address, under "What to look for", if you could find it
 - [ ] The reply date, as a real date
-- [ ] The last line of the letter: the same reference code
+- [ ] The link to their privacy policy, right under the sentence about it
+- [ ] The last lines: their name, their email or [Your email], and the same reference code
 - [ ] Whether their name and profile should go too, if those are next to the photo. Say what you did, or ask.
 - [ ] The offer to save a draft, open a case and check back (step 5)
 
@@ -126,31 +129,36 @@ What each law gives, with official links: `references/the-laws.md`.
 
 ## The letter, word for word
 
-Use this only when `scripts/letter.mjs` can't run. Copy the parts that fit and add nothing else. The lines are for someone asking about themselves. If they're helping someone else, change "I" and "me" to match.
+Use this only when `scripts/letter.mjs` can't run. Copy the whole letter below into one plain text block, starting with the Subject line. Fill in the [brackets] and change nothing else: no rewording, no bold, no extra sentences, no lines left out. The words are for someone asking about themselves. If they're helping someone else, change "I" and "me" to match.
 
-### The frame
-
-Subject: Please remove a photo of me from [website] (ref. [code])
+### The whole letter
 
 ```text
+Subject: Please remove a photo of me from [website] (ref. [code])
+
 Hello,
 
 I'm the person shown in a photo on your website. Please remove it.
 
 Where it is:
 [link to the page]
-What to look for: [where the photo is on the page]. The image file is [its own address, if you know it]
+What to look for: [where the photo is on the page]. The image file is [its own address]
 
 Why:
-[one line for each reason, from the list below]
+- [the reason line, copied from Reasons below]
+- [one short, true sentence from the user, such as when they left]
 
 What I'm asking you to do:
 1. Remove the photo from your website, and delete the image file so its direct link stops working.
 2. Delete any copies, thumbnails and cached versions you control.
-3. Don't publish the photo again, or pass it to anyone else.
-4. Reply to this email when it's done.
+3. Remove my name and profile from the same page.
+4. Don't publish the photo again, or pass it to anyone else.
+5. Reply to this email when it's done.
 
-[the paragraph for where they live, from below]
+I can be recognised in the photo, and I don't want it on your website.
+
+Your privacy policy covers requests to erase personal data. Please treat this email as one.
+[link to their privacy policy]
 
 If you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.
 
@@ -164,9 +172,16 @@ Thank you,
 Reference: [code]
 ```
 
-**The code** is `UF-` and five characters you make up from A to Z and 2 to 9, such as UF-7K2MP. Use the same one in the subject and the last line. It's how a reply gets found later.
+This is the letter for a page the site put up itself, when its privacy policy covers erasure requests. Change only these things:
 
-If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "Remove my name and profile from the same page."
+- **[code]:** `UF-`, then the first three letters of the website's name in capitals, then today's day of the month in two digits. Work it out each time. The same code goes in the subject and the last line. It's how a reply gets found later.
+- **Line 3, their name and profile:** take it out and renumber if they want to keep those, or if there's no name next to the photo.
+- **No privacy policy, or it says nothing about erasure:** replace that sentence and its link with "Please also treat this as a report under your own privacy policy and terms."
+- **A law fits (see the list below):** replace "I can be recognised in the photo, and I don't want it on your website." with that law's paragraph, and use its reply date. Keep the privacy policy sentence if their policy covers erasure.
+- **No sentence from the user for the second reason:** leave that line out.
+- **More than one reason:** one line each, word for word.
+
+The reply date is 14 days from today, unless the law below gives another one.
 
 ### Reasons
 
@@ -180,15 +195,9 @@ If you add their name and profile to the request, put this between lines 2 and 3
 - `safety`: Keeping it online puts me at risk.
 - `intimate`: It's an intimate image of me, shared without my consent.
 
-### Their own privacy policy
-
-If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy. It replaces "Please also treat this as a report under your own privacy policy and terms.", so take that sentence out:
-
-Your privacy policy covers requests to erase personal data. Please treat this email as one.
-
 ### The law, by where they live
 
-**India, when the site hosts what other people post.** Reply date: 7 days (36 hours is the rule for privacy complaints).
+**India, only when the site hosts what other people post.** Reply date: 7 days (36 hours is the rule for privacy complaints).
 
 If you're an intermediary under India's Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, please treat this as a complaint to your Grievance Officer under Rule 3(2). The content invades my privacy (Rule 3(1)(b)(ii)), and this is a request to remove it. As amended in February 2026, Rule 3(2)(a)(i) asks you to acknowledge it within 24 hours and resolve it within 36 hours. For other complaints the limit is 7 days.
 
@@ -228,10 +237,6 @@ If Australia's Privacy Act 1988 applies to you, a photo that identifies me is pe
 
 If you're a covered platform under the US TAKE IT DOWN Act, this is a removal request under section 3. I am identifiable in the image at the address above. I have a good faith belief that it was published without my consent. The Act requires you to remove it, and known identical copies, within 48 hours.
 
-**Anywhere else.** Reply date: 14 days.
-
-I can be recognised in the photo, and I don't want it on your website. Please also treat this as a report under your own privacy policy and terms.
-
-For someone in India whose photo was put up by the site itself, such as an employer or a school, use "Anywhere else".
+**Anywhere else, and in India when the site put the photo up itself** (an employer, a school, a shop): no law. Use the whole letter as it is.
 
 In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.

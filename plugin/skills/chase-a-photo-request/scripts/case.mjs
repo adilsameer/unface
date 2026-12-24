@@ -18,7 +18,7 @@ const pages = [l.links ?? []].flat().map(readLink);
 if (!pages.length || pages.some(p => p.error)) stop("`letter.links` needs the link to the page the photo is on.");
 if (!reasons.length || reasons.some(r => !Object.hasOwn(REASONS, r)) || !Object.hasOwn(PLACES, l.home ?? "") || !Object.hasOwn(WHO, who)) stop("`letter` needs the same `who`, `reasons` and `home` as the first letter.");
 if (who === "minor" && reasons.includes("intimate") || who === "child" && reasons.includes("intimate")) stop("Don't keep a file on this. Give the routes in references/urgent.md.");
-if (!/^UF-[A-Z2-9]{5}$/.test(l.ref ?? "")) stop("Add `letter.ref`, the reference from the first letter, like UF-7K2MP.");
+if (!/^UF-[A-Z0-9]{5}$/.test(l.ref ?? "")) stop("Add `letter.ref`, the reference from the first letter. It starts with UF- and has five letters or numbers.");
 if (pages[0].practice) c.example = true;
 const private_ = reasons.includes("intimate"), young = who !== "me" && who !== "other" || reasons.includes("child");
 
