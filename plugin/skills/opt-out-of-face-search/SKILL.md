@@ -22,7 +22,7 @@ Checked on 24 December 2026. Open the page to confirm the steps haven't changed,
 |---|---|---|
 | PimEyes | https://pimeyes.com/en/opt-out-request-form | A clear photo, an ID with details covered, and an email address. Adults only. One request per photo, and PimEyes suggests repeating it with different angles. |
 | FaceCheck.ID | https://facecheck.id/en/RemoveMyPhotos | They search their own photo, pick the results to remove, then take a live selfie. An ID with details covered works too, and takes 1 to 5 business days. Free. |
-| Lenso.ai | https://lenso.ai/en/opt-out | One clear photo with only them in it |
+| Lenso.ai | https://lenso.ai/en/opt-out | One clear, unedited photo with only them in it, their name and email, and a description of at least 20 characters. They must also agree to the photo going to a company called EyeMatch AI, which handles the removal. It takes out all images of their face, and copies of the one they upload. |
 | Clearview AI | https://www.clearview.ai/privacy-and-requests | Forms for people in California, Colorado, Connecticut, Delaware, Illinois, Iowa, Kentucky, Minnesota, Montana, Nebraska, New Hampshire, Utah and Virginia |
 
 They never need to pay to opt out of these. Paid plans sell searching and monitoring.

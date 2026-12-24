@@ -274,7 +274,7 @@ guide("opt-out-of-face-search-sites",
 <tr><td><a href="https://pimeyes.com/en/opt-out-request-form" target="_blank" rel="noopener">PimEyes</a></td><td>One photo per request, an ID with details covered, and your email. Adults only.</td><td><a href="../pimeyes-opt-out/">PimEyes guide</a></td></tr>
 <tr><td><a href="https://facecheck.id/en/RemoveMyPhotos" target="_blank" rel="noopener">FaceCheck.ID</a></td><td>A live selfie, or an ID with details covered. It's free.</td><td><a href="../facecheck-id-remove-my-photos/">FaceCheck.ID guide</a></td></tr>
 <tr><td><a href="https://www.clearview.ai/privacy-and-requests" target="_blank" rel="noopener">Clearview AI</a></td><td>A form for people who live in one of 13 US states</td><td><a href="../clearview-ai-opt-out/">Clearview AI guide</a></td></tr>
-<tr><td><a href="https://lenso.ai/en/opt-out" target="_blank" rel="noopener">Lenso.ai</a></td><td>One clear photo with only you in it</td><td>Use their form</td></tr>
+<tr><td><a href="https://lenso.ai/en/opt-out" target="_blank" rel="noopener">Lenso.ai</a></td><td>One clear, unedited photo with only you in it, your name, your email and a short description. You also agree to your photo going to a company called EyeMatch AI.</td><td>Use their form</td></tr>
 </tbody></table></div>
 <p>You don't need to pay for any of these. <a href="../photo-removal-services-compared/">What the paid services actually do</a>.</p>
 <h2>Cover your ID first</h2>
@@ -285,7 +285,7 @@ guide("opt-out-of-face-search-sites",
 <p>In the EU and UK, face data used to identify you is biometric data, which has extra protection under Article 9 of the GDPR. You can <a href="../gdpr-photo-removal/">send an erasure request</a> and complain to your regulator.</p>
 <h2>Does Unface search for my face?</h2>
 <p>No, and it never will. A tool that can find your face can find anyone's.</p>""",
- sources=[("PimEyes opt-out form","https://pimeyes.com/en/opt-out-request-form"),("FaceCheck.ID removal page","https://facecheck.id/en/RemoveMyPhotos"),("Clearview AI privacy requests","https://www.clearview.ai/privacy-and-requests")],
+ sources=[("PimEyes opt-out form","https://pimeyes.com/en/opt-out-request-form"),("FaceCheck.ID removal page","https://facecheck.id/en/RemoveMyPhotos"),("Clearview AI privacy requests","https://www.clearview.ai/privacy-and-requests"),("Lenso.ai opt-out form","https://lenso.ai/en/opt-out")],
  next=["pimeyes-opt-out","facecheck-id-remove-my-photos","find-photos-of-yourself-online"])
 
 guide("intimate-image-shared-without-consent",

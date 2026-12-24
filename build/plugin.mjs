@@ -12,11 +12,13 @@ const parts = [["India", { home: "in" }, /^If you're an intermediary/, "7 days (
 const strip = x => x.replace(/^Subject: /, ""), extra = (o, starts) => w({ home: "in", own: true, ...o }).body.split(/\n+/).find(p => starts.test(p));
 const text = `### The frame
 
-Subject: ${strip(w({}).subject)}
+Subject: ${strip(w({}).subject)} (ref. [code])
 
 \`\`\`text
-${date(w({}).body).replace(why("noconsent"), "[one line for each reason, from the list below]").replace(only({}, /^I can be recognised/), "[the paragraph for where they live, from below]")}
+${date(w({}).body).replace("[link to the page]", "[link to the page]\nWhat to look for: [where the photo is on the page]. The image file is [its own address, if you know it]").replace(/$/, "\nReference: [code]").replace(why("noconsent"), "[one line for each reason, from the list below]").replace(only({}, /^I can be recognised/), "[the paragraph for where they live, from below]")}
 \`\`\`
+
+**The code** is \`UF-\` and five characters you make up from A to Z and 2 to 9, such as UF-7K2MP. Use the same one in the subject and the last line. It's how a reply gets found later.
 
 If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "${extra({ listing: true }, /name and profile/).replace(/^\d+\. /, "")}"
 
@@ -26,7 +28,7 @@ ${Object.keys(REASONS).filter(r => !["mine"].includes(r)).map(r => `- \`${r}\`: 
 
 ### Their own privacy policy
 
-If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy:
+If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy. It replaces "Please also treat this as a report under your own privacy policy and terms.", so take that sentence out:
 
 ${only({ home: "in", own: true, policy: "https://example.com/privacy" }, /^Your privacy policy covers/).split("\n")[0]}
 

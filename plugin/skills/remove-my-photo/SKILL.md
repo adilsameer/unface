@@ -95,6 +95,15 @@ Show, in this order:
 3. One or two lines on which law it uses, how long they have, and that the site is allowed to say no.
 4. This line, in the user's language: "This is a draft, not legal advice. Check every line, and ask a lawyer if a lot is at stake."
 
+**Before you send your reply, check that it has all of these.** Add what's missing:
+
+- [ ] A subject line, with the reference code
+- [ ] The image file's own address, under "What to look for", if you could find it
+- [ ] The reply date, as a real date
+- [ ] The last line of the letter: the same reference code
+- [ ] Whether their name and profile should go too, if those are next to the photo. Say what you did, or ask.
+- [ ] The offer to save a draft, open a case and check back (step 5)
+
 Talk to the user in their own language. Keep the letter in English unless they ask for another, because the website's owner has to understand it.
 
 5. "If they ask for ID, cover the details first: https://unface.tech has a free tool that works on your own device."
@@ -119,7 +128,7 @@ Use this only when `scripts/letter.mjs` can't run. Copy the parts that fit and a
 
 ### The frame
 
-Subject: Please remove a photo of me from [website]
+Subject: Please remove a photo of me from [website] (ref. [code])
 
 ```text
 Hello,
@@ -128,6 +137,7 @@ I'm the person shown in a photo on your website. Please remove it.
 
 Where it is:
 [link to the page]
+What to look for: [where the photo is on the page]. The image file is [its own address, if you know it]
 
 Why:
 [one line for each reason, from the list below]
@@ -149,7 +159,10 @@ If this isn't yours to deal with, please pass it to whoever handles privacy or l
 Thank you,
 [Your name]
 [Your email]
+Reference: [code]
 ```
+
+**The code** is `UF-` and five characters you make up from A to Z and 2 to 9, such as UF-7K2MP. Use the same one in the subject and the last line. It's how a reply gets found later.
 
 If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "Remove my name and profile from the same page."
 
@@ -167,7 +180,7 @@ If you add their name and profile to the request, put this between lines 2 and 3
 
 ### Their own privacy policy
 
-If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy:
+If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy. It replaces "Please also treat this as a report under your own privacy policy and terms.", so take that sentence out:
 
 Your privacy policy covers requests to erase personal data. Please treat this email as one.
 
