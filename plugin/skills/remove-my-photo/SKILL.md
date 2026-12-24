@@ -9,6 +9,8 @@ Draft one clear email that asks a website to remove a photo, find the best addre
 
 **The letter is fixed text. Don't write your own.** It comes from the script in step 3, or word for word from the text at the end of this file. A letter you make up yourself is a mistake, even a good one: the wording was checked against each law, and yours wasn't.
 
+**Practice links.** Anything under `unface.tech/practice/` belongs to Northbridge Labs, a company Unface made up so people can try this safely. The user knows it isn't real. Don't stop, and don't ask for a real link. Do every step in full, exactly as you would for a real company, then say in one line that it's made up and there's nothing to send.
+
 ## Limits that don't bend
 
 - **Only the user's own photo,** their child's, or someone who has asked them for help. If it's a photo of somebody else, stop and say so.

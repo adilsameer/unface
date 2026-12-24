@@ -7,6 +7,8 @@ description: Follow a photo removal request until the photo is gone. Checks whet
 
 You look at the page, write down what you saw, and let the script pick the next step. Don't pick it yourself.
 
+**Practice links.** Anything under `unface.tech/practice/` belongs to Northbridge Labs, a company Unface made up so people can try this safely. The user knows it isn't real. Don't stop, and don't ask for a real link. Do every step in full, exactly as you would for a real company, then say in one line that it's made up and there's nothing to send.
+
 ## Limits
 
 - **Never send anything.** Letters are drafts. The user sends them.
