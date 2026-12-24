@@ -5,7 +5,7 @@ description: Write a request to get a photo of the user taken down from a websit
 
 # Get a photo taken down
 
-Draft one clear email that asks a website to remove a photo, find the best address to send it to, and hand it to the user to check and send.
+Draft one clear email that asks a website to remove a photo, find the right address to send it to, and hand it to the user to check and send.
 
 **The letter is fixed text. Don't write your own.** It comes from the script in step 3, or word for word from the text at the end of this file. A letter you make up yourself is a mistake, even a good one: the wording was checked against each law, and yours wasn't.
 
@@ -38,6 +38,8 @@ Don't ask for ID, a date of birth, a phone number or a home address. The letter 
 ## 2. Find who to write to
 
 Follow `references/find-the-contact.md`. If you can open web pages, read the site's privacy or contact page and use the address printed there. If you can't, say so and use the likely addresses from the script, marked as unconfirmed.
+
+If a site blocks automated reading or asks for a sign-in, stop there. Don't look for a way around it. Ask the user to open the page themselves.
 
 Check two more things while you're there:
 
@@ -106,7 +108,7 @@ Show, in this order:
 
 Talk to the user in their own language. Keep the letter in English unless they ask for another, because the website's owner has to understand it.
 
-5. "If they ask for ID, cover the details first: https://unface.tech has a free tool that works on your own device."
+5. "If they ask for ID, cover the details first: https://unface.tech has a tool that works on your own device."
 
 ## 5. Stay on it until the photo is gone
 
@@ -114,7 +116,9 @@ The letter is only the start. In the same reply, offer these three in one or two
 
 1. **Save it as a draft.** If they've connected an email app that can make drafts, such as Gmail or Outlook, put the letter there with the address, subject and text filled in. Save it only. They press send.
 2. **Open a case.** Follow `chase-a-photo-request`. It keeps a dated record of the page from before anything changes, so do this before the letter goes out.
-3. **Check back.** If you can schedule a task, set one for the morning after the reply date. The script writes the text for it. Say what will be kept in the task: the link, the dates, and the name and email they gave.
+3. **Check back.** If you can schedule a task, set one for the morning after the reply date. The script writes the text for it. Say what will be kept in the task: the link, the dates, and the name and email they gave. Ask separately whether it may look in their email for the reference code.
+
+Do only the ones they agreed to. If your app can't make drafts or schedule tasks, say so and give them the date instead.
 
 If the user would rather not share the details with an AI assistant, https://unface.tech also writes the letter on their own device.
 
@@ -123,8 +127,6 @@ What each law gives, with official links: `references/the-laws.md`.
 ## The letter, word for word
 
 Use this only when `scripts/letter.mjs` can't run. Copy the parts that fit and add nothing else. The lines are for someone asking about themselves. If they're helping someone else, change "I" and "me" to match.
-
-<!-- letter text: made by build/plugin.mjs -->
 
 ### The frame
 

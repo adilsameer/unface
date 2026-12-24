@@ -1,6 +1,6 @@
 # Unface
 
-**Get your face off their website, and stay on it until it's gone.** Tell your assistant which page has your photo. Unface finds who to write to and drafts the request. After you send it, Unface checks the page on the reply date, gets the next letter ready, and keeps a dated record of before and after.
+**Get your face off their website, and stay on it until it's gone.** Tell your assistant which page has your photo. Unface finds who to write to and drafts the request. After you send it, Unface can check the page again, get the next letter ready, and keep a dated record of before and after.
 
 This is the plugin version of [unface.tech](https://unface.tech). It works in Claude and in ChatGPT.
 
@@ -29,11 +29,11 @@ The letter comes from fixed rules in [`rules.mjs`](skills/remove-my-photo/script
 
 ## Your information
 
-The plugin has no server. It collects nothing, sends nothing to Unface, and saves nothing. It runs two small scripts that make no network requests.
+The plugin has no server. It collects nothing, sends nothing to Unface, and saves nothing. It runs two small scripts that make no network requests. One of them saves your case record as a file, where you choose.
 
 **Your assistant does see what you type,** including the link, your reasons and your name if you give it. The company that runs your assistant handles that under its own privacy policy. It may also open the page you link to, to find a contact address. If you'd rather not share any of that, [unface.tech](https://unface.tech) writes the same letter entirely on your own device.
 
-If you ask it to check back, your assistant keeps the case in its own scheduled tasks. If you connect your email, Unface only saves drafts and searches for your request's reference code. The record is a file you keep; nobody else gets it.
+If you ask it to check back, your assistant keeps the case in its own scheduled tasks. If you connect your email and say yes, it saves drafts there and searches for your request's reference code, nothing else. The record is a file you keep; nobody else gets it.
 
 ## What it won't do
 
@@ -42,6 +42,13 @@ If you ask it to check back, your assistant keeps the case in its own scheduled 
 - Help remove photos of someone who hasn't asked for your help.
 - Send anything without you.
 - Give legal advice. It writes a draft. No lawyer has reviewed it, so check every line.
+
+## If something doesn't work
+
+- **The letter looks different from the examples.** The assistant wrote its own. Say "use Unface's wording", or start a new chat and choose Unface first.
+- **It says it can't read the page.** Some sites block assistants or need a sign-in. Open the page yourself and tell it what you see.
+- **It can't save a draft or check back.** That depends on your app and plan. Copy the letter yourself, and note the reply date it gives you.
+- **You're not sure it's working.** Use the first message on the [practice page](https://unface.tech/practice/) and compare the result.
 
 ## Help
 

@@ -23,4 +23,4 @@ These run alongside a letter, and are often faster:
 
 If someone is threatening them with the image, they should keep the messages, not pay, and contact the police.
 
-Then you can write the letter, with `intimate` as a reason.
+Then you can write the letter, with `intimate` as a reason. Don't ask what the image shows. The link and the reason are enough.

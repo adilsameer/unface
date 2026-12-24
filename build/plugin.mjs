@@ -1,6 +1,6 @@
 process.chdir(import.meta.dirname);
 // Writes the fallback letter text for the plugin from the same rules, and copies the rules in.
-import { write, LAWS, REASONS } from "../rules.js"; import { writeFileSync, copyFileSync, readFileSync } from "fs";
+import { write, LAWS, REASONS } from "../rules.js"; import { writeFileSync, copyFileSync, readFileSync, mkdirSync } from "fs"; mkdirSync("../plugin/skills/chase-a-photo-request/references", { recursive: true });
 const P = "../plugin/skills/", R = P + "remove-my-photo/";
 copyFileSync("../rules.js", R + "scripts/rules.mjs"); for (const f of ["rules.mjs", "letter.mjs", "case.mjs"]) copyFileSync(R + "scripts/" + f, P + "chase-a-photo-request/scripts/" + f);
 const base = { who: "me", links: ["[link to the page]"], domain: "[website]", about: "", reasons: ["noconsent"], home: "other", site: "unsure", name: "[Your name]", email: "[Your email]" };
@@ -39,6 +39,7 @@ ${parts.map(([n, o, s, d]) => `**${n}${n === "India" ? ", when the site hosts wh
 For someone in India whose photo was put up by the site itself, such as an employer or a school, use "Anywhere else".
 
 In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.`;
-const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("<!-- letter text: made by build/plugin.mjs -->");
-writeFileSync(file, top + "<!-- letter text: made by build/plugin.mjs -->\n\n" + text + "\n");
+const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("### The frame");
+writeFileSync(file, top + text + "\n");
+copyFileSync(R + "references/urgent.md", P + "chase-a-photo-request/references/urgent.md");
 writeFileSync(R + "references/the-laws.md", `# What each law gives\n\n${Object.values(LAWS).map(l => `- **${l.name}.** ${l.gives} ${l.when} ${l.source}`).join("\n")}\n`);

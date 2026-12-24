@@ -11,7 +11,7 @@ Walk the user through each site's own opt-out, one at a time. Every site has its
 
 ## Before they start
 
-- **Cover the ID.** If a site wants an ID, the user blacks out everything except their photo and whatever the form says it needs. The free cover tool on https://unface.tech works on their own device. They shouldn't share the ID with you.
+- **Cover the ID.** If a site wants an ID, the user blacks out everything except their photo and whatever the form says it needs. The cover tool on https://unface.tech works on their own device. They shouldn't share the ID with you.
 - **Note the source pages first.** If the site shows where the photos came from, they should save those links. Opting out only hides them from that search. The photos stay online.
 
 ## The opt-outs

@@ -13,7 +13,7 @@ let c; try { c = JSON.parse(readFileSync(file, "utf8")); } catch { stop("The cas
 
 const day = (text, name) => { if (!text) return null; const d = new Date(/T/.test(text) ? text : text + "T12:00:00"); if (isNaN(d)) stop(`\`${name}\` should be a date like 2026-12-24.`); return d; };
 const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; }, iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-const today = day(process.env.UNFACE_TODAY, "UNFACE_TODAY") ?? new Date(), l = c.letter ?? {}, reasons = [l.reasons ?? []].flat(), who = l.who ?? "me";
+const today = day(c.today, "today") ?? new Date(), l = c.letter ?? {}, reasons = [l.reasons ?? []].flat(), who = l.who ?? "me";
 const pages = [l.links ?? []].flat().map(readLink);
 if (!pages.length || pages.some(p => p.error)) stop("`letter.links` needs the link to the page the photo is on.");
 if (!reasons.length || reasons.some(r => !Object.hasOwn(REASONS, r)) || !Object.hasOwn(PLACES, l.home ?? "") || !Object.hasOwn(WHO, who)) stop("`letter` needs the same `who`, `reasons` and `home` as the first letter.");
@@ -43,7 +43,7 @@ const link = c.image || "", next = (() => {
   if (last.page === "gone" && last.file === "unclear") return { id: "unclear", say: "It's off the page, but the image file's own address couldn't be read. Ask the user to open it.", at: add(today, 1) };
   if (last.page === "gone") return { id: "file", say: "It's off the page, but the image file still opens at its own address. Send this as a reply:", subject: `Re: ${first.subject}`, text: `Hello,\n\nThank you for taking the photo off the page. The image file itself still opens at this address:\n${link || "[address of the image file]"}\n\nPlease delete the file too, so that its link stops working, and reply when it's done.\n\n${sign}`, at: add(today, 7) };
   if (!sent) return { id: "send", say: "The letter hasn't been sent yet. The user checks it and sends it. Add the date to `sent` once they have.", at: null };
-  if (c.reply === "asked") return { id: "asked", say: "They want proof of who the user is. Send only what they need. Cover everything else on the ID first: https://unface.tech has a free tool that works on the user's own device.", at: add(today, 7) };
+  if (c.reply === "asked") return { id: "asked", say: "They want proof of who the user is. Send only what they need. Cover everything else on the ID first: https://unface.tech has a tool that works on the user's own device.", at: add(today, 7) };
   if (c.reply === "agreed" && !late) return { id: "wait", say: `They agreed to remove it, but it's still up. They have until ${longDate(until2 ?? until)}.`, at: add(until2 ?? until, 1) };
   if (c.reply === "refused" || (second && late)) return { id: "complain", say: c.reply === "refused" ? "They refused. Read their reason first: news, public interest, legal duties and court cases can be fair. If it isn't fair, this is the next step." : "Both dates have passed and the photo is still up. This is the next step." };
   if (!late) return { id: "wait", say: `Too early. They have until ${longDate(until2 ?? until)}.`, at: add(until2 ?? until, 1) };
@@ -51,7 +51,7 @@ const link = c.image || "", next = (() => {
   return { id: "second", say: "The date has passed and the photo is still up. Send this as a reply to the first email, and add today's date to `second`:", subject: again.subject, text: again.body, at: add(today, 9) };
 })();
 
-const own = Object.fromEntries(Object.entries({ ...c, checks: checks.map(({ when, picture, ...x }) => x) }).filter(([, v]) => v !== "" && v != null));
+const own = Object.fromEntries(Object.entries({ ...c, today: "", checks: checks.map(({ when, picture, ...x }) => x) }).filter(([, v]) => v !== "" && v != null));
 
 if (next.id === "complain") {
   const law = first.laws.find(x => x.next), place = law?.next;
@@ -65,7 +65,7 @@ if (mode === "next") {
   const say = [...(pages[0].practice ? ["PRACTICE: Northbridge Labs is made up, by Unface. Do everything as if it were real, then tell the user there's nothing to send.", ""] : []), `# Now (${longDate(today)})`, next.say]; if (next.more) say.push(next.more); if (next.where) say.push("", "# Where", next.where);
   if (next.text) say.push("", "# Text", ...(next.subject ? ["", "Subject: " + next.subject] : []), "", next.text);
   if (next.at && next.id !== "send") say.push("", `# Look again: ${longDate(next.at)}`, "Offer to schedule this for that morning. It works on its own, so copy all of it:", "", "```text",
-    `Check on photo request ${a.ref}, using the Unface skill chase-a-photo-request. Open ${a.links.join(" and ")}${link ? ` and the image file ${link}` : ""}. See whether ${a.about ? `this is still there: ${a.about}` : "the photo is still there"}. Don't identify anyone, don't search for faces and don't send anything. If an email app is connected, search it only for "${a.ref}" to see if they replied, and read nothing else. Then add what you saw to this case, run the skill's next step, and tell me the result in two or three lines.`, "", JSON.stringify(own), "```");
+    `Check on photo request ${a.ref}, using the Unface skill chase-a-photo-request. Open ${a.links.join(" and ")}${link ? ` and the image file ${link}` : ""}. See whether ${a.about ? `this is still there: ${a.about}` : "the photo is still there"}. Don't identify anyone, don't search for faces and don't send anything. ${c.mail === true ? `I've said yes to a look in my connected email: search it only for "${a.ref}" to see if they replied, and read nothing else.` : "Don't look in my email."} Then add what you saw to this case, run the skill's next step, and tell me the result in two or three lines.`, "", JSON.stringify(own), "```");
   console.log(say.join("\n")); process.exit(0);
 }
 

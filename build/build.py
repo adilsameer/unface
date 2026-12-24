@@ -165,9 +165,10 @@ write("privacy/index.html",head("Privacy policy: what Unface sees, and what it d
     <p><b>Our host.</b> {HOSTED}</p>
     <h2 id="plugin">The plugin for AI assistants</h2>
     <p><b>What it uses.</b> The link, your reasons, where you live, and your name and email if you give them. It uses them for one thing: writing your letter and finding who to send it to. If you ask it to follow the case, it also uses the dates and what it saw on the page.</p>
-    <p><b>Your email.</b> Only if you connect it to your assistant. The plugin saves drafts there and searches for your request's reference code, nothing else. It never sends.</p>
-    <p><b>Who sees it.</b> The company behind your assistant, such as Anthropic or OpenAI, under its own privacy policy. Your assistant may also open the website you want to write to. Unface receives nothing. The plugin has no server, and its script makes no network requests.</p>
+    <p><b>Your email.</b> Only if you connect it to your assistant. With your yes, the plugin saves drafts there and searches for your request's reference code, nothing else. It never sends.</p>
+    <p><b>Who sees it.</b> The company behind your assistant, such as Anthropic or OpenAI, under its own privacy policy. Your assistant may also open the website you want to write to. Unface receives nothing. The plugin has no server, and its scripts make no network requests.</p>
     <p><b>How long it's kept.</b> Unface keeps nothing. Your assistant keeps the chat according to your settings there, and you can delete it there. If you ask it to check back on a date, your link, dates, name and email stay in that scheduled task until you delete it. The case record is a file only you have.</p>
+    <p><b>Your choices.</b> You can leave out your name and email and fill them in later. Email drafts, the case record and scheduled checks each need your yes. You can delete the chat, the drafts, the scheduled task and the record at any time.</p>
     <p><b>What it never asks for.</b> The photo, your ID, your date of birth or your home address. Please don't paste them.</p>
     <h2 id="send">When you send a letter</h2>
     <p>The letter goes from your own email account to the website you chose. That website, and your email provider, will then have what's in it. The letter asks them to use your details only to handle the request.</p>

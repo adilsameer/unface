@@ -13,11 +13,12 @@ You look at the page, write down what you saw, and let the script pick the next 
 
 - **Never send anything.** Letters are drafts. The user sends them.
 - **Never say "gone" from one look.** A page can be down for an hour. The script wants two looks on different days.
+- **Don't get around a block.** If a site blocks automated reading or asks for a sign-in, stop there. Don't look for a way around it. Ask the user to open the page themselves.
 - **If you couldn't read the page, say so.** An error, a sign-in wall or a blank page is `unclear`, never `gone`.
 - **Look only for the photo the user pointed to.** Don't identify anyone, don't match faces, and don't run a face search.
-- **In email, search only for the reference code** (like `UF-7K2MP`), and read nothing else.
+- **Look in their email only if they said yes to that,** and then set `mail` to `true` in the case. Search only for the reference code (like `UF-7K2MP`), and read nothing else.
 - **Don't save the page to a public web archive.** That puts a second copy of the photo online.
-- **Intimate images:** no pictures in the case, ever. If anyone in it was under 18, don't keep a case. Read `references/urgent.md` in the `remove-my-photo` skill.
+- **Intimate images:** no pictures in the case, ever. If anyone in it was under 18, don't keep a case. Read `references/urgent.md`.
 
 ## 1. Look
 
@@ -38,6 +39,7 @@ Keep one file, `case.json`. Start it before the first letter goes out, so there'
   "reply": "none",
   "reply_date": "",
   "reply_said": "",
+  "mail": false,
   "checks": [
     { "at": "2026-12-24T07:00:00Z", "page": "there", "file": "there", "picture": "before.png", "by": "the assistant" }
   ]
@@ -69,7 +71,7 @@ If the script can't run, use this:
 | The same, on a second day | Done. If Google still shows it: https://support.google.com/websearch/answer/6349986 |
 | Still there, reply date not passed | Wait |
 | Still there, date passed, one letter sent | Second letter, as a reply to the first, with 8 more days |
-| They asked for proof | Only what's needed. Cover the rest of the ID first with the free tool on https://unface.tech |
+| They asked for proof | Only what's needed. Cover the rest of the ID first with the tool on https://unface.tech |
 | They refused, or both dates passed | Complain (below) |
 
 ## 4. If they refused
