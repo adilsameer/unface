@@ -61,7 +61,7 @@ node scripts/case.mjs next case.json
 
 It prints one step, the text to send if there is one, and a check to schedule. If you can schedule tasks, offer it and copy the whole text, because the check starts with no memory of this chat. If you can't, tell them the date.
 
-If the script can't run, use this:
+If the script can't run, use this table, and copy the text from the end of this file word for word. Never say you ran the script when you didn't.
 
 | What you see | Next step |
 |---|---|
@@ -82,7 +82,7 @@ If the reason is missing or doesn't fit, draft a short reply that asks for the l
 
 ## 5. Complain
 
-The script writes the complaint and says where it goes. The user files it.
+The script writes the complaint and says where it goes. Without the script, use the complaint text at the end of this file and the table below. The user files it.
 
 | Where they live | Where to go | Good to know |
 |---|---|---|
@@ -102,8 +102,97 @@ The script writes the complaint and says where it goes. The user files it.
 node scripts/case.mjs record case.json photo-record.html
 ```
 
-One page to keep, print or attach: before and after, every date, both letters, and a SHA-256 fingerprint of each saved picture. Make it when the case ends, before a complaint, or whenever they ask. If they bring the page back later, the case is stored inside it, in the block with the id `unface-case`.
+If the script can't run, write the record in the chat instead: a table with each date, what you saw on the page and in the file, and what was sent. Say that there are no saved pictures or fingerprints in it.
+
+With the script, it's one page to keep, print or attach: before and after, every date, both letters, and a SHA-256 fingerprint of each saved picture. Make it when the case ends, before a complaint, or whenever they ask. If they bring the page back later, the case is stored inside it, in the block with the id `unface-case`.
 
 Call it a dated record. It isn't certified proof, and it doesn't replace a lawyer. In India, a court wants a certificate under section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, which includes the file's hash. The record has that code ready.
 
 End with: "This is general information, not legal advice." If a lot is at stake, suggest a lawyer or a legal aid service.
+
+## The texts, word for word
+
+Use these only when the script can't run. Copy the whole text into one plain text block, starting with the Subject line. Fill in the [brackets] and change nothing else.
+
+### The date passed and they never replied
+
+```text
+Subject: Second request: Please remove a photo of me from [website] (ref. [the code from their first letter])
+
+Hello,
+
+On [the day they sent the first letter] I asked you to take down a photo from your website, and I haven't had an answer. My first email is below.
+
+It's still here:
+[link to the page]
+
+Please remove it and reply by [8 days from today].
+
+Thank you,
+[Your name]
+[Your email]
+Reference: [the code from their first letter]
+```
+
+### They agreed, but the photo is still up
+
+```text
+Subject: Re: Please remove a photo of me from [website] (ref. [the code from their first letter])
+
+Hello,
+
+Thank you for agreeing to remove the photo. It's still here:
+[link to the page]
+
+Please remove it by [8 days from today], and reply when it's done.
+
+Thank you,
+[Your name]
+[Your email]
+Reference: [the code from their first letter]
+```
+
+### It's off the page, but the image file still opens
+
+```text
+Subject: Re: Please remove a photo of me from [website] (ref. [the code from their first letter])
+
+Hello,
+
+Thank you for taking the photo off the page. The image file itself still opens at this address:
+[address of the image file]
+
+Please delete the file too, so that its link stops working, and reply when it's done.
+
+Thank you,
+[Your name]
+[Your email]
+Reference: [the code from their first letter]
+```
+
+### A complaint, when they refused or both dates passed
+
+```text
+Subject: Complaint: [website] won't remove a photo of me
+
+Website: [website]
+Page: [link to the page]
+Image file: [address of the image file]
+Reference: [the code from their first letter]
+
+What happened
+- [the day they sent the first letter]: I asked them to remove the photo and to reply by [the reply date in that letter].
+- [the day they replied]: They refused. Their reason: "[their exact words]"
+- [the day they sent the second letter]: I wrote a second time.
+- [today]: The photo was still on the page.
+
+What I'm asking for
+Please have the photo, the image file and any copies removed, and tell me the result.
+
+Attached: both emails, any reply, and the dated record of the page.
+
+[Your name]
+[Your email]
+```
+
+In the complaint, take out the line about the second letter if there wasn't one. If they never answered, replace the line about their reply with "- I haven't had an answer." If a law was named in the first letter, add it in its own paragraph after "What happened", starting with "Law I relied on".

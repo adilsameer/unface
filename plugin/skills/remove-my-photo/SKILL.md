@@ -48,7 +48,7 @@ Check two more things while you're there:
 
 ## 3. Write the letter with the script
 
-Always try this first. Run it from the skill's folder. It holds the same rules as unface.tech, so the same answers always give the same letter.
+If you have a tool that runs code, run this from the skill's folder. If you don't, go straight to the whole letter at the end of this file. The script holds the same rules as unface.tech, so the same answers always give the same letter.
 
 ```bash
 node scripts/letter.mjs <<'JSON'
@@ -84,7 +84,7 @@ JSON
 | `owns` | `true` only if the user took the photo and says they own the copyright. It adds a notice made under penalty of perjury, so ask first. |
 | `to` | Addresses you found on the site itself |
 
-Only include reasons the user gave. If the script really can't run here, copy the whole letter at the end of this file.
+Only include reasons the user gave. If the script can't run here, copy the whole letter at the end of this file. Never say you ran it when you didn't, and only call an address or a link checked if you opened the page it's on.
 
 If the script says the site has its own form, send the user there first. The letter is then text to paste into it.
 

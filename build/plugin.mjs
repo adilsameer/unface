@@ -46,3 +46,32 @@ const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("### The w
 writeFileSync(file, top + text + "\n");
 copyFileSync(R + "references/urgent.md", P + "chase-a-photo-request/references/urgent.md");
 writeFileSync(R + "references/the-laws.md", `# What each law gives\n\n${Object.values(LAWS).map(l => `- **${l.name}.** ${l.gives} ${l.when} ${l.source}`).join("\n")}\n`);
+
+// The follow-up texts, taken from what case.mjs writes, with the sample details turned into blanks.
+import { execFileSync } from "child_process"; import { mkdtempSync } from "fs"; import { tmpdir } from "os";
+const tmp = mkdtempSync(tmpdir() + "/unface-") + "/case.json", at = (day, page, file) => ({ at: day + "T10:00:00Z", page, file });
+const follow = o => {
+  writeFileSync(tmp, JSON.stringify({ letter: { links: ["https://www.sitename.example/page"], who: "me", reasons: ["wrong"], home: "in", own: true, ref: "UF-ZZZZZ" }, image: "https://www.sitename.example/file.jpg", sent: "2001-02-03", today: "2001-03-04", ...o }));
+  const out = execFileSync("node", [P + "chase-a-photo-request/scripts/case.mjs", "next", tmp], { encoding: "utf8" }), text = out.slice(out.indexOf("# Text\n") + 8).split("\n# Look again")[0].trim();
+  const blanks = { "https://www.sitename.example/page": "[link to the page]", "https://www.sitename.example/file.jpg": "[address of the image file]", "sitename.example": "[website]", "UF-ZZZZZ": "[the code from their first letter]", "17 February 2001": "[the reply date in that letter]", "3 February 2001": "[the day they sent the first letter]", "12 March 2001": "[8 days from today]", "20 February 2001": "[the day they replied]", "25 February 2001": "[the day they sent the second letter]", "4 March 2001": "[today]", "THEIR REASON": "[their exact words]" };
+  let t = text; for (const [a, b] of Object.entries(blanks)) t = t.replaceAll(a, b); if (/2001|sitename|ZZZZ/.test(t)) throw new Error("a blank is missing: " + t); return "```text\n" + t + "\n```";
+};
+const chase = P + "chase-a-photo-request/SKILL.md", [first] = readFileSync(chase, "utf8").split("### The date passed and they never replied");
+writeFileSync(chase, first + `### The date passed and they never replied
+
+${follow({ checks: [at("2001-03-04", "there", "there")] })}
+
+### They agreed, but the photo is still up
+
+${follow({ reply: "agreed", checks: [at("2001-03-04", "there", "there")] })}
+
+### It's off the page, but the image file still opens
+
+${follow({ checks: [at("2001-03-04", "gone", "there")] })}
+
+### A complaint, when they refused or both dates passed
+
+${follow({ second: "2001-02-25", reply: "refused", reply_date: "2001-02-20", reply_said: "THEIR REASON", checks: [at("2001-03-04", "there", "there")] })}
+
+In the complaint, take out the line about the second letter if there wasn't one. If they never answered, replace the line about their reply with "- I haven't had an answer." If a law was named in the first letter, add it in its own paragraph after "What happened", starting with "Law I relied on".
+`);
