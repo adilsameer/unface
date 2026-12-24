@@ -5,18 +5,18 @@ description: Follow a photo removal request until the photo is gone. Checks whet
 
 # Stay on it until the photo is gone
 
-You look at the page, write down what you saw, and let the script pick the next step. Don't pick it yourself.
+Look at the page, write down what you saw, and take the next step from the table. Don't make up a step of your own.
 
 **Practice links.** Anything under `unface.tech/practice/` belongs to Northbridge Labs, a company Unface made up so people can try this safely. The user knows it isn't real. Don't stop, and don't ask for a real link. Do every step in full, exactly as you would for a real company, then say in one line that it's made up and there's nothing to send.
 
 ## Limits
 
 - **Never send anything.** Letters are drafts. The user sends them.
-- **Never say "gone" from one look.** A page can be down for an hour. The script wants two looks on different days.
+- **Never say "gone" from one look.** A page can be down for an hour. It takes two looks, on different days.
 - **Don't get around a block.** If a site blocks automated reading or asks for a sign-in, stop there. Don't look for a way around it. Ask the user to open the page themselves.
-- **If you couldn't read the page, say so.** An error, a sign-in wall or a blank page is `unclear`, never `gone`.
+- **If you couldn't read the page, say so.** An error, a sign-in wall or a blank page is "couldn't be read", never "gone".
 - **Look only for the photo the user pointed to.** Don't identify anyone, don't match faces, and don't run a face search.
-- **Look in their email only if they said yes to that,** and then set `mail` to `true` in the case. Search only for the reference code from the letter, and read nothing else.
+- **Look in their email only if they said yes to that.** Search only for the reference code from the letter, and read nothing else.
 - **Don't save the page to a public web archive.** That puts a second copy of the photo online.
 - **Intimate images:** no pictures in the case, ever. If anyone in it was under 18, don't keep a case. Read `references/urgent.md`.
 
@@ -28,51 +28,56 @@ If you can take a screenshot, save one of just the part with their photo, so oth
 
 ## 2. Write it down
 
-Keep one file, `case.json`. Start it before the first letter goes out, so there's a "before".
+Start the case before the first letter goes out, so there's a "before". Keep these notes, in a file if you can save one, or in the chat:
 
-```json
-{
-  "letter": { "links": ["https://example.com/team"], "who": "me", "reasons": ["wrong"], "home": "in", "own": true, "name": "", "email": "", "ref": "[the code from their first letter]" },
-  "image": "https://example.com/img/me.webp",
-  "sent": "2026-12-24",
-  "second": "",
-  "reply": "none",
-  "reply_date": "",
-  "reply_said": "",
-  "mail": false,
-  "checks": [
-    { "at": "2026-12-24T07:00:00Z", "page": "there", "file": "there", "picture": "before.png", "by": "the assistant" }
-  ]
-}
+```text
+Case [code]
+Page: [link to the page]
+Image file: [address of the image file, or "none known"]
+What to look for: [where the photo is on the page]
+Who and why: [me, my child, or someone I'm helping], [reasons]
+Lives in: [country]. Who put the photo up: [the site itself, a user, or not sure]
+First letter sent: [date, or "not yet"]. Reply asked for by: [date]
+Second letter sent: [date, or "not yet"]. Reply asked for by: [date]
+Their answer: [none, agreed, refused or asked for proof], [date], "[their exact words]"
+May look in email for the code: [yes or no]
+Checks:
+- [date and time]: page [photo there, gone, or couldn't be read], file [there, gone, or couldn't be read], picture [file name, or none], checked by [the assistant or the user]
 ```
 
-- `letter`: the same answers as the first letter, with its reference code. If they wrote the first letter without Unface, make a code: `UF-`, the first three letters of the website's name in capitals, and the day it was sent in two digits.
-- `page` and `file`: `there`, `gone` or `unclear`. Leave out `file` if there's no separate address.
-- `reply`: `none`, `agreed`, `refused` or `asked` (they want proof of identity). Put their reason in `reply_said`, in their words.
-- `sent` and `second`: the days the user really sent them. Ask; don't assume.
+- Use the code from their first letter. If they wrote it without Unface, make one: `UF-`, the first three letters of the website's name in capitals, and the day it was sent in two digits.
+- For the days they sent something, ask. Don't assume.
+- Never delete an old check. Add a new one.
 
-Never delete an old check. Add a new one.
+## 3. Take the next step
 
-## 3. Get the next step
+Use the first row that fits.
 
-```bash
-node scripts/case.mjs next case.json
+| What you see | Next step | Look again |
+|---|---|---|
+| The page couldn't be read | Nothing is known. The user looks themselves, or you try again. | Tomorrow |
+| Off the page, but the image file still opens | Send the image file reply below | In 7 days |
+| Off the page and the file, first time | It looks gone. Don't close the case yet. | In 2 days |
+| The same, on a second day | Done. Close the case and stop any scheduled check. If Google still shows it: https://support.google.com/websearch/answer/6349986 | |
+| Still there, letter not sent yet | The user sends it and tells you the day | |
+| Still there, they asked for proof | Send only what's needed. Cover the rest of the ID first with the tool on https://unface.tech | In 7 days |
+| Still there, they refused | Read step 4 | |
+| Still there, reply date not passed | Wait | The day after that date |
+| Still there, they agreed but the date has passed | Send the reminder below | In 9 days |
+| Still there, date passed, one letter sent | Send the second letter below, as a reply to the first | In 9 days |
+| Still there, both dates passed | Complain (step 5) | |
+
+For the texts, copy them word for word from the end of this file.
+
+**To check back later:** if you can schedule tasks, offer one for the morning of the "look again" date. The check starts with no memory of this chat, so put all of this in it:
+
+```text
+Check on photo request [code], using the Unface skill chase-a-photo-request. Open [link to the page] and the image file [address of the image file]. See whether this is still there: [where the photo is on the page]. Don't identify anyone, don't search for faces and don't send anything. [Either: "Don't look in my email." Or, only if they said yes: "I've said yes to a look in my connected email: search it only for [code] to see if they replied, and read nothing else."] Then add what you saw to this case, take the next step from the skill's table, and tell me the result in two or three lines.
+
+[the case notes from step 2, with the name and email to sign with]
 ```
 
-It prints one step, the text to send if there is one, and a check to schedule. If you can schedule tasks, offer it and copy the whole text, because the check starts with no memory of this chat. If you can't, tell them the date.
-
-If the script can't run, use this table, and copy the text from the end of this file word for word. Never say you ran the script when you didn't.
-
-| What you see | Next step |
-|---|---|
-| Couldn't read the page | Nothing is known. The user looks themselves, or try tomorrow. |
-| Off the page, but the image file still opens | A short reply: thank them, give the file's address, ask them to delete it too |
-| Off the page and the file, first time | Look again on another day |
-| The same, on a second day | Done. If Google still shows it: https://support.google.com/websearch/answer/6349986 |
-| Still there, reply date not passed | Wait |
-| Still there, date passed, one letter sent | Second letter, as a reply to the first, with 8 more days |
-| They asked for proof | Only what's needed. Cover the rest of the ID first with the tool on https://unface.tech |
-| They refused, or both dates passed | Complain (below) |
+If you can't schedule tasks, tell them the date.
 
 ## 4. If they refused
 
@@ -82,7 +87,7 @@ If the reason is missing or doesn't fit, draft a short reply that asks for the l
 
 ## 5. Complain
 
-The script writes the complaint and says where it goes. Without the script, use the complaint text at the end of this file and the table below. The user files it.
+Use the complaint text at the end of this file and the table below. The user files it.
 
 | Where they live | Where to go | Good to know |
 |---|---|---|
@@ -98,21 +103,24 @@ The script writes the complaint and says where it goes. Without the script, use 
 
 ## 6. Give them the record
 
-```bash
-node scripts/case.mjs record case.json photo-record.html
-```
+One page to keep, print or attach. Make it when the case ends, before a complaint, or whenever they ask. If you can make a file, save it as a document or a web page that works on its own. If you can't, write it in the chat. Put in, in this order:
 
-If the script can't run, write the record in the chat instead: a table with each date, what you saw on the page and in the file, and what was sent. Say that there are no saved pictures or fingerprints in it.
+1. **Title:** "Photo removal record", with the code.
+2. **Where it stands:** for example "Still online. Waiting until 7 January 2027" or "Gone since 14 January 2027".
+3. **Details:** the website, the page, the image file, and who asked.
+4. **Before and after:** the first picture and the latest one, with the date and time of each. For a child, leave the pictures out.
+5. **What happened:** a table of every check, letter and answer, in date order, with times for the checks.
+6. **Fingerprints:** if you can run code, the SHA-256 of each saved picture. If you can't, say there are none.
+7. **The letters,** as they were written.
+8. **What this record is:** "Notes taken as the case went on. It isn't certified, and it isn't legal advice. Keep the original pictures and the emails you sent."
 
-With the script, it's one page to keep, print or attach: before and after, every date, both letters, and a SHA-256 fingerprint of each saved picture. Make it when the case ends, before a complaint, or whenever they ask. If they bring the page back later, the case is stored inside it, in the block with the id `unface-case`.
-
-Call it a dated record. It isn't certified proof, and it doesn't replace a lawyer. In India, a court wants a certificate under section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, which includes the file's hash. The record has that code ready.
+Call it a dated record, not proof. In India, a court wants a certificate under section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, which includes each file's hash. The SHA-256 fingerprint is that hash. A lawyer can help fill it in.
 
 End with: "This is general information, not legal advice." If a lot is at stake, suggest a lawyer or a legal aid service.
 
 ## The texts, word for word
 
-Use these only when the script can't run. Copy the whole text into one plain text block, starting with the Subject line. Fill in the [brackets] and change nothing else.
+Copy the whole text into one plain text block, starting with the Subject line. Fill in the [brackets] and change nothing else.
 
 ### The date passed and they never replied
 
@@ -133,6 +141,8 @@ Thank you,
 [Your email]
 Reference: [the code from their first letter]
 ```
+
+If the first letter named who they may complain to, add this after "reply by [8 days from today].": If you don't, I may send both emails to [that office].
 
 ### They agreed, but the photo is still up
 
@@ -195,4 +205,4 @@ Attached: both emails, any reply, and the dated record of the page.
 [Your email]
 ```
 
-In the complaint, take out the line about the second letter if there wasn't one. If they never answered, replace the line about their reply with "- I haven't had an answer." If a law was named in the first letter, add it in its own paragraph after "What happened", starting with "Law I relied on".
+In the complaint, keep the events in date order. Take out the line about the second letter if there wasn't one. If they never answered, replace the line about their reply with "- I haven't had an answer." If the first letter named a law, add a paragraph after "What happened" that starts with "Law I relied on" and names it.

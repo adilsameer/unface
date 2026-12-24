@@ -25,11 +25,11 @@ The [practice page](https://unface.tech/practice/) has a made-up company and sev
 | `opt-out-of-face-search` | Walks you through leaving PimEyes, FaceCheck.ID, Lenso.ai and Clearview AI |
 | `chase-a-photo-request` | Checks if the photo is still up, picks the next step, writes the second letter or complaint, and makes the record |
 
-The letter comes from fixed rules in [`rules.mjs`](skills/remove-my-photo/scripts/rules.mjs), the same ones the website uses. It covers the GDPR and UK GDPR, India's IT Rules, California's CCPA, Brazil's LGPD, Canada's PIPEDA, Australia's Privacy Act, the US TAKE IT DOWN Act and US copyright law.
+The letter is fixed text, made from the same rules the website uses. It covers the GDPR and UK GDPR, India's IT Rules, California's CCPA, Brazil's LGPD, Canada's PIPEDA, Australia's Privacy Act, the US TAKE IT DOWN Act and US copyright law.
 
 ## Your information
 
-The plugin has no server. It collects nothing, sends nothing to Unface, and saves nothing. It runs two small scripts that make no network requests. One of them saves your case record as a file, where you choose.
+The plugin has no server and no code. It's only written instructions and letter texts. It collects nothing, sends nothing to Unface, and saves nothing by itself. If you ask for a case record, your assistant makes that file for you.
 
 **Your assistant does see what you type,** including the link, your reasons and your name if you give it. The company that runs your assistant handles that under its own privacy policy. It may also open the page you link to, to find a contact address. If you'd rather not share any of that, [unface.tech](https://unface.tech) writes the same letter entirely on your own device.
 

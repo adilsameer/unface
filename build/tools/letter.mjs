@@ -2,7 +2,7 @@
 // Turns answers (JSON on stdin, or a file) into a photo removal letter.
 // Uses the same rules as unface.tech. It makes no network requests and saves nothing.
 import { readFileSync } from "node:fs";
-import { PLACES, REASONS, URGENT, WHO, addresses, longDate, readLink, remind, urgentFor, write } from "./rules.mjs";
+import { PLACES, REASONS, URGENT, WHO, addresses, longDate, readLink, remind, urgentFor, write } from "../../rules.js";
 
 const args = process.argv.slice(2), second = args.includes("--second"), file = args.find(x => !x.startsWith("--"));
 const stop = text => { console.log("STOP: " + text); process.exit(1); };

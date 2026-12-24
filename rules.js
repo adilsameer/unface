@@ -26,7 +26,7 @@ export const WHO = { me: "Me, and I'm 18 or over", minor: "Me, and I'm under 18"
 
 // Sites with their own route. Only links we have checked are listed; the rest get instructions instead.
 const REPORT = "Open the post, use its Report option and choose the privacy or “it's me and I don't want it here” reason.";
-const PLATFORMS = [
+export const PLATFORMS = [
   [["instagram.com", "threads.net", "threads.com"], "Instagram and Threads", "https://help.instagram.com/contact/1024543072377373", "Meta handles these through its own privacy form. You don't need an account."],
   [["facebook.com", "fb.com"], "Facebook", null, REPORT],
   [["youtube.com", "youtu.be"], "YouTube", "https://support.google.com/youtube/answer/142443", "YouTube has its own privacy complaint process."],
@@ -40,7 +40,7 @@ const PLATFORMS = [
   [["clearview.ai"], "Clearview AI", "https://www.clearview.ai/privacy-and-requests", "Clearview AI has forms for people who live in 13 US states, including California and Illinois."],
 ].map(([hosts, name, link, note]) => ({ hosts, name, link, note }));
 
-const HOSTED = ["blogspot.com", "wordpress.com", "github.io", "wixsite.com", "weebly.com", "substack.com", "medium.com", "webflow.io", "squarespace.com", "carrd.co", "netlify.app", "vercel.app", "pages.dev", "web.app", "notion.site"];
+export const HOSTED = ["blogspot.com", "wordpress.com", "github.io", "wixsite.com", "weebly.com", "substack.com", "medium.com", "webflow.io", "squarespace.com", "carrd.co", "netlify.app", "vercel.app", "pages.dev", "web.app", "notion.site"];
 const TWO_PART = /\.(?:(?:co|org|net|ac|gov|me|ltd|plc|sch|nhs)\.uk|(?:co|net|org|gen|firm|ind|ac|edu|res|gov|nic)\.in|(?:com|net|org|gov|edu|art|blog)\.br|(?:com|net|org|edu|gov|id)\.au|(?:co|net|org|govt|ac)\.nz|(?:co|or|ne|ac|go)\.(?:jp|kr|id|th|il)|co\.za|com\.(?:mx|sg|tr|cn|hk|ar|my|pk|ng|ph|ua|tw|vn|eg|sa|co|pe|bd|np))$/;
 const EU = "at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se is li no eu".split(" ");
 

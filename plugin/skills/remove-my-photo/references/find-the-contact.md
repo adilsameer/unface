@@ -9,7 +9,13 @@ Work down this list and stop at the first address the site itself prints.
 5. **The company behind the site.** For a school, clinic or shop, the head office is often better than the branch.
 6. **The domain record.** https://lookup.icann.org shows the registrar and sometimes a contact. Owners are often hidden.
 
-If nothing is printed, use the likely addresses the script gives. Say clearly that they're guesses and may bounce. Suggest one or two, never a mass email.
+If nothing is printed, suggest one or two of these at the website's own domain, never a mass email. Say clearly that they're guesses and may bounce:
+
+- `privacy@` for any privacy request
+- `grievance@` in India, when users post on the site
+- `dpo@` in Europe and Brazil
+- `abuse@` for fake, sexual or harassing images
+- `contact@`, `support@` or `info@` if the others bounce
 
 **Hosted pages** (blogspot.com, wordpress.com, wixsite.com and similar): don't guess an address at the host. Look for a contact on the page itself, or use the host's own report form.
 

@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { PLACES, REASONS, WHO, longDate, readLink, remind, write } from "./rules.mjs";
+import { PLACES, REASONS, WHO, longDate, readLink, remind, write } from "../../rules.js";
 
 const [mode, file, out] = process.argv.slice(2), stop = text => { console.log("STOP: " + text); process.exit(1); };
 if (!["next", "record"].includes(mode) || !file || (mode === "record" && !out)) stop("Use: case.mjs next case.json, or: case.mjs record case.json record.html");

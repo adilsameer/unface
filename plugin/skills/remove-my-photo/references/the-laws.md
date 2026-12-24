@@ -1,5 +1,7 @@
 # What each law gives
 
+Tell the user the line for the law you used.
+
 - **GDPR, Article 17.** The right to ask for personal data to be erased, including a photo that identifies you. One month to respond. They can add two more if it's complex, but must tell you. https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - **IT Rules, 2021, Rule 3(2).** The right to complain to a site's Grievance Officer. It covers sites that host what other people post. 24 hours to acknowledge. 36 hours to settle a request to remove something that invades your privacy, 7 days for other complaints. 2 hours for intimate, morphed or impersonating images. https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf
 - **California Consumer Privacy Act.** The right to ask larger businesses to delete personal information they collected from you. 45 days to respond. They can add 45 more if they tell you. https://oag.ca.gov/privacy/ccpa
