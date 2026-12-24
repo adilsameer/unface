@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- This page may not contact any server, so nothing you type can be sent from it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<!-- This page may only contact one address, an anonymous counter. See count.js for everything it's told. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://unface.goatcounter.com/count; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <title>Remove your photo from a website: free request letter | Unface</title>
 <meta name="description" content="Paste a link to a photo of you. Unface writes a free removal request using the law where you live, and tells you who to send it to. No sign-up, nothing saved.">
 <link rel="canonical" href="https://www.unface.tech/">
@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="first.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.unface.tech/#org","name":"Unface","url":"https://www.unface.tech/","logo":{"@type":"ImageObject","url":"https://www.unface.tech/assets/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/adilsameer/unface"]},{"@type":"WebSite","@id":"https://www.unface.tech/#site","name":"Unface","alternateName":"unface.tech","url":"https://www.unface.tech/","inLanguage":"en","publisher":{"@id":"https://www.unface.tech/#org"}},{"@type":"WebApplication","@id":"https://www.unface.tech/#app","name":"Unface","url":"https://www.unface.tech/","description":"A free website that writes a photo removal request. It picks the law from where you live, drafts the email and suggests who to send it to. It does not edit photos or search for faces.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://www.unface.tech/assets/share.jpg","author":{"@type":"Person","name":"Adil Sameer","url":"https://github.com/adilsameer"},"publisher":{"@id":"https://www.unface.tech/#org"},"featureList":["Writes a photo removal email","Chooses between GDPR, India's IT Rules, CCPA, LGPD, PIPEDA, Australia's Privacy Act, the TAKE IT DOWN Act and US copyright law","Suggests likely contact addresses for the website","Covers details on an ID before you send it","Works without an account"]}]}</script>
+<script src="count.js" data-code="unface" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="lang.js"></script>
 </head>
@@ -169,7 +170,7 @@
       <details><summary>Does this delete my photo?</summary><p>No. It writes the request. The website decides whether to remove the photo, and sometimes it's allowed to say no, for example for news reporting. Removing it from one site also doesn't remove copies elsewhere.</p></details>
       <details><summary>What if they ignore me?</summary><p>Your finished request shows the date to wait for and where to complain next, such as a data protection authority. You can save a reminder to your calendar.</p></details>
       <details><summary>Do I have to send my ID?</summary><p>Not in the first email. The letter tells them to ask only if they need it. If they do, use the cover tool in the last step to black out everything they don't need.</p></details>
-      <details><summary>Where does my information go?</summary><p>Nowhere. There is no server behind the form, and the page is blocked from sending data anywhere. Your request leaves only when you send the email, or open it in Gmail or Outlook.</p></details>
+      <details><summary>Where does my information go?</summary><p>Nowhere. Nothing you type is sent or saved. Your request leaves only when you send the email, or open it in Gmail or Outlook. The site counts visits, countries, which site people came from and finished letters. It uses no cookies, and it never sees what's in a letter.</p></details>
       <details><summary>How do you know the email address?</summary><p>We don't. Unface suggests addresses that websites often use, and some may bounce. If the site's privacy or contact page lists a real one, use that.</p></details>
       <details><summary>Is this legal advice?</summary><p>No. It's a draft to help you start. Check every line, and talk to a lawyer or a legal aid service if a lot is at stake.</p></details>
     </div>

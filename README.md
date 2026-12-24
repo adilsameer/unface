@@ -36,7 +36,8 @@ The company behind your assistant sees what you type there. On the website, nobo
 
 ## Private by design
 
-- The website has no server, no account, no analytics and no AI.
+- The website has no server, no account, no cookies and no AI.
+- It counts page visits, countries, which site people came from and finished letters, using [GoatCounter](https://www.goatcounter.com/privacy). It never sees what's in a letter. [`count.js`](count.js) is everything it does.
 - The page's security policy blocks it from contacting anything. Look for `connect-src 'none'` in [index.html](index.html).
 - Nothing you type is saved. Close the tab and it's gone.
 

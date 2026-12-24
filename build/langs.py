@@ -21,7 +21,7 @@ ENGINE={"FaceCheck.ID":"FaceCheck.ID has a free removal page. It confirms it's y
 JS=[s for s in EN if s not in fixed["page"] and s not in fixed["end"]]+["Where is the photo?","Add another photo on the same site","Next"]
 def date(k,day): return subprocess.run(["node","-e",f'console.log(new Date("{day}T12:00:00Z").toLocaleDateString("{CODE(k)}",{{day:"numeric",month:"long",year:"numeric",timeZone:"UTC",numberingSystem:"latn"}}))'],capture_output=True,text=True,check=True).stdout.strip()
 def page(k,h,SITE,DAY,ORG,PERSON,ld):
-    W=words(k); done=set(W.values())|{f'{W["Last checked {date}."].replace("{date}",date(k,DAY))} {W[EN[next(i for i,x in enumerate(EN) if x.endswith("expected in May 2027."))]]}'}; t=lambda s:W[s]; missing=set()
+    W=words(k); C=json.load(open("i18n/counted.json")); W={**W,C["en"]:C[k]}; done=set(W.values())|{f'{W["Last checked {date}."].replace("{date}",date(k,DAY))} {W[EN[next(i for i,x in enumerate(EN) if x.endswith("expected in May 2027."))]]}'}; t=lambda s:W[s]; missing=set()
     title,desc=t(TITLE),t(DESC); url=f"{SITE}{k}/"
     # sections with links or mixed text first
     rows="".join(f'<li><a href="guides/{s}/" hreflang="en"><b>{E(t(r))}</b></a></li>' for s,r in ROWS)
