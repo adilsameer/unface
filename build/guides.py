@@ -311,6 +311,170 @@ guide("intimate-image-shared-without-consent",
  sources=[("Take It Down (NCMEC)","https://takeitdown.ncmec.org/"),("StopNCII","https://stopncii.org/"),("FTC: was your intimate image shared online?","https://consumer.ftc.gov/consumer-alerts/2026/09/was-your-intimate-image-shared-online-without-your-consent-heres-what-do"),("India's IT Rules, Rule 3(2)(b)","https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf"),("Google: explicit or intimate images","https://support.google.com/websearch/answer/13650142")],
  next=["remove-photo-from-google","remove-photo-from-website-india","website-ignored-removal-request"])
 
+guide("fake-nudes-of-me",
+ title="Someone made fake nudes of me: how to remove AI images", h1="Someone made fake or AI nudes of you", row="Someone made fake nudes of me",
+ desc="Fake and AI-made nudes count as real abuse in the rules that matter. What to do in the first hour, how to block copies, and how fast sites must act by country.",
+ answer="You didn't cause this, and a fake is treated like a real image by the main removal routes. If you're 18 or over in it, use StopNCII to help block copies. If you're under 18, use Take It Down. Then report it to the site as a nude or sexual image shared without consent. In the US, covered platforms have 48 hours. In India they have 2.",
+ cta=None, urgent=True,
+ body="""
+<h2>In the first hour</h2>
+<ol><li><b>Don't reply, and don't pay.</b> If someone is demanding money or more photos, read <a href="../blackmailed-with-photos/">what to do about blackmail</a>.</li><li><b>Write down the links,</b> the usernames, the date and the time. If everyone in the image is 18 or over, take screenshots of the page too.</li><li><b>Block copies.</b> Use one of the two buttons above.</li><li><b>Report it to the site</b> before you block the account, so you can still see the page.</li></ol>
+<p><b>If you're under 18, don't save, send or screenshot the image,</b> even though it's fake. The links and usernames are enough.</p>
+<h2>How blocking copies works with a fake</h2>
+<p><a href="https://stopncii.org/" target="_blank" rel="noopener">StopNCII</a> accepts AI-made and edited images if they show you nude or partly nude and you were 18 or over. You need a copy of the image, but it stays on your device. The tool turns it into a code, and partner sites use the code to spot matches.</p>
+<p>It has a limit. A cropped or filtered copy can get past it, so make a new case for each version you find.</p>
+<h2>What to say when you report it</h2>
+<p>Choose the option for nude or sexual images shared without consent, not "I don't like it" or "spam". Then paste this:</p>
+{{custom:
+Fake sexual image of me, shared without my consent
+|
+This is a fake sexual image of me. It was made or edited to look like me, and I never agreed to it.
+
+Link: [link to the post or image]
+Account that posted it: [username]
+
+Please remove it, along with any copies.
+}}
+<h2>How fast sites must act</h2>
+<div class="scroll"><table><thead><tr><th>Where you are</th><th>What the rules say</th></tr></thead><tbody>
+<tr><td>United States</td><td>Under the TAKE IT DOWN Act, covered platforms must remove the image and known copies within 48 hours. Deepfakes count. If they don't, tell the FTC at <a href="https://takeitdown.ftc.gov/" target="_blank" rel="noopener">TakeItDown.ftc.gov</a>.</td></tr>
+<tr><td>India</td><td>Platforms have 2 hours for nude or morphed images. Also report it at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>.</td></tr>
+<tr><td>Australia</td><td><a href="https://www.esafety.gov.au/report/image-based-abuse" target="_blank" rel="noopener">eSafety</a> can help get it removed. You don't have to report it to the site first.</td></tr>
+<tr><td>United Kingdom</td><td>The <a href="https://revengepornhelpline.org.uk/" target="_blank" rel="noopener">Revenge Porn Helpline</a> helps adults report images for removal. Under 18s can use the <a href="https://www.iwf.org.uk/" target="_blank" rel="noopener">Internet Watch Foundation</a>.</td></tr>
+</tbody></table></div>
+<h2>Take it out of Google too</h2>
+<p>Google can <a href="https://support.google.com/accounts/answer/17045517" target="_blank" rel="noopener">hide explicit images shared without consent</a>, and that includes fakes. You can ask it to filter copies that turn up later. The image stays on the website, so do both.</p>
+<h2>What if I know who did it?</h2>
+<p>Don't confront them before you've saved the links. Making or sharing these images is a crime in a growing number of places, so ask the police or a lawyer what applies where you live. If it's someone at school, a parent or teacher can report it with you.</p>
+<h2>You don't have to do this alone</h2>
+<p>Ask someone you trust to fill in the forms while you look away. If it feels like too much, <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find A Helpline</a> lists free support lines by country.</p>""",
+ sources=[("StopNCII: questions about AI and edited images","https://stopncii.org/faq/"),("FTC: was your intimate image shared online?","https://consumer.ftc.gov/consumer-alerts/2026/09/was-your-intimate-image-shared-online-without-your-consent-heres-what-do"),("Google: remove explicit or intimate content","https://support.google.com/accounts/answer/17045517"),("India's IT Rules, Rule 3(2)(b)","https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf"),("eSafety: what you can report","https://www.esafety.gov.au/report/image-based-abuse")],
+ next=["blackmailed-with-photos","intimate-image-shared-without-consent","fake-profile-using-my-photos"])
+
+guide("blackmailed-with-photos",
+ title="Blackmailed with photos or a video call? Do this first", h1="Someone is blackmailing you with photos", row="Someone is blackmailing me with photos",
+ desc="Sextortion advice in plain words: why not to pay, what to keep, how to lock down your accounts, who to report it to, and which 'recovery' services to avoid.",
+ answer="Don't pay, and don't send anything else. Stop replying, keep the messages and usernames, and report it to the platform and the police. Paying usually leads to more demands. This happens to a lot of people, it isn't your fault, and asking for help is the right thing to do.",
+ cta=None, urgent=True,
+ body="""
+<h2>Do these in order</h2>
+<ol><li><b>Don't pay.</b> If you've already paid, stop now. The UK's National Crime Agency says there's no guarantee that paying ends the threats, and they will likely ask for more.</li><li><b>Keep the proof.</b> Save the chat, the usernames, phone numbers and any payment details they gave you. Don't delete the conversation.</li><li><b>Stop replying,</b> then block them everywhere they've contacted you.</li><li><b>Hide your friends and followers lists,</b> and set your accounts to private. You can deactivate an account for a while, but don't delete it, because you could lose the evidence.</li><li><b>Report the account</b> to the app, and report the crime using the table below.</li></ol>
+<p><b>If you're under 18,</b> don't send or screenshot the image itself. Tell an adult you trust today. You won't be in trouble for asking for help.</p>
+<h2>Block the image before it's shared</h2>
+<p>You don't have to wait for them to post it. If you have the image or video, <a href="https://stopncii.org/" target="_blank" rel="noopener">StopNCII</a> (18 or over) and <a href="https://takeitdown.ncmec.org/" target="_blank" rel="noopener">Take It Down</a> (under 18) can create a code from it on your own device, so partner sites can spot it.</p>
+<h2>Where to report it</h2>
+<div class="scroll"><table><thead><tr><th>Where you are</th><th>Who to tell</th></tr></thead><tbody>
+<tr><td>United States</td><td>Your local police and the FBI at <a href="https://tips.fbi.gov/" target="_blank" rel="noopener">tips.fbi.gov</a>. If you're under 18, the <a href="https://report.cybertip.org/" target="_blank" rel="noopener">CyberTipline</a>.</td></tr>
+<tr><td>India</td><td><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>. If you've sent money, call <b>1930</b> straight away.</td></tr>
+<tr><td>United Kingdom</td><td>The police on 101. Adults can also talk to the <a href="https://revengepornhelpline.org.uk/" target="_blank" rel="noopener">Revenge Porn Helpline</a>.</td></tr>
+<tr><td>Australia</td><td><a href="https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion" target="_blank" rel="noopener">eSafety</a>, and the police if you've lost money or feel unsafe.</td></tr>
+<tr><td>Anywhere</td><td>Your local police. If you're in danger now, call your emergency number.</td></tr>
+</tbody></table></div>
+<h2>Be careful who offers to "fix" it</h2>
+<p>Some companies charge a lot of money and promise to stop the blackmailer or delete the images. The US Federal Trade Commission has sued one, saying it made false promises to people who were being blackmailed. Every route on this page is free.</p>
+<h2>If they've already shared it</h2>
+<p>Go to <a href="../intimate-image-shared-without-consent/">someone shared an intimate image of you</a>. If the image is fake, go to <a href="../fake-nudes-of-me/">fake or AI nudes</a>.</p>
+<h2>If this feels like too much</h2>
+<p>Please talk to someone now, even if it's late. <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find A Helpline</a> lists free support lines by country. People do get through this.</p>""",
+ sources=[("National Crime Agency: sextortion","https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion"),("eSafety: deal with sexual extortion","https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion"),("FTC: avoid deceptive sextortion services","https://www.consumer.ftc.gov/consumer-alerts/2026/10/how-avoid-deceptive-sextortion-assistance-services-and-find-real-help"),("StopNCII: common questions","https://stopncii.org/faq/")],
+ next=["fake-nudes-of-me","intimate-image-shared-without-consent","fake-profile-using-my-photos"])
+
+guide("fake-profile-using-my-photos",
+ title="Fake profile using your photos? How to get it removed", h1="Someone made a fake profile with your photos", row="Someone made a fake profile of me",
+ desc="How to report a fake Instagram or Facebook account that uses your photos, what proof they ask for, what to do if they say no, and India's 2-hour rule.",
+ answer="Save the profile link and screenshots first, then report it as someone pretending to be you. On Instagram and Facebook, use the impersonation form instead of the normal report button, because it lets you prove who you are. In India, platforms have 2 hours to act on an account that impersonates you.",
+ cta=("why=fake,noconsent","Write to a site that won't act"),
+ body="""
+<h2>Before you report it</h2>
+<ul><li>Copy the link to the profile, not only the username. Usernames can change.</li><li>Take screenshots of the profile, the photos and any messages it sent.</li><li>Tell your friends on your real account, so nobody sends it money or replies.</li></ul>
+<h2>Use the right form</h2>
+<div class="scroll"><table><thead><tr><th>Where it is</th><th>How to report it</th></tr></thead><tbody>
+<tr><td>Instagram or Threads</td><td>The <a href="https://help.instagram.com/contact/636276399721841" target="_blank" rel="noopener">impersonation form</a>. Only you, or someone who represents you such as a parent, can send it. It asks for a photo of your ID.</td></tr>
+<tr><td>Facebook</td><td>The <a href="https://www.facebook.com/help/contact/295309487309948" target="_blank" rel="noopener">impostor account form</a>. You can open it without logging in.</td></tr>
+<tr><td>Dating apps and other sites</td><td>Look for "report profile", then "fake" or "using my photos". If there's no option, write to them.</td></tr>
+</tbody></table></div>
+<p>Before you send an ID, cover what they don't need, such as the ID number and address. The last step of <a href="{{home}}#start">Unface</a> has a free tool that does it on your own device.</p>
+<h2>If you're in India</h2>
+<p>Complain to the platform's Grievance Officer and say the account is <b>impersonating you</b>. Under Rule 3(2)(b) of the IT Rules, platforms have 2 hours to act on impersonation, including morphed images. You can also report it at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>, which has a category for fake profiles.</p>
+<h2>They said it doesn't break the rules</h2>
+<p>This happens when an account uses your photos with a different name, because the platform may not see it as "pretending to be you". Try these:</p>
+<ol><li>Ask for a review of the decision. Say that the photos are of you and that you didn't agree.</li><li>Report the photos one by one for privacy.</li><li>If you took the photos yourself, such as selfies, report them for copyright. You usually own the copyright in a photo you took.</li></ol>
+<h2>If it's asking people for money</h2>
+<p>Report it to the police as well, and warn the people it contacted. In India, anyone who has sent money should call <b>1930</b> straight away.</p>
+<h2>If the profile has nude or sexual images</h2>
+<p>Use the faster route: <a href="../intimate-image-shared-without-consent/">someone shared an intimate image of you</a>, or <a href="../fake-nudes-of-me/">fake or AI nudes</a>.</p>""",
+ sources=[("Instagram: report an impersonation account","https://help.instagram.com/contact/636276399721841"),("Facebook: report an impostor account","https://www.facebook.com/help/contact/295309487309948"),("India's IT Rules, Rule 3(2)(b)","https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf"),("MHA: how to report other cyber crimes in India","https://www.nicdc.in/images/MHA-CitizenManualReportOtherCyberCrime-v10.pdf")],
+ next=["remove-photo-from-website-india","fake-website-has-my-photo","website-ignored-removal-request"])
+
+guide("cyberbullying-photos-and-posts",
+ title="Cyberbullying: how to get photos and posts taken down", h1="Someone is bullying you with photos or posts", row="I'm being bullied online",
+ desc="What to save, what to report and who can order a post taken down, for you or your child. Free official help in India, the US, the UK and Australia.",
+ answer="Save the proof before you block anyone, report each post to the app as bullying or harassment, and tell one person you trust. If the app does nothing, some countries have an official body that can step in. In Australia, eSafety can order a post removed within 24 hours.",
+ cta=("why=safety,noconsent","Write to the website"),
+ body="""
+<h2>Save it first</h2>
+<p>Once you block someone or they delete a post, it's hard to prove what happened. For each post, keep:</p>
+<ul><li>a screenshot that shows the username and the date</li><li>the link to the post and to their profile</li><li>a short note of when it started and who else saw it</li></ul>
+<p>If the picture is a nude or sexual image of anyone under 18, don't screenshot it. Save the link only, and go to <a href="../intimate-image-shared-without-consent/">the faster route</a>.</p>
+<h2>Then report each post</h2>
+<p>Report the post itself, not only the account, and choose "bullying or harassment". Ask friends to report the same post. Mute the person if you want to keep watching what they do, or block them once your proof is saved.</p>
+<h2>If the app does nothing</h2>
+<div class="scroll"><table><thead><tr><th>Where you are</th><th>Who can help</th></tr></thead><tbody>
+<tr><td>Australia</td><td>Report it to <a href="https://www.esafety.gov.au/report" target="_blank" rel="noopener">eSafety</a> if the platform hasn't removed it within 48 hours. It covers under 18s and serious abuse of adults.</td></tr>
+<tr><td>United Kingdom</td><td><a href="https://reportharmfulcontent.com/" target="_blank" rel="noopener">Report Harmful Content</a> shows you the right form for each platform and when to go to the police.</td></tr>
+<tr><td>India</td><td><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>. You can also complain to the platform's Grievance Officer: a post that invades your privacy should be dealt with within 36 hours.</td></tr>
+<tr><td>United States</td><td><a href="https://www.stopbullying.gov/cyberbullying/how-to-report" target="_blank" rel="noopener">StopBullying.gov</a> explains when to tell the school, the platform or the police.</td></tr>
+</tbody></table></div>
+<h2>If it's happening at school</h2>
+<p>Tell a teacher, or ask a parent to. Give them the screenshots with names and dates, and ask what they'll do and by when. Write down the answer.</p>
+<h2>When to call the police</h2>
+<p>Call them if there are threats to hurt you, if someone is following you or has posted where you live, or if they're demanding money or images. If you're in danger now, call your emergency number.</p>
+<h2>If you're a parent</h2>
+<p>Listen first, and don't take the phone away as a first step. Many children keep quiet because they're afraid of losing it. Save the proof together, and let them help decide who to tell.</p>
+<h2>Look after yourself</h2>
+<p>It isn't your fault, and it's not "just online". If it's getting to you, talk to someone. <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find A Helpline</a> lists free support lines by country.</p>""",
+ sources=[("eSafety: what you can report","https://www.esafety.gov.au/report/what-you-can-report-to-esafety"),("eSafety: how complaints are handled","https://www.esafety.gov.au/report/cyberbullying/how-we-handle-complaints"),("South Australia Police: dealing with online abuse","https://police.sa.gov.au/your-safety/scams-and-cybercrime/cyberbullying"),("Report Harmful Content","https://reportharmfulcontent.com/"),("StopBullying.gov","https://www.stopbullying.gov/cyberbullying/how-to-report")],
+ next=["fake-profile-using-my-photos","blackmailed-with-photos","remove-photo-from-website"])
+
+guide("fake-website-has-my-photo",
+ title="Gave your photo or ID to a fake website? Do this now", h1="A fake website has your photo or ID", row="A fake website has my photo or ID",
+ desc="You uploaded a selfie or ID to a scam site. How to report it, get it shut down, protect your identity, and tell if someone is using your photo.",
+ answer="Don't write to the scammers, because it tells them you're worth chasing. Save the web address, report the site to Google and to your country's scam service, and contact the company that hosts it. If you gave an ID, a password or a card, deal with those today.",
+ cta=("","Write to a real company"),
+ body="""
+<h2>First, limit the damage</h2>
+<div class="scroll"><table><thead><tr><th>What you gave them</th><th>What to do today</th></tr></thead><tbody>
+<tr><td>A password</td><td>Change it everywhere you use it, and turn on two-step sign-in.</td></tr>
+<tr><td>Card or bank details</td><td>Call your bank. In India, also call <b>1930</b>.</td></tr>
+<tr><td>A photo of your ID</td><td>Tell whoever issued it, and watch for loans or accounts you didn't open. In the US, <a href="https://www.identitytheft.gov/" target="_blank" rel="noopener">IdentityTheft.gov</a> gives you a step-by-step plan.</td></tr>
+<tr><td>A selfie</td><td>Watch for fake profiles that use it. See <a href="../find-photos-of-yourself-online/">how to find photos of yourself online</a>.</td></tr>
+<tr><td>A nude or intimate photo</td><td>Use <a href="../blackmailed-with-photos/">the blackmail guide</a> now, even if nobody has threatened you yet.</td></tr>
+</tbody></table></div>
+<h2>Then get the site shut down</h2>
+<ol><li><b>Save the full web address</b> and a few screenshots.</li><li><b>Report it to Google</b> with the <a href="https://safebrowsing.google.com/safebrowsing/report_phish/" target="_blank" rel="noopener">Safe Browsing form</a>. If Google agrees, browsers can show a red warning to everyone who visits.</li><li><b>Report it in your country.</b> UK: the <a href="https://www.ncsc.gov.uk/section/about-this-website/report-scam-website" target="_blank" rel="noopener">National Cyber Security Centre</a>, which can remove scam sites. US: <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">ReportFraud.ftc.gov</a>. India: <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>.</li><li><b>Tell the hosting company.</b> They can switch the site off. Here's <a href="../find-website-owner-contact/">how to find out who hosts a website</a>.</li></ol>
+<h2>What to send the hosting company</h2>
+{{custom:
+Report of a fraudulent website on your service
+|
+Hello,
+
+This website is collecting people's photos and personal details by deception:
+[full web address]
+
+It pretends to be [who or what it claims to be]. I uploaded [a selfie / my ID] on [date].
+
+Please investigate, and suspend the site if it breaks your rules. Screenshots are attached.
+
+Thank you,
+[Your name]
+}}
+<h2>Should I ask them to delete my photo?</h2>
+<p>If it's a real company that behaved badly, yes. <a href="{{home}}#start">Unface writes that request</a> for you. If it's a scam, no: they won't obey a letter, and your reply shows them your email address works.</p>
+<h2>How to spot the next one</h2>
+<ul><li>It asks for a selfie or ID before you know who runs it.</li><li>There's no company name, address or privacy policy.</li><li>The web address is almost, but not quite, a name you know.</li><li>It hurries you: "last chance", "account will be blocked".</li></ul>""",
+ sources=[("Google Safe Browsing: report a page","https://safebrowsing.google.com/safebrowsing/report_phish/"),("NCSC: report a suspicious website","https://www.ncsc.gov.uk/section/about-this-website/report-scam-website"),("FTC: IdentityTheft.gov","https://www.identitytheft.gov/"),("National Cyber Crime Reporting Portal, India","https://cybercrime.gov.in/")],
+ next=["fake-profile-using-my-photos","find-website-owner-contact","find-photos-of-yourself-online"])
+
 guide("find-website-owner-contact",
  title="How to find who owns a website and how to contact them", h1="How to find a website owner's contact details", row="I can't find who runs the site",
  desc="No contact page? Where to look, which email addresses to try, how to use a domain lookup when the owner is hidden, and when to write to the hosting company.",

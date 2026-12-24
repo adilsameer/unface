@@ -8,6 +8,6 @@
   const from = () => { const tag = new URLSearchParams(location.search).get("from"); if (/^[a-z0-9-]{1,20}$/.test(tag || "")) return tag; try { const u = new URL(document.referrer); return u.host === location.host ? "" : u.origin; } catch { return ""; } };
   const send = (path, event) => { if (code && !quiet) new Image().src = `https://${code}.goatcounter.com/count?p=${encodeURIComponent(path)}${event ? "&e=true" : `&r=${encodeURIComponent(from())}`}`; };
   window.count = what => send(what, true);
-  // the guide about intimate images is never counted
-  if (!location.pathname.includes("intimate")) send(location.pathname.replace(/index\.html$/, ""), false);
+  // the guides about intimate images, fake nudes, blackmail and bullying are never counted
+  if (!/intimate|fake-nudes|blackmailed|cyberbullying/.test(location.pathname)) send(location.pathname.replace(/index\.html$/, ""), false);
 }
