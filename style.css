@@ -102,6 +102,10 @@ footer { position: relative; min-height: 100svh; display: grid; align-items: end
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } html { scroll-behavior: auto } }
 @media (prefers-reduced-transparency: reduce) { .glass { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none } }
+/* Without graphics support, a still letter takes the moving one's place */
+.still { pointer-events: none } .hero .still { display: none } .tool .still { position: absolute; right: 9vw; top: 26vh; width: 24vw }
+@media (max-width: 900px) { .tool .still { display: none } .hero .still { display: block; flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: center bottom; padding: 84px 0 18px } }
+
 /* Language menu: plain links, so it works without scripts too */
 .lang, .lang[open] { position: relative; border: 0; padding: 0; margin: 0 } .lang summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 99px; font: 550 17px/1 Mona, system-ui, sans-serif; cursor: pointer; transition: background .2s; user-select: none } .lang summary::-webkit-details-marker { display: none } .lang summary::after { content: none } .lang summary svg { width: 21px; height: 21px; flex: none } .lang summary:hover, .lang[open] summary { background: #0000000f }
 .lang > div { position: absolute; inset-inline-end: 0; top: calc(100% + 14px); padding: 8px; width: max-content; max-width: calc(100vw - 28px); display: grid; grid-template-columns: repeat(3, minmax(136px, 1fr)); gap: 2px; background: #fff; border-radius: 24px; box-shadow: 0 0 0 1px #0a1a6a0f, 0 24px 60px -20px #0a1a6a73, 0 3px 10px #0a1a6a1f; transform-origin: 85% 0; animation: open .22s cubic-bezier(.2, 1.2, .4, 1) } @keyframes open { 0% { opacity: 0; transform: scale(.92) translateY(-6px) } }

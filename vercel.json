@@ -3,14 +3,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "unface-ecru.vercel.app"
         }
       ],
-      "destination": "https://www.unface.tech/:path*",
+      "destination": "https://www.unface.tech/$1",
       "permanent": true
     }
   ],

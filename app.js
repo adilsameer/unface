@@ -270,7 +270,10 @@ function place() {
 
 async function startScene() {
   try { await document.fonts.load("900 expanded 100px Mona"); scene = await createScene($("scene"), { still: calm }); } catch (e) { console.warn(e); }
-  if (!scene) { root.classList.add("no-scene"); return; }
+  if (!scene) { // no graphics support: a still picture of the letter instead
+    root.classList.add("no-scene"); const home = new URL("assets/", import.meta.url);
+    document.querySelector(".hero").prepend(el("img", { className: "still", src: home + "u.svg", alt: "" })); document.querySelector(".tool").append(el("img", { className: "still", src: home + "u-white.svg", alt: "" })); return;
+  }
   root.classList.add("scene"); drawWord(); place(); Object.assign(scene.now, scene.want, { level: -.2 });
   // the eyes watch the field you're filling in
   scene.gaze = () => { const e = document.activeElement; if (!form.contains(e) || !e.matches("input, select, textarea") || scene.now.y > innerHeight * 1.2) return null; const r = e.getBoundingClientRect(); return [r.left + Math.min(r.width / 2, 20 + (e.value?.length || 0) * 9), r.top + Math.min(r.height / 2, innerHeight)]; };
