@@ -62,4 +62,9 @@ for k,v in seen.items():
     if len(v)>1: bad.append("same "+k[:40]+str(v))
 sm=re.findall(r"<loc>(.*?)</loc>",open(S+"sitemap.xml").read()); have={SITE+p.replace("index.html","") for p in pages if p!="404.html" and not FAKE(p)}
 if set(sm)!=have: bad.append("sitemap "+str(set(sm)^have))
+hidden=set(open(S+".vercelignore").read().split()) if "S" in globals() else set(open("../.vercelignore").read().split())
+import glob
+for p in glob.glob("../**/*.html",recursive=True):
+    for x in re.findall(r'<script[^>]* src="([^":]+)"|<link rel="stylesheet" href="([^":]+)"',open(p).read()):
+        if os.path.basename(x[0] or x[1]) in hidden: bad.append(f"{p}: uses {x[0] or x[1]}, which .vercelignore keeps off the live site")
 print(len(pages),"pages,",len(ext),"outside links; problems:",bad)
