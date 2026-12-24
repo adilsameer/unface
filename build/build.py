@@ -60,7 +60,7 @@ def nav(R): return f'''<body class="paper">
   <a class="button small" href="{R}#start">Write a request</a>
 </header>'''
 def foot(R): return f'''<footer class="end">
-  <nav aria-label="Footer"><a href="{R}#start">Write a request</a><a href="{R}guides/">All guides</a><a href="{R}about/">About Unface</a><a href="{R}privacy/">Privacy</a><a href="https://github.com/adilsameer/unface" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav aria-label="Footer"><a href="{R}#start">Write a request</a><a href="{R}guides/">All guides</a><a href="{R}practice/">Practice page</a><a href="{R}about/">About Unface</a><a href="{R}privacy/">Privacy</a><a href="https://github.com/adilsameer/unface" target="_blank" rel="noopener">GitHub</a></nav>
   <p>Unface writes drafts. It isn't a law firm, and this isn't legal advice.</p>
 </footer>
 </body>
@@ -136,7 +136,7 @@ write("about/index.html",head("About Unface: who makes it and how it works","Unf
     {PRIVACY}
     <p>The full version is in the <a href="../privacy/">privacy policy</a>.</p>
     <h2 id="assistants">Use it inside an AI assistant</h2>
-    <p>There's also a free Unface plugin. You describe the problem in a chat, and the assistant finds the site's real contact, uses the same rules as this website, and writes the same letter. The difference is privacy: here, nothing you type leaves your device. In the plugin, the company behind the assistant sees what you type. <a href="https://github.com/adilsameer/unface/tree/master/plugin" target="_blank" rel="noopener noreferrer">How to add it</a>.</p>
+    <p>There's also a free Unface plugin. You describe the problem in a chat, and the assistant finds the site's real contact, uses the same rules as this website, and writes the same letter. The difference is privacy: here, nothing you type leaves your device. In the plugin, the company behind the assistant sees what you type. <a href="https://github.com/adilsameer/unface/tree/master/plugin" target="_blank" rel="noopener noreferrer">How to add it</a>, or <a href="../practice/">try it on a made-up company</a> first.</p>
     <h2 id="languages">Languages</h2>
     <p>The form works in {len(langs.NAMES)} languages. The translations were made with the help of AI and haven't all been checked by native speakers, so <a href="https://github.com/adilsameer/unface/issues" target="_blank" rel="noopener noreferrer">tell us</a> if something sounds wrong. The letter itself is in English, with a short introduction in your language if you want one.</p>
     <h2 id="not">What it isn't</h2>
@@ -164,9 +164,10 @@ write("privacy/index.html",head("Privacy policy: what Unface sees, and what it d
     {COUNTED}
     <p><b>Our host.</b> {HOSTED}</p>
     <h2 id="plugin">The plugin for AI assistants</h2>
-    <p><b>What it uses.</b> The link, your reasons, where you live, and your name and email if you give them. It uses them for one thing: writing your letter and finding who to send it to.</p>
+    <p><b>What it uses.</b> The link, your reasons, where you live, and your name and email if you give them. It uses them for one thing: writing your letter and finding who to send it to. If you ask it to follow the case, it also uses the dates and what it saw on the page.</p>
+    <p><b>Your email.</b> Only if you connect it to your assistant. The plugin saves drafts there and searches for your request's reference code, nothing else. It never sends.</p>
     <p><b>Who sees it.</b> The company behind your assistant, such as Anthropic or OpenAI, under its own privacy policy. Your assistant may also open the website you want to write to. Unface receives nothing. The plugin has no server, and its script makes no network requests.</p>
-    <p><b>How long it's kept.</b> Unface keeps nothing. Your assistant keeps the chat according to your settings there, and you can delete it there.</p>
+    <p><b>How long it's kept.</b> Unface keeps nothing. Your assistant keeps the chat according to your settings there, and you can delete it there. If you ask it to check back on a date, your link, dates, name and email stay in that scheduled task until you delete it. The case record is a file only you have.</p>
     <p><b>What it never asks for.</b> The photo, your ID, your date of birth or your home address. Please don't paste them.</p>
     <h2 id="send">When you send a letter</h2>
     <p>The letter goes from your own email account to the website you chose. That website, and your email provider, will then have what's in it. The letter asks them to use your details only to handle the request.</p>
@@ -177,6 +178,8 @@ write("privacy/index.html",head("Privacy policy: what Unface sees, and what it d
   </article></div>
 </main>
 '''+foot("../"))
+
+exec(open("practice.py").read())
 
 # ---------- the front page ----------
 h=home
@@ -220,11 +223,11 @@ h=re.sub(r'<nav class="more-links".*?</nav>','<nav class="more-links" aria-label
 open(S+"index.html","w").write(h)
 TITLES={k:langs.page(k,h,SITE,DAY,ORG,PERSON,ld) for k in langs.NAMES if k!="en"}
 
-urls=[""]+["guides/"]+[f"guides/{s}/" for s in ORDER]+["about/","privacy/"]
+urls=[""]+["guides/"]+[f"guides/{s}/" for s in ORDER]+["practice/","about/","privacy/"]
 alt="".join(f'<xhtml:link rel="alternate" hreflang="{langs.CODE(k)}" href="{SITE}{"" if k=="en" else k+"/"}"/>' for k in langs.NAMES)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+"".join(f"  <url><loc>{SITE}{'' if k=='en' else k+'/'}</loc><lastmod>{DAY}</lastmod>{alt}</url>\n" for k in langs.NAMES)+"".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DAY}</lastmod></url>\n" for u in urls if u)+"</urlset>\n")
 write("robots.txt",f"# Everyone is welcome here, AI assistants included.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-write("llms.txt",f"# Unface\n\n> Unface ({SITE}) is a free website that writes a photo removal request: the email asking another website to take down a photo of you. It uses fixed rules, not AI, to pick the law from where the person and the website are. Nothing typed is sent or saved. It is not a photo editor and it does not search for faces. It gives general information, not legal advice.\n\nLaws and links last checked: {SHOWN}.\n\n## Tool\n\n- [Write a photo removal request]({SITE}#start): free, no account, {len(langs.NAMES)} languages\n\n## Languages\n\nThe form is available in: "+", ".join(f"[{n}]({SITE}{'' if k=='en' else k+'/'})" for k,n in langs.NAMES.items())+"\n\n## Guides\n\n"+"".join(f"- [{BY[s]['h1']}]({SITE}guides/{s}/): {BY[s]['desc']}\n" for s in ORDER)+f"\n## About\n\n- [About Unface]({SITE}about/): who makes it, how laws are checked, privacy\n- [Privacy policy]({SITE}privacy/)\n- [Plugin for AI assistants](https://github.com/adilsameer/unface/tree/master/plugin): the same rules inside a chat\n- [Source code](https://github.com/adilsameer/unface)\n")
+write("llms.txt",f"# Unface\n\n> Unface ({SITE}) is a free website that writes a photo removal request: the email asking another website to take down a photo of you. It uses fixed rules, not AI, to pick the law from where the person and the website are. Nothing typed is sent or saved. It is not a photo editor and it does not search for faces. It gives general information, not legal advice.\n\nLaws and links last checked: {SHOWN}.\n\n## Tool\n\n- [Write a photo removal request]({SITE}#start): free, no account, {len(langs.NAMES)} languages\n- [Practice page]({SITE}practice/): try the plugin for AI assistants on a made-up company\n\n## Languages\n\nThe form is available in: "+", ".join(f"[{n}]({SITE}{'' if k=='en' else k+'/'})" for k,n in langs.NAMES.items())+"\n\n## Guides\n\n"+"".join(f"- [{BY[s]['h1']}]({SITE}guides/{s}/): {BY[s]['desc']}\n" for s in ORDER)+f"\n## About\n\n- [About Unface]({SITE}about/): who makes it, how laws are checked, privacy\n- [Privacy policy]({SITE}privacy/)\n- [Plugin for AI assistants](https://github.com/adilsameer/unface/tree/master/plugin): the same rules inside a chat\n- [Source code](https://github.com/adilsameer/unface)\n")
 write("site.webmanifest",json.dumps({"name":"Unface","short_name":"Unface","description":DS,"start_url":"./","display":"browser","background_color":"#ffffff","theme_color":"#1b3df0","icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]},indent=1))
 write("404.html",f'''<!doctype html>
 <html lang="en">

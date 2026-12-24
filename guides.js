@@ -8,7 +8,7 @@
     addEventListener("touchmove", e => look(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
   }
   for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
-    const box = b.closest(".letter"), text = box.querySelector("figcaption").textContent + "\n\n" + box.querySelector(".text").textContent, was = b.textContent;
+    const box = b.closest(".letter"), words = box.querySelector(".text").textContent, text = b.dataset.copy === "text" ? words : box.querySelector("figcaption").textContent + "\n\n" + words, was = b.textContent;
     try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
     catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents(box.querySelector(".text")); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected. Press copy"; }
     setTimeout(() => { b.textContent = was; }, 2400);

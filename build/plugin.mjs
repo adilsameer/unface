@@ -1,36 +1,42 @@
 process.chdir(import.meta.dirname);
 // Writes the fallback letter text for the plugin from the same rules, and copies the rules in.
-import { write, LAWS, REASONS } from "../rules.js"; import { writeFileSync, copyFileSync } from "fs";
+import { write, LAWS, REASONS } from "../rules.js"; import { writeFileSync, copyFileSync, readFileSync } from "fs";
 const P = "../plugin/skills/", R = P + "remove-my-photo/";
-copyFileSync("../rules.js", R + "scripts/rules.mjs"); for (const f of ["rules.mjs", "letter.mjs"]) copyFileSync(R + "scripts/" + f, P + "chase-a-photo-request/scripts/" + f);
+copyFileSync("../rules.js", R + "scripts/rules.mjs"); for (const f of ["rules.mjs", "letter.mjs", "case.mjs"]) copyFileSync(R + "scripts/" + f, P + "chase-a-photo-request/scripts/" + f);
 const base = { who: "me", links: ["[link to the page]"], domain: "[website]", about: "", reasons: ["noconsent"], home: "other", site: "unsure", name: "[Your name]", email: "[Your email]" };
 const w = o => write({ ...base, ...o }), only = (o, starts) => w(o).body.split("\n\n").find(p => starts.test(p));
 const date = t => t.replace(/Please reply by .*?\. If/, "Please reply by [date]. If");
 const why = r => only({ reasons: [r] }, /^Why:/).split("\n")[1];
 const parts = [["India", { home: "in" }, /^If you're an intermediary/, "7 days (36 hours is the rule for privacy complaints)"], ["EU, Iceland, Liechtenstein or Norway", { home: "eu", reasons: ["changed", "noconsent"] }, /^This is a request for erasure/, "one month"], ["United Kingdom", { home: "uk", reasons: ["changed", "noconsent"] }, /^This is a request for erasure/, "one month"], ["California", { home: "ca_us" }, /California resident/, "45 days"], ["Brazil", { home: "br" }, /^This is a request under Article 18/, "15 days (the law sets none)"], ["Canada", { home: "ca" }, /^If Canada's/, "30 days (the law sets none)"], ["Australia", { home: "au" }, /^If Australia's/, "30 days"], ["US, intimate images only", { home: "us", reasons: ["intimate"] }, /^If you're a covered platform/, "2 days"], ["Anywhere else", {}, /^I can be recognised/, "14 days"]];
-writeFileSync(R + "references/letter-text.md", `# The letter, in parts
+// The letter also goes inside SKILL.md itself: some assistants can't run the script, and don't open a second file.
+const strip = x => x.replace(/^Subject: /, ""), extra = (o, starts) => w({ home: "in", own: true, ...o }).body.split(/\n+/).find(p => starts.test(p));
+const text = `### The frame
 
-Use this only when \`scripts/letter.mjs\` can't run. It's made from the same rules. Copy the wording exactly, use only the parts that fit, and add nothing else. These lines are written for someone asking about themselves. If they're helping someone else, change "I" and "me" to match.
-
-## The frame
-
-Subject: ${w({}).subject}
+Subject: ${strip(w({}).subject)}
 
 \`\`\`text
 ${date(w({}).body).replace(why("noconsent"), "[one line for each reason, from the list below]").replace(only({}, /^I can be recognised/), "[the paragraph for where they live, from below]")}
 \`\`\`
 
-## Reasons
+If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "${extra({ listing: true }, /name and profile/).replace(/^\d+\. /, "")}"
+
+### Reasons
 
 ${Object.keys(REASONS).filter(r => !["mine"].includes(r)).map(r => `- \`${r}\`: ${why(r).slice(2)}`).join("\n")}
 
-## The law, by where they live
+### Their own privacy policy
 
-${parts.map(([n, o, s, d]) => `### ${n}\n\nReply date: ${d}.\n\n${only(o, s)}`).join("\n\n")}
+If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy:
 
-In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.
+${only({ home: "in", own: true, policy: "https://example.com/privacy" }, /^Your privacy policy covers/).split("\n")[0]}
 
-## What each law gives
+### The law, by where they live
 
-${Object.values(LAWS).map(l => `- **${l.name}.** ${l.gives} ${l.when} ${l.source}`).join("\n")}
-`);
+${parts.map(([n, o, s, d]) => `**${n}${n === "India" ? ", when the site hosts what other people post" : ""}.** Reply date: ${d}.\n\n${only(o, s)}`).join("\n\n")}
+
+For someone in India whose photo was put up by the site itself, such as an employer or a school, use "Anywhere else".
+
+In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.`;
+const file = R + "SKILL.md", [top] = readFileSync(file, "utf8").split("<!-- letter text: made by build/plugin.mjs -->");
+writeFileSync(file, top + "<!-- letter text: made by build/plugin.mjs -->\n\n" + text + "\n");
+writeFileSync(R + "references/the-laws.md", `# What each law gives\n\n${Object.values(LAWS).map(l => `- **${l.name}.** ${l.gives} ${l.when} ${l.source}`).join("\n")}\n`);

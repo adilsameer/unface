@@ -7,13 +7,16 @@ description: Write a request to get a photo of the user taken down from a websit
 
 Draft one clear email that asks a website to remove a photo, find the best address to send it to, and hand it to the user to check and send.
 
+**The letter is fixed text. Don't write your own.** It comes from the script in step 3, or word for word from the text at the end of this file. A letter you make up yourself is a mistake, even a good one: the wording was checked against each law, and yours wasn't.
+
 ## Limits that don't bend
 
 - **Only the user's own photo,** their child's, or someone who has asked them for help. If it's a photo of somebody else, stop and say so.
 - **Never identify anyone.** Don't say who is in a picture, don't match faces, and don't run a face search. The user tells you which photo it is.
 - **Never ask for the photo itself.** The link is enough. If the image is nude or sexual, tell the user not to upload it.
-- **Never send anything.** The user reads the letter and sends it from their own email. If they ask you to put it in a connected email app, save it as a draft.
-- **Never claim a law the script didn't choose.** Don't add threats, damages or invented deadlines.
+- **Never send anything.** The user reads the letter and sends it from their own email. In a connected email app, save drafts only, and only when they've said yes.
+- **Never claim a law these rules didn't choose.** Don't add threats, damages or invented deadlines.
+- **Never write "applicable privacy law"** or anything as vague. Name the law from the rules, or none. Don't cite India's Digital Personal Data Protection Act: its right to erasure isn't expected to start until May 2027.
 
 If the image is nude or sexual, read `references/urgent.md` **first**. If anyone in it was under 18, don't write a letter at all. Give the routes in that file.
 
@@ -26,11 +29,18 @@ Take what the user already said and ask for the rest in one message:
 3. Where they live. This decides the law.
 4. The name to sign with, and the email address for replies. They can leave these out and fill them in later.
 
+Ask once. If they aren't sure whether they agreed to the photo, don't ask again: leave out `noconsent` and `changed`, and use what they did tell you. Someone who has left a company can use `wrong`, with `note` for the fact itself.
+
 Don't ask for ID, a date of birth, a phone number or a home address. The letter doesn't need them.
 
 ## 2. Find who to write to
 
 Follow `references/find-the-contact.md`. If you can open web pages, read the site's privacy or contact page and use the address printed there. If you can't, say so and use the likely addresses from the script, marked as unconfirmed.
+
+Check two more things while you're there:
+
+- **Who put the photo up?** If it's the site's own page, such as a team page, an advert or a portfolio, set `own` to `true`. If a user posted it on a forum, marketplace or social site, leave it out. India's grievance rule only fits the second kind.
+- **Does their privacy policy cover requests to erase personal data?** If you read that there, put the link in `policy`. It's often the strongest point in the letter. Tell the user the exact wording if it's limited, for example to people with an account.
 
 ## 3. Write the letter with the script
 
@@ -41,9 +51,13 @@ node scripts/letter.mjs <<'JSON'
 {
   "links": ["https://example.com/team"],
   "who": "me",
-  "reasons": ["changed", "wrong"],
+  "reasons": ["wrong"],
+  "note": "I left the company in March 2026.",
   "home": "in",
   "site": "unsure",
+  "own": true,
+  "listing": true,
+  "policy": "https://example.com/privacy",
   "about": "Second row, blue shirt",
   "name": "",
   "email": "",
@@ -57,10 +71,16 @@ JSON
 | `who` | `me`, `child` (the user is the parent or guardian) or `other` (add `person`, their name). Use `minor` if the user is under 18. |
 | `reasons` | One or more: `noconsent` never agreed, `changed` agreed before but not now, `ads` used to sell something, `fake` fake, edited or impersonating, `facesearch` in a face search or AI database, `child` was a child in it, `wrong` old or misleading, `safety` puts them at risk, `mine` they took the photo, `intimate` nude or sexual |
 | `home`, `site` | `in` India, `eu` EU, Iceland, Liechtenstein or Norway, `uk`, `ca_us` California, `us` other US states, `br` Brazil, `ca` Canada, `au` Australia, `other`. `site` is where the website is based. Use `unsure` if you don't know. |
+| `links` | The pages that show the photo. For the image file's own address, use `about`, or the letter will talk about two photos. |
+| `about` | What to look for on the page, in a few words. Add the image file's address here if you know it. |
+| `note` | One short, true sentence in the user's own words that explains the reason. Optional. |
+| `own` | `true` if the website put the photo up itself |
+| `listing` | `true` if their name or profile is next to the photo and they want that gone too |
+| `policy` | Link to the site's privacy policy, only if you read there that it covers erasure requests |
 | `owns` | `true` only if the user took the photo and says they own the copyright. It adds a notice made under penalty of perjury, so ask first. |
 | `to` | Addresses you found on the site itself |
 
-Only include reasons the user gave. If you can't run code, build the letter from `references/letter-text.md` and don't add anything that isn't in it.
+Only include reasons the user gave. If you can't run the script, use the text at the end of this file, word for word.
 
 If the script says the site has its own form, send the user there first. The letter is then text to paste into it.
 
@@ -68,11 +88,133 @@ If the script says the site has its own form, send the user there first. The let
 
 Show, in this order:
 
-1. The address, and whether you found it on the site or it's a guess.
-2. The subject and the letter, in a block that's easy to copy.
+1. The address, and whether you found it on the site or it's a guess. If the photo isn't on the page any more, say that before anything else.
+2. The subject line and the letter, in a block that's easy to copy. Fill in the reply date.
 3. One or two lines on which law it uses, how long they have, and that the site is allowed to say no.
 4. This line, in the user's language: "This is a draft, not legal advice. Check every line, and ask a lawyer if a lot is at stake."
 
 Talk to the user in their own language. Keep the letter in English unless they ask for another, because the website's owner has to understand it.
 
-Offer to write the follow-up if there's no answer by the date. If the user would rather not share the details with an AI assistant, tell them https://unface.tech writes the same letter on their own device.
+5. "If they ask for ID, cover the details first: https://unface.tech has a free tool that works on your own device."
+
+## 5. Stay on it until the photo is gone
+
+The letter is only the start. In the same reply, offer these three in one or two lines, and do the ones they say yes to:
+
+1. **Save it as a draft.** If they've connected an email app that can make drafts, such as Gmail or Outlook, put the letter there with the address, subject and text filled in. Save it only. They press send.
+2. **Open a case.** Follow `chase-a-photo-request`. It keeps a dated record of the page from before anything changes, so do this before the letter goes out.
+3. **Check back.** If you can schedule a task, set one for the morning after the reply date. The script writes the text for it. Say what will be kept in the task: the link, the dates, and the name and email they gave.
+
+If the user would rather not share the details with an AI assistant, https://unface.tech also writes the letter on their own device.
+
+What each law gives, with official links: `references/the-laws.md`.
+
+## The letter, word for word
+
+Use this only when `scripts/letter.mjs` can't run. Copy the parts that fit and add nothing else. The lines are for someone asking about themselves. If they're helping someone else, change "I" and "me" to match.
+
+<!-- letter text: made by build/plugin.mjs -->
+
+### The frame
+
+Subject: Please remove a photo of me from [website]
+
+```text
+Hello,
+
+I'm the person shown in a photo on your website. Please remove it.
+
+Where it is:
+[link to the page]
+
+Why:
+[one line for each reason, from the list below]
+
+What I'm asking you to do:
+1. Remove the photo from your website, and delete the image file so its direct link stops working.
+2. Delete any copies, thumbnails and cached versions you control.
+3. Don't publish the photo again, or pass it to anyone else.
+4. Reply to this email when it's done.
+
+[the paragraph for where they live, from below]
+
+If you need to confirm who I am, tell me what you need and why. Please ask only for what's necessary.
+
+Please reply by [date]. If you think you can keep the photo online, tell me the legal reason in writing.
+
+If this isn't yours to deal with, please pass it to whoever handles privacy or legal requests.
+
+Thank you,
+[Your name]
+[Your email]
+```
+
+If you add their name and profile to the request, put this between lines 2 and 3 and renumber: "Remove my name and profile from the same page."
+
+### Reasons
+
+- `noconsent`: I never agreed to this being published.
+- `changed`: I agreed to this before. I'm withdrawing that consent now.
+- `ads`: My image is being used to promote something without my permission.
+- `fake`: The image is fake, edited, or used to impersonate me.
+- `facesearch`: My face is being stored so that people can be searched for or identified.
+- `child`: I was a child when this was taken.
+- `wrong`: It's out of date, or gives a misleading picture of me.
+- `safety`: Keeping it online puts me at risk.
+- `intimate`: It's an intimate image of me, shared without my consent.
+
+### Their own privacy policy
+
+If you read it and it covers requests to erase personal data, add this after the law paragraph, with the link to the policy:
+
+Your privacy policy covers requests to erase personal data. Please treat this email as one.
+
+### The law, by where they live
+
+**India, when the site hosts what other people post.** Reply date: 7 days (36 hours is the rule for privacy complaints).
+
+If you're an intermediary under India's Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, please treat this as a complaint to your Grievance Officer under Rule 3(2). The content invades my privacy (Rule 3(1)(b)(ii)), and this is a request to remove it. As amended in February 2026, Rule 3(2)(a)(i) asks you to acknowledge it within 24 hours and resolve it within 36 hours. For other complaints the limit is 7 days.
+
+**EU, Iceland, Liechtenstein or Norway.** Reply date: one month.
+
+This is a request for erasure under Article 17 of the General Data Protection Regulation (GDPR), to the extent it applies to you. A photo in which I can be recognised is my personal data. The request relies on:
+- Article 17(1)(b), because consent is withdrawn
+- Article 17(1)(c), because I object under Article 21(1) to it being used
+- Article 17(1)(d), because I don't believe there's a lawful basis for it
+Article 12(3) asks you to respond without undue delay, and within one month at the latest.
+
+**United Kingdom.** Reply date: one month.
+
+This is a request for erasure under Article 17 of the UK GDPR, to the extent it applies to you. A photo in which I can be recognised is my personal data. The request relies on:
+- Article 17(1)(b), because consent is withdrawn
+- Article 17(1)(c), because I object under Article 21(1) to it being used
+- Article 17(1)(d), because I don't believe there's a lawful basis for it
+Article 12(3) asks you to respond without undue delay, and within one month at the latest.
+
+**California.** Reply date: 45 days.
+
+I'm a California resident. If the California Consumer Privacy Act applies to your business, please treat this as a request to delete my personal information under Civil Code section 1798.105. The Act gives you 45 days to respond.
+
+**Brazil.** Reply date: 15 days (the law sets none).
+
+This is a request under Article 18 of Brazil's General Data Protection Law (LGPD, Law 13.709/2018), to the extent it applies to you. I ask you to delete personal data that is unnecessary, excessive or handled unlawfully (Article 18, IV). Under Article 18, paragraph 5, there is no charge for this request.
+
+**Canada.** Reply date: 30 days (the law sets none).
+
+If Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) applies to you, I don't consent to this use or disclosure of my image, and any earlier consent is withdrawn (Schedule 1, principle 4.3).
+
+**Australia.** Reply date: 30 days.
+
+If Australia's Privacy Act 1988 applies to you, a photo that identifies me is personal information. I don't agree to this use or disclosure (Australian Privacy Principle 6). Please remove it and destroy any copy you no longer need (Principle 11).
+
+**US, intimate images only.** Reply date: 2 days.
+
+If you're a covered platform under the US TAKE IT DOWN Act, this is a removal request under section 3. I am identifiable in the image at the address above. I have a good faith belief that it was published without my consent. The Act requires you to remove it, and known identical copies, within 48 hours.
+
+**Anywhere else.** Reply date: 14 days.
+
+I can be recognised in the photo, and I don't want it on your website. Please also treat this as a report under your own privacy policy and terms.
+
+For someone in India whose photo was put up by the site itself, such as an employer or a school, use "Anywhere else".
+
+In the GDPR text, keep only the grounds that match the reasons. Consent can only be withdrawn if they gave it before.

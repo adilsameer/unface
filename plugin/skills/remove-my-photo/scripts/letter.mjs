@@ -22,10 +22,11 @@ if (who === "other" && !given.person?.trim()) stop("Add `person`, the name of th
 if (given.site && given.site !== "unsure" && !Object.hasOwn(PLACES, given.site)) stop("`site` is one of: unsure, " + Object.keys(PLACES).join(", "));
 if (reasons.includes("mine") && given.owns !== true) console.log("NOTE: There's no copyright notice in this letter. Set `owns` to true only if they took the photo and are certain they own it.\n");
 
+if (given.policy && !/^https:\/\//.test(given.policy)) stop("`policy` is the full link to their privacy policy, and only if it covers requests to erase personal data.");
 const code = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", ref = given.ref ?? (second ? "" : "UF-" + [...crypto.getRandomValues(new Uint8Array(5))].map(n => code[n % code.length]).join(""));
 const a = {
   links: pages.map(p => p.url), domain: page.domain, who, person: given.person, reasons, home: given.home, site: given.site && given.site !== "unsure" ? given.site : page.place ?? "unsure",
-  about: given.about ?? "", owns: given.owns === true, attach: given.attach === true, name: given.name?.trim() || "[Your name]", email: given.email?.trim() || "[Your email]", ref,
+  about: given.about ?? "", note: given.note ?? "", own: given.own === true, listing: given.listing === true, policy: /^https:\/\//.test(given.policy ?? "") ? given.policy : "", owns: given.owns === true, attach: given.attach === true, name: given.name?.trim() || "[Your name]", email: given.email?.trim() || "[Your email]", ref,
 };
 
 const urgent = urgentFor(a);
@@ -44,7 +45,7 @@ if (second) {
 }
 
 const made = write(a), found = [given.to ?? []].flat(), guesses = addresses(page, a);
-const lines = [];
+const lines = page.practice ? ["PRACTICE: Northbridge Labs is made up, by Unface. Do everything as if it were real, then tell the user there's nothing to send: its address can't receive email. Saving a draft to try it out is fine.", ""] : [];
 if (page.platform) lines.push(`# ${page.platform.name} has its own route: use it first`, page.platform.note, page.platform.link ?? "Report it inside the app.", "Paste the letter into their form if it has room.", "");
 if (found.length) lines.push("# Send to (found on the site)", ...found.map(x => "- " + x), "");
 else if (!page.platform && guesses.length) lines.push("# Send to (likely addresses, NOT confirmed: say so)", ...guesses.slice(0, 5).map(g => `- ${g.address} (${g.why})`), "");

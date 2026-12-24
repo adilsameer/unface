@@ -1,6 +1,6 @@
 # Unface
 
-**Get your face off their website.** Tell your assistant which page has your photo. Unface finds who to write to, picks the law where you live, and drafts the removal request. You check it and send it yourself.
+**Get your face off their website, and stay on it until it's gone.** Tell your assistant which page has your photo. Unface finds who to write to and drafts the request. After you send it, Unface checks the page on the reply date, gets the next letter ready, and keeps a dated record of before and after.
 
 This is the plugin version of [unface.tech](https://unface.tech). It works in Claude and in ChatGPT.
 
@@ -15,25 +15,30 @@ This is the plugin version of [unface.tech](https://unface.tech). It works in Cl
 - "How do I get my face out of PimEyes and FaceCheck.ID?"
 - "I emailed a website about my photo a month ago and heard nothing. I'm in Germany. What now?"
 
+The [practice page](https://unface.tech/practice/) has a made-up company and seven ready messages, with what should happen for each. Nobody gets an email.
+
 ## What's inside
 
 | Skill | What it does |
 |---|---|
 | `remove-my-photo` | Finds the contact, chooses the law and writes the request |
 | `opt-out-of-face-search` | Walks you through leaving PimEyes, FaceCheck.ID, Lenso.ai and Clearview AI |
-| `chase-a-photo-request` | Writes the second letter and shows where to complain |
+| `chase-a-photo-request` | Checks if the photo is still up, picks the next step, writes the second letter or complaint, and makes the record |
 
 The letter comes from fixed rules in [`rules.mjs`](skills/remove-my-photo/scripts/rules.mjs), the same ones the website uses. It covers the GDPR and UK GDPR, India's IT Rules, California's CCPA, Brazil's LGPD, Canada's PIPEDA, Australia's Privacy Act, the US TAKE IT DOWN Act and US copyright law.
 
 ## Your information
 
-The plugin has no server. It collects nothing, sends nothing to Unface, and saves nothing. It runs one small script that makes no network requests.
+The plugin has no server. It collects nothing, sends nothing to Unface, and saves nothing. It runs two small scripts that make no network requests.
 
 **Your assistant does see what you type,** including the link, your reasons and your name if you give it. The company that runs your assistant handles that under its own privacy policy. It may also open the page you link to, to find a contact address. If you'd rather not share any of that, [unface.tech](https://unface.tech) writes the same letter entirely on your own device.
+
+If you ask it to check back, your assistant keeps the case in its own scheduled tasks. If you connect your email, Unface only saves drafts and searches for your request's reference code. The record is a file you keep; nobody else gets it.
 
 ## What it won't do
 
 - Search for a face, or tell you who is in a photo.
+- Say a photo is gone after one look. It takes two, on different days.
 - Help remove photos of someone who hasn't asked for your help.
 - Send anything without you.
 - Give legal advice. It writes a draft. No lawyer has reviewed it, so check every line.

@@ -35,8 +35,10 @@ def res(base,u):
     if t in(".",""): t="index.html"
     if os.path.isdir(S+t): t=os.path.join(t,"index.html")
     return t
+FAKE=lambda p:p.startswith("practice/") and p!="practice/index.html"   # the made-up company: never in search results
 for p,q in D.items():
-    if p!="404.html":
+    if FAKE(p) and (q.meta.get("robots")!="noindex" or "not a real company" not in q.t): bad.append(p+": must say it's made up")
+    if p!="404.html" and not FAKE(p):
         if q.h.count("h1")!=1: bad.append(f"{p}: {q.h.count('h1')} h1")
         want=SITE+p.replace("index.html","")
         if q.canon!=want: bad.append(f"{p}: canonical {q.canon}")
@@ -58,6 +60,6 @@ for p,q in D.items():
         if not u.startswith("http") and not os.path.exists(S+res(p,u)): bad.append(f"{p}: missing {u}")
 for k,v in seen.items():
     if len(v)>1: bad.append("same "+k[:40]+str(v))
-sm=re.findall(r"<loc>(.*?)</loc>",open(S+"sitemap.xml").read()); have={SITE+p.replace("index.html","") for p in pages if p!="404.html"}
+sm=re.findall(r"<loc>(.*?)</loc>",open(S+"sitemap.xml").read()); have={SITE+p.replace("index.html","") for p in pages if p!="404.html" and not FAKE(p)}
 if set(sm)!=have: bad.append("sitemap "+str(set(sm)^have))
 print(len(pages),"pages,",len(ext),"outside links; problems:",bad)

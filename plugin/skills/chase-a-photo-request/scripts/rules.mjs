@@ -56,6 +56,7 @@ export function readLink(text) {
   const parts = host.split("."), domain = hosted ? host : parts.slice(TWO_PART.test("." + host) ? -3 : -2).join(".");
   const platform = PLATFORMS.find(p => p.hosts.some(h => domain === h || host.endsWith("." + h))) || (/^(google|bing|yahoo)\./.test(domain) ? PLATFORMS.find(p => p.name === "A search engine") : null);
   const end = parts.at(-1), place = { uk: "uk", in: "in", br: "br", ca: "ca", au: "au", us: "us" }[end] || (EU.includes(end) ? "eu" : null);
+  if (domain === "unface.tech" && /^\/practice\/[a-z]/.test(url.pathname)) return { url: url.href, host, domain: "northbridge-labs.example", hosted: null, platform: null, place: null, ending: ".example", practice: true }; // our made-up company
   return { url: url.href, host, domain, hosted, platform, place, ending: "." + end };
 }
 
@@ -66,12 +67,12 @@ export function lawsFor(a) {
   const list = [];
   const eu = from("eu", "You live there") || there("eu"), uk = from("uk", "You live there") || there("uk");
   if (eu || uk) list.push({ id: "gdpr", eu, uk });
-  if (from("in", 1) || there("in")) list.push({ id: "india" });
+  if ((from("in", 1) || there("in")) && !a.own) list.push({ id: "india" }); // that rule is for sites hosting other people's posts
   if (a.home === "ca_us") list.push({ id: "ccpa" });
   if (from("br", 1) || there("br")) list.push({ id: "lgpd" });
   if (from("ca", 1) || there("ca")) list.push({ id: "pipeda" });
   if (from("au", 1) || there("au")) list.push({ id: "australia" });
-  if (has(a, "intimate") && (["us", "ca_us"].includes(a.home) || a.site === "us" || a.site === "unsure")) list.push({ id: "tida" });
+  if (has(a, "intimate") && !a.own && (["us", "ca_us"].includes(a.home) || a.site === "us" || a.site === "unsure")) list.push({ id: "tida" });
   if (has(a, "mine") && a.owns) list.push({ id: "dmca" });
   return list;
 }
@@ -157,11 +158,12 @@ export function write(a, today = new Date()) {
     mine: v("I took the photo, and I haven't given you permission to use it.", "The photo is being used without permission from the person who took it."),
     intimate: v("It's an intimate image of me, shared without my consent.", "It's an intimate image, shared without the consent of the person shown."),
   };
-  p.push("Why:\n" + Object.keys(REASONS).filter(r => a.reasons.includes(r)).map(r => "- " + why[r]).join("\n"));
+  p.push("Why:\n" + Object.keys(REASONS).filter(r => a.reasons.includes(r)).map(r => "- " + why[r]).concat(a.note ? "- " + a.note.trim() : []).join("\n"));
 
   const asks = [`Remove the ${photo} from your website, and delete the image ${many ? "files so their" : "file so its"} direct ${many ? "links stop" : "link stops"} working.`, "Delete any copies, thumbnails and cached versions you control."];
   if (has(a, "facesearch")) asks.push(`Delete any face template or other biometric data made from the ${photo}, and don't add ${v("me", "them")} again.`);
   if (on("gdpr")) asks.push(`Tell anyone you shared the ${photo} with that ${v("I've", "they've")} asked for ${it} to be erased.`);
+  if (a.listing) asks.push(`Remove ${v("my", "their")} name and profile from the same page.`);
   asks.push(`Don't publish the ${photo} again, or pass ${it} to anyone else.`, "Reply to this email when it's done.");
   p.push("What I'm asking you to do:\n" + asks.map((x, i) => `${i + 1}. ${x}`).join("\n"));
 
@@ -183,7 +185,8 @@ export function write(a, today = new Date()) {
     if (l.id === "tida") p.push(`If you're a covered platform under the US TAKE IT DOWN Act, this is a removal request under section 3. ${v("I am", "The person I'm writing for is")} identifiable in the image at the address above. I have a good faith belief that it was published without ${v("my", "their")} consent. The Act requires you to remove it, and known identical copies, within 48 hours.`);
     if (l.id === "dmca") p.push(`Copyright notice (17 U.S.C. 512(c)(3)): I took the ${photo} at the ${many ? "addresses" : "address"} above and I own the copyright. I have a good faith belief that this use is not authorised by the copyright owner, its agent or the law. The information in this notice is accurate and, under penalty of perjury, I am the copyright owner or authorised to act for the owner.`);
   }
-  if (!laws.length) p.push(`${v("I can", "The person shown can")} be recognised in the ${photo}, and ${v("I don't", "they don't")} want ${it} on your website. Please also treat this as a report under your own privacy policy and terms.`);
+  if (!laws.length) p.push(`${v("I can", "The person shown can")} be recognised in the ${photo}, and ${v("I don't", "they don't")} want ${it} on your website. ${a.policy ? "" : "Please also treat this as a report under your own privacy policy and terms."}`.trim());
+  if (a.policy) p.push(`Your privacy policy covers requests to erase personal data. Please treat this email as one.\n${a.policy}`);
 
   const proof = a.who === "child" ? " I can also show that I'm their parent or guardian." : a.who === "other" ? " I can also send proof that they've asked me to act for them." : "";
   p.push((a.attach
@@ -215,10 +218,12 @@ export const LAWS = {
 function limits(a, id) {
   const out = ["They can say no. News reporting, public interest, legal duties and court cases are common reasons."];
   if (id.includes("india")) out.push("India's newer data protection law also has a right to erasure, but it isn't expected to start until May 2027. That's why this letter uses the IT Rules.");
+  if (a.own && a.home === "in") out.push("The site put this photo up itself, so India's IT Rules don't fit: they're for sites that host what other people post. India's newer data protection law has a right to erasure, but it isn't expected to start until May 2027. Until then this is a request, not a demand.");
+  if (a.policy) out.push("The letter points to their own privacy policy. That isn't a law, but it's fair to quote it back if they refuse. Read the exact words first: some policies only promise this to people with an account.");
   if (id.includes("ccpa")) out.push("California's law covers larger businesses, and leaves out a lot of publicly available information.");
   if (a.home === "us" && !id.some(x => ["gdpr", "india", "lgpd", "pipeda", "australia", "tida", "dmca"].includes(x))) out.push("Most US states don't give you a general right to have a photo removed, so this letter asks rather than demands.");
   if (id.includes("australia")) out.push("Many small Australian businesses aren't covered by the Privacy Act.");
   if (id.includes("dmca")) out.push("The copyright notice is made under penalty of perjury. Take it out if you're not certain you own the photo. A selfie is usually yours; a photo someone else took of you usually isn't.");
-  if (!id.length && a.home !== "us") out.push("We don't have specific rules for your country yet, so this is a clear, polite request. A local lawyer can tell you which law helps you.");
+  if (!id.length && a.home !== "us" && a.home !== "in") out.push("We don't have specific rules for your country yet, so this is a clear, polite request. A local lawyer can tell you which law helps you.");
   return out;
 }

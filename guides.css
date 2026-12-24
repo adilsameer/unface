@@ -18,3 +18,4 @@
 @media print { .nav, .toc, .next, .end, .answer .face, .letter button { display: none !important } }
 
 .read .apart { margin-top: 2.4em; color: var(--soft); font-size: 15px } .read ol { padding-left: 1.3em } .read ol li { margin: .5em 0 } .read .queries { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px } .read .queries li { margin: 0; padding: 8px 16px; border-radius: 99px; background: #f1f2f6 }
+.letter.prompt { background: #000; color: #fff } .letter.prompt .text { font-size: 19px; line-height: 1.5; overflow-wrap: anywhere } .letter.prompt .button { background: #fff; color: #000 } .read code { overflow-wrap: anywhere; font-size: .92em } .whole { white-space: nowrap }

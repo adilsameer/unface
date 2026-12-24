@@ -1,49 +1,105 @@
 ---
 name: chase-a-photo-request
-description: Follow up on a photo removal request that got no answer or was refused. Use when someone says a website ignored their email about a photo, the deadline passed, the site said no, or asks where to complain about a photo that's still online.
+description: Follow a photo removal request until the photo is gone. Checks whether the photo is still on the page, says what to do next, writes the second letter or a complaint, and keeps a dated before-and-after record. Use when someone wants their photo request followed up or checked, says a website ignored or refused them, the deadline passed, they need proof or evidence, a scheduled check on a request like UF-7K2MP is due, or asks where to complain about a photo that's still online.
 ---
 
-# When they don't answer, or say no
+# Stay on it until the photo is gone
 
-## 1. Check first
+You look at the page, write down what you saw, and let the script pick the next step. Don't pick it yourself.
 
-Ask for the page link, the date they sent the first email, where they live, and what the site said, if anything. If you can open the page, check whether it still loads. Don't describe or identify people in it.
+## Limits
 
-If the photo is gone but still shows on Google, it only needs a refresh: https://support.google.com/websearch/answer/6349986
+- **Never send anything.** Letters are drafts. The user sends them.
+- **Never say "gone" from one look.** A page can be down for an hour. The script wants two looks on different days.
+- **If you couldn't read the page, say so.** An error, a sign-in wall or a blank page is `unclear`, never `gone`.
+- **Look only for the photo the user pointed to.** Don't identify anyone, don't match faces, and don't run a face search.
+- **In email, search only for the reference code** (like `UF-7K2MP`), and read nothing else.
+- **Don't save the page to a public web archive.** That puts a second copy of the photo online.
+- **Intimate images:** no pictures in the case, ever. If anyone in it was under 18, don't keep a case. Read `references/urgent.md` in the `remove-my-photo` skill.
 
-## 2. No answer, and the date has passed
+## 1. Look
 
-Write the second letter with the script in this skill's folder. Use the same answers as the first letter, and add the date it was sent:
+Open the page, and the image file's own address if you know it. The file often stays up after the page changes.
 
-```bash
-node scripts/letter.mjs --second <<'JSON'
-{ "links": ["https://example.com/team"], "who": "me", "reasons": ["changed"], "home": "eu", "sent": "2026-11-20", "name": "", "email": "" }
-JSON
+If you can take a screenshot, save one of just the part with their photo, so other people aren't in it. If you can't, carry on without it. Suggest they take their own too, and keep it: a screenshot from their own device is easier for them to vouch for later.
+
+## 2. Write it down
+
+Keep one file, `case.json`. Start it before the first letter goes out, so there's a "before".
+
+```json
+{
+  "letter": { "links": ["https://example.com/team"], "who": "me", "reasons": ["wrong"], "home": "in", "own": true, "name": "", "email": "", "ref": "UF-7K2MP" },
+  "image": "https://example.com/img/me.webp",
+  "sent": "2026-12-24",
+  "second": "",
+  "reply": "none",
+  "reply_date": "",
+  "reply_said": "",
+  "checks": [
+    { "at": "2026-12-24T07:00:00Z", "page": "there", "file": "there", "picture": "before.png", "by": "the assistant" }
+  ]
+}
 ```
 
-`reasons`, `home`, `who` and `site` take the same codes as in the `remove-my-photo` skill. The script lists them if one is wrong. Add `ref` if the first letter had a reference like `UF-XXXXX`.
+- `letter`: the same answers as the first letter, with its reference code. If they wrote the first letter without Unface, make up a code in the same form.
+- `page` and `file`: `there`, `gone` or `unclear`. Leave out `file` if there's no separate address.
+- `reply`: `none`, `agreed`, `refused` or `asked` (they want proof of identity). Put their reason in `reply_said`, in their words.
+- `sent` and `second`: the days the user really sent them. Ask; don't assume.
 
-It should go as a reply to the first email, so both are together. If the deadline hasn't passed yet, the script says so. Tell the user to wait.
+Never delete an old check. Add a new one.
 
-## 3. They refused
+## 3. Get the next step
+
+```bash
+node scripts/case.mjs next case.json
+```
+
+It prints one step, the text to send if there is one, and a check to schedule. If you can schedule tasks, offer it and copy the whole text, because the check starts with no memory of this chat. If you can't, tell them the date.
+
+If the script can't run, use this:
+
+| What you see | Next step |
+|---|---|
+| Couldn't read the page | Nothing is known. The user looks themselves, or try tomorrow. |
+| Off the page, but the image file still opens | A short reply: thank them, give the file's address, ask them to delete it too |
+| Off the page and the file, first time | Look again on another day |
+| The same, on a second day | Done. If Google still shows it: https://support.google.com/websearch/answer/6349986 |
+| Still there, reply date not passed | Wait |
+| Still there, date passed, one letter sent | Second letter, as a reply to the first, with 8 more days |
+| They asked for proof | Only what's needed. Cover the rest of the ID first with the free tool on https://unface.tech |
+| They refused, or both dates passed | Complain (below) |
+
+## 4. If they refused
 
 Read the reason they gave. News reporting, public interest, legal duties and court cases are real grounds, and the site may be right. Say so if it is.
 
 If the reason is missing or doesn't fit, draft a short reply that asks for the legal ground in writing, and answers only the point they made. Don't invent case law.
 
-## 4. Where to complain
+## 5. Complain
+
+The script writes the complaint and says where it goes. The user files it.
 
 | Where they live | Where to go | Good to know |
 |---|---|---|
 | EU, Iceland, Liechtenstein, Norway | https://www.edpb.europa.eu/about-edpb/about-edpb/members_en | Pick their own country. It's free. |
 | UK | https://ico.org.uk/make-a-complaint/ | Complain to the website first. It has 30 days to acknowledge. |
-| India | https://gac.gov.in/ | Appeal within 30 days of the grievance officer's answer. |
+| India, sites that host what others post | https://gac.gov.in/ | Appeal within 30 days of the grievance officer's answer. |
+| India, the site's own page | A lawyer's notice | We don't know of an official body for this yet. |
 | California | https://cppa.ca.gov/ | |
 | Brazil | https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd | |
 | Canada | https://www.priv.gc.ca/en/report-a-concern/ | |
 | Australia | https://www.oaic.gov.au/privacy/privacy-complaints | Give the site 30 days first. |
 | US, intimate images | https://takeitdown.ftc.gov/ | After 48 hours with no action. |
 
-Offer a short summary for the complaint: what happened, when, the links, and copies of both emails. The user files it themselves.
+## 6. Give them the record
+
+```bash
+node scripts/case.mjs record case.json photo-record.html
+```
+
+One page to keep, print or attach: before and after, every date, both letters, and a SHA-256 fingerprint of each saved picture. Make it when the case ends, before a complaint, or whenever they ask. If they bring the page back later, the case is stored inside it, in the block with the id `unface-case`.
+
+Call it a dated record. It isn't certified proof, and it doesn't replace a lawyer. In India, a court wants a certificate under section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, which includes the file's hash. The record has that code ready.
 
 End with: "This is general information, not legal advice." If a lot is at stake, suggest a lawyer or a legal aid service.

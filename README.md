@@ -30,6 +30,8 @@ There's a free plugin with the same rules. You describe the problem in a chat, a
 - **Claude Code:** `/plugin install unface --marketplace adilsameer/unface`
 - **Claude app:** open Plugins, choose Add, then Add marketplace, and enter `adilsameer/unface`
 
+Not sure yet? [Try it on a made-up company](https://unface.tech/practice/).
+
 The company behind your assistant sees what you type there. On the website, nobody does. [More about the plugin](plugin/README.md).
 
 ## Private by design
