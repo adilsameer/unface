@@ -92,6 +92,9 @@ E-postanda bir kez daha kontrol et, sonra gönder.
 Kopyala
 Kopyalandı. E-postaya veya formlarına yapıştır.
 Kopyala'ya bas: mektup seçili.
+{name} ile devam et
+Bu fotoğraf kaldırma talebini takip etmeme yardım et. Fotoğraf hâlâ sayfada mı kontrol et; süreler ve sonraki mektup için https://www.unface.tech/guides/website-ignored-removal-request/ adresini kullan. Gönderdiğim metin aşağıda.
+Kopyalandı. Şimdi sohbete yapıştır.
 Bu bir taslaktır, hukuki tavsiye değildir.
 Her satırı kontrol et. Konu çok önemliyse göndermeden önce bir avukata danış.
 {site} için resmî yolu kullan
@@ -103,6 +106,8 @@ Konu
 Mesaj
 Kendi dilimde kısa bir giriş ekle. Mektubun geri kalanı İngilizce, böylece her site sahibi işleme alabilir.
 E-posta uygulaman boş açılırsa Kopyala'yı kullan.
+Fotoğraf kalkana kadar takip edilsin mi?
+Yanıt tarihi geçince sohbete dön. Claude veya ChatGPT sayfayı yeniden kontrol edip sonraki mektupta yardımcı olabilir. Mektubunu biz kopyalarız, sen yapıştırırsın; yani asistanın arkasındaki şirket onu görür.
 Gerçek adresi bul
 Doğrulanmış bir adres tahminden iyidir.
 Bu sitenin gizlilik iletişimini ara

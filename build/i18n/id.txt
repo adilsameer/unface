@@ -92,6 +92,9 @@ Periksa sekali lagi di emailmu, lalu kirim.
 Salin
 Tersalin. Tempel di email atau formulir mereka.
 Tekan salin: surat sudah dipilih.
+Lanjutkan di {name}
+Bantu aku menindaklanjuti permintaan penghapusan foto ini. Periksa apakah fotonya masih ada di halaman itu, dan gunakan https://www.unface.tech/guides/website-ignored-removal-request/ untuk batas waktu dan surat berikutnya. Ini yang sudah kukirim.
+Tersalin. Sekarang tempel di obrolan.
 Ini draf, bukan nasihat hukum.
 Periksa setiap baris. Jika taruhannya besar, tanyakan pengacara sebelum mengirim.
 Gunakan jalur resmi {site}
@@ -103,6 +106,8 @@ Subjek
 Pesan
 Tambahkan pengantar singkat dalam bahasa saya. Sisanya dalam bahasa Inggris agar pemilik situs mana pun bisa menanganinya.
 Jika aplikasi email terbuka kosong, gunakan Salin.
+Mau dikejar sampai fotonya hilang?
+Kembali ke obrolan setelah tanggal balasan. Claude atau ChatGPT bisa memeriksa halamannya lagi dan membantu surat berikutnya. Kami menyalin suratmu dan kamu menempelnya, jadi perusahaan di balik asisten itu bisa melihatnya.
 Temukan alamat sebenarnya
 Alamat yang pasti lebih baik daripada tebakan.
 Cari kontak privasi situs ini

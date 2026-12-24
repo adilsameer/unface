@@ -92,6 +92,9 @@ Relisez-la une dernière fois dans votre messagerie, puis envoyez-la.
 Copier
 Copiée. Collez-la dans un e-mail ou dans leur formulaire.
 Appuyez sur copier : la lettre est sélectionnée.
+Continuer dans {name}
+Aide-moi à suivre cette demande de retrait d'une photo. Vérifie si la photo est encore sur la page et sers-toi de https://www.unface.tech/guides/website-ignored-removal-request/ pour les délais et la lettre suivante. Voici ce que j'ai envoyé.
+Copiée. Collez-la maintenant dans la discussion.
 Ceci est un brouillon, pas un conseil juridique.
 Vérifiez chaque ligne. Si l'enjeu est important, consultez un avocat avant l'envoi.
 Utilisez la voie officielle de {site}
@@ -103,6 +106,8 @@ Objet
 Message
 Ajouter une courte introduction dans ma langue. Le reste de la lettre est en anglais, pour que le propriétaire de n'importe quel site puisse la traiter.
 Si votre messagerie s'ouvre vide, utilisez Copier.
+Envie de relancer jusqu'au retrait de la photo ?
+Revenez dans la discussion après la date de réponse : Claude ou ChatGPT peut revérifier la page et vous aider pour la lettre suivante. Nous copions votre lettre et vous la collez, donc l'entreprise derrière l'assistant la voit.
 Trouver la bonne adresse
 Une adresse confirmée vaut mieux qu'une supposition.
 Chercher le contact vie privée de ce site

@@ -92,6 +92,9 @@ Confira mais uma vez no seu e-mail e envie.
 Copiar
 Copiada. Cole em um e-mail ou no formulário deles.
 Toque em copiar: a carta está selecionada.
+Continuar no {name}
+Me ajude a acompanhar este pedido de remoção de uma foto. Veja se a foto ainda está na página e use https://www.unface.tech/guides/website-ignored-removal-request/ para os prazos e a próxima carta. Isto é o que eu enviei.
+Copiada. Agora cole no chat.
 Isto é um rascunho, não é orientação jurídica.
 Confira cada linha. Se houver muito em jogo, consulte um advogado antes de enviar.
 Use o caminho oficial de {site}
@@ -103,6 +106,8 @@ Assunto
 Mensagem
 Incluir uma breve introdução no meu idioma. O resto da carta fica em inglês, para que o dono de qualquer site possa atendê-la.
 Se o app de e-mail abrir vazio, use Copiar.
+Quer insistir até a foto sair do ar?
+Volte ao chat depois da data de resposta: o Claude ou o ChatGPT pode conferir a página de novo e ajudar com a próxima carta. Nós copiamos sua carta e você cola, então a empresa do assistente vê o conteúdo.
 Encontre o endereço certo
 Um endereço confirmado vale mais que um palpite.
 Buscar o contato de privacidade deste site

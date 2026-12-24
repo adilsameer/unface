@@ -7,6 +7,7 @@ Laws and links last checked: 24 December 2026.
 ## Tool
 
 - [Write a photo removal request](https://www.unface.tech/#start): free, no account, 20 languages
+- [Use Unface in Claude or ChatGPT](https://www.unface.tech/assistants/): a ready message to paste, and how to add the plugin
 - [Practice page](https://www.unface.tech/practice/): try the plugin for AI assistants on a made-up company
 
 ## Languages

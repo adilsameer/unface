@@ -92,6 +92,9 @@ Check it once more in your email, then send it.
 Copy
 Copied. Paste it into an email or their form.
 Press copy: the letter is selected.
+Continue in {name}
+Help me follow up this photo removal request. Check if the photo is still on the page, and use https://www.unface.tech/guides/website-ignored-removal-request/ for the time limits and the next letter. Here is what I sent.
+Copied. Now paste it into the chat.
 This is a draft, not legal advice.
 Check every line. If a lot is at stake, ask a lawyer before you send it.
 Use the official route for {site}
@@ -103,6 +106,8 @@ Subject
 Message
 Add a short introduction in my language. The rest of the letter is in English, so any website's owner can deal with it.
 If your email app opens empty, use Copy instead.
+Want it chased until the photo is gone?
+Go back to the chat after the reply date, and Claude or ChatGPT can check the page again and help with the next letter. We copy your letter and you paste it in, so the company behind the assistant sees it.
 Find the real address
 A confirmed address beats a guess.
 Search this site for its privacy contact

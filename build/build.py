@@ -60,7 +60,7 @@ def nav(R): return f'''<body class="paper">
   <a class="button small" href="{R}#start">Write a request</a>
 </header>'''
 def foot(R): return f'''<footer class="end">
-  <nav aria-label="Footer"><a href="{R}#start">Write a request</a><a href="{R}guides/">All guides</a><a href="{R}practice/">Practice page</a><a href="{R}about/">About Unface</a><a href="{R}privacy/">Privacy</a><a href="https://github.com/adilsameer/unface" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav aria-label="Footer"><a href="{R}#start">Write a request</a><a href="{R}guides/">All guides</a><a href="{R}assistants/">Claude and ChatGPT</a><a href="{R}practice/">Practice page</a><a href="{R}about/">About Unface</a><a href="{R}privacy/">Privacy</a><a href="https://github.com/adilsameer/unface" target="_blank" rel="noopener">GitHub</a></nav>
   <p>Unface writes drafts. It isn't a law firm, and this isn't legal advice.</p>
 </footer>
 </body>
@@ -141,7 +141,7 @@ write("about/index.html",head("About Unface: who makes it and how it works","Unf
     {PRIVACY}
     <p>The full version is in the <a href="../privacy/">privacy policy</a>.</p>
     <h2 id="assistants">Use it inside an AI assistant</h2>
-    <p>There's also a free Unface plugin. You describe the problem in a chat, and the assistant finds the site's real contact, uses the same rules as this website, and writes the same letter. The difference is privacy: here, nothing you type leaves your device. In the plugin, the company behind the assistant sees what you type. <a href="https://github.com/adilsameer/unface/tree/master/plugin" target="_blank" rel="noopener noreferrer">How to add it</a>, or <a href="../practice/">try it on a made-up company</a> first.</p>
+    <p>There's also a free Unface plugin. You describe the problem in a chat, and the assistant finds the site's real contact, uses the same rules as this website, and writes the same letter. The difference is privacy: here, nothing you type leaves your device. In a chat, the company behind the assistant sees what you type. <a href="../assistants/">How to use it in Claude or ChatGPT</a>, or <a href="../practice/">try it on a made-up company</a> first.</p>
     <h2 id="languages">Languages</h2>
     <p>The form works in {len(langs.NAMES)} languages. The translations were made with the help of AI and haven't all been checked by native speakers, so <a href="https://github.com/adilsameer/unface/issues" target="_blank" rel="noopener noreferrer">tell us</a> if something sounds wrong. The letter itself is in English, with a short introduction in your language if you want one.</p>
     <h2 id="not">What it isn't</h2>
@@ -164,6 +164,7 @@ write("privacy/index.html",head("Privacy policy: what Unface sees, and what it d
   <article class="read">
     <h2 id="website">The website</h2>
     <p><b>What you type.</b> Your link, reasons, name, email and letter stay in the page. {'We never send them anywhere.' if CODE else 'The page is technically blocked from sending them anywhere.'} Close the tab and they're gone.</p>
+    <p><b>If you continue in Claude or ChatGPT.</b> The button copies your letter to your clipboard and opens their site. Your letter isn't in the link. They only get it if you paste it there.</p>
     <p><b>Your ID.</b> The tool that covers an ID works on your device. The picture is never uploaded.</p>
     <p><b>Your language.</b> If you pick a language, your browser remembers it on your device. You can clear it with your browser's site data.</p>
     {COUNTED}
@@ -186,6 +187,7 @@ write("privacy/index.html",head("Privacy policy: what Unface sees, and what it d
 '''+foot("../"))
 
 exec(open("practice.py").read())
+exec(open("assistants.py").read())
 
 # ---------- the front page ----------
 h=home
@@ -226,15 +228,15 @@ h=re.sub(r'<link rel="alternate" hreflang=[^>]*>\n','',h); h=re.sub(r'\s*<detail
 h=re.sub(r'<link rel="canonical" href="[^"]*">\n',f'<link rel="canonical" href="{SITE}">\n'+langs.alternates(SITE),h); h=re.sub(r'(<meta property="og:url" content=")[^"]*"',lambda m:m[1]+SITE+'"',h); h=re.sub(r'(<meta property="og:image" content=")[^"]*"',lambda m:m[1]+SITE+'assets/share.jpg"',h)
 h=h.replace('<link rel="stylesheet" href="style.css">','<link rel="stylesheet" href="style.css">\n<script src="first.js"></script>',1).replace('<script type="module" src="app.js"></script>','<script type="module" src="app.js"></script>\n<script type="module" src="lang.js"></script>',1)
 h=re.sub(r'(<nav aria-label="Main">.*?</nav>)',lambda m:m[1]+"\n  "+langs.menu("en"),h,count=1,flags=re.S)
-h=re.sub(r'<nav class="more-links".*?</nav>','<nav class="more-links" aria-label="More"><a href="guides/">All guides</a><a href="guides/photo-removal-request-letter/">Letter templates</a><a href="about/">About Unface</a><a href="privacy/">Privacy</a></nav>',h,flags=re.S)
+h=re.sub(r'<nav class="more-links".*?</nav>','<nav class="more-links" aria-label="More"><a href="guides/">All guides</a><a href="guides/photo-removal-request-letter/">Letter templates</a><a href="assistants/">Use it in Claude or ChatGPT</a><a href="about/">About Unface</a><a href="privacy/">Privacy</a></nav>',h,flags=re.S)
 open(S+"index.html","w").write(h)
 TITLES={k:langs.page(k,h,SITE,DAY,ORG,PERSON,ld) for k in langs.NAMES if k!="en"}
 
-urls=[""]+["guides/"]+[f"guides/{s}/" for s in ORDER]+["practice/","about/","privacy/"]
+urls=[""]+["guides/"]+[f"guides/{s}/" for s in ORDER]+["assistants/","practice/","about/","privacy/"]
 alt="".join(f'<xhtml:link rel="alternate" hreflang="{langs.CODE(k)}" href="{SITE}{"" if k=="en" else k+"/"}"/>' for k in langs.NAMES)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+"".join(f"  <url><loc>{SITE}{'' if k=='en' else k+'/'}</loc><lastmod>{DAY}</lastmod>{alt}</url>\n" for k in langs.NAMES)+"".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DAY}</lastmod></url>\n" for u in urls if u)+"</urlset>\n")
 write("robots.txt",f"# Everyone is welcome here, AI assistants included.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-write("llms.txt",f"# Unface\n\n> Unface ({SITE}) is a free website that writes a photo removal request: the email asking another website to take down a photo of you. It uses fixed rules, not AI, to pick the law from where the person and the website are. Nothing typed is sent or saved. It is not a photo editor and it does not search for faces. It also has free guides for people dealing with fake or AI nudes, sextortion, fake profiles, cyberbullying and scam websites, each with official reporting links by country. It gives general information, not legal advice.\n\nLaws and links last checked: {SHOWN}.\n\n## Tool\n\n- [Write a photo removal request]({SITE}#start): free, no account, {len(langs.NAMES)} languages\n- [Practice page]({SITE}practice/): try the plugin for AI assistants on a made-up company\n\n## Languages\n\nThe form is available in: "+", ".join(f"[{n}]({SITE}{'' if k=='en' else k+'/'})" for k,n in langs.NAMES.items())+"\n\n## Guides\n\n"+"".join(f"- [{BY[s]['h1']}]({SITE}guides/{s}/): {BY[s]['desc']}\n" for s in ORDER)+f"\n## About\n\n- [About Unface]({SITE}about/): who makes it, how laws are checked, privacy\n- [Privacy policy]({SITE}privacy/)\n- [Plugin for AI assistants](https://github.com/adilsameer/unface/tree/master/plugin): the same rules inside a chat\n- [Source code](https://github.com/adilsameer/unface)\n")
+write("llms.txt",f"# Unface\n\n> Unface ({SITE}) is a free website that writes a photo removal request: the email asking another website to take down a photo of you. It uses fixed rules, not AI, to pick the law from where the person and the website are. Nothing typed is sent or saved. It is not a photo editor and it does not search for faces. It also has free guides for people dealing with fake or AI nudes, sextortion, fake profiles, cyberbullying and scam websites, each with official reporting links by country. It gives general information, not legal advice.\n\nLaws and links last checked: {SHOWN}.\n\n## Tool\n\n- [Write a photo removal request]({SITE}#start): free, no account, {len(langs.NAMES)} languages\n- [Use Unface in Claude or ChatGPT]({SITE}assistants/): a ready message to paste, and how to add the plugin\n- [Practice page]({SITE}practice/): try the plugin for AI assistants on a made-up company\n\n## Languages\n\nThe form is available in: "+", ".join(f"[{n}]({SITE}{'' if k=='en' else k+'/'})" for k,n in langs.NAMES.items())+"\n\n## Guides\n\n"+"".join(f"- [{BY[s]['h1']}]({SITE}guides/{s}/): {BY[s]['desc']}\n" for s in ORDER)+f"\n## About\n\n- [About Unface]({SITE}about/): who makes it, how laws are checked, privacy\n- [Privacy policy]({SITE}privacy/)\n- [Plugin for AI assistants](https://github.com/adilsameer/unface/tree/master/plugin): the same rules inside a chat\n- [Source code](https://github.com/adilsameer/unface)\n")
 write("site.webmanifest",json.dumps({"name":"Unface","short_name":"Unface","description":DS,"start_url":"./","display":"browser","background_color":"#ffffff","theme_color":"#1b3df0","icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}]},indent=1))
 write("404.html",f'''<!doctype html>
 <html lang="en">
@@ -258,6 +260,6 @@ write("404.html",f'''<!doctype html>
 </body>
 </html>
 ''')
-json.dump([[s,BY[s]["h1"],bool(BY[s].get("urgent"))] for s in ORDER],open("cards.json","w"))
+json.dump([[s,BY[s]["h1"],bool(BY[s].get("urgent"))] for s in ORDER]+[["assistants","Get your photo taken down with Claude or ChatGPT",False]],open("cards.json","w"))
 json.dump({k:langs.words(k)["Get your face off their website"] for k in TITLES},open("lang_cards.json","w"),ensure_ascii=False)
 print(len(urls)+len(TITLES),"pages")

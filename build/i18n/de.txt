@@ -92,6 +92,9 @@ Prüfe es noch einmal in deiner E-Mail und sende es dann.
 Kopieren
 Kopiert. Füge es in eine E-Mail oder ihr Formular ein.
 Drücke Kopieren: Das Schreiben ist markiert.
+Weiter in {name}
+Hilf mir, bei diesem Antrag auf Entfernung eines Fotos dranzubleiben. Prüfe, ob das Foto noch auf der Seite ist, und nutze https://www.unface.tech/guides/website-ignored-removal-request/ für die Fristen und das nächste Schreiben. Das habe ich gesendet.
+Kopiert. Füge es jetzt in den Chat ein.
 Das ist ein Entwurf, keine Rechtsberatung.
 Prüfe jede Zeile. Wenn viel auf dem Spiel steht, frag vor dem Senden einen Anwalt.
 Nutze den offiziellen Weg von {site}
@@ -103,6 +106,8 @@ Betreff
 Nachricht
 Kurze Einleitung in meiner Sprache hinzufügen. Der Rest ist auf Englisch, damit ihn jeder Website-Inhaber bearbeiten kann.
 Falls deine E-Mail-App leer aufgeht, nutze Kopieren.
+Dranbleiben, bis das Foto weg ist?
+Geh nach der Antwortfrist zurück in den Chat. Claude oder ChatGPT kann die Seite dann noch einmal prüfen und beim nächsten Schreiben helfen. Wir kopieren dein Schreiben, du fügst es ein. Die Firma hinter dem Assistenten sieht es also.
 Die richtige Adresse finden
 Eine bestätigte Adresse ist besser als eine geratene.
 Datenschutzkontakt dieser Website suchen

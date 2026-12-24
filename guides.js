@@ -13,4 +13,10 @@
     catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents(box.querySelector(".text")); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected. Press copy"; }
     setTimeout(() => { b.textContent = was; }, 2400);
   });
+  // "Open in Claude" and "Open in ChatGPT": the link holds our ready message, and it's copied too in case the chat opens empty
+  for (const a of document.querySelectorAll("[data-ask]")) a.addEventListener("click", () => {
+    const box = document.createElement("textarea"); box.value = document.querySelector(`#${a.dataset.ask} .text`).textContent; box.className = "aside"; document.body.append(box); box.select();
+    const done = document.execCommand("copy"); box.remove(); a.focus();
+    a.closest(".opens").nextElementSibling.textContent = done ? "Message copied. If the chat opens empty, paste it." : "If the chat opens empty, copy the message from this page and paste it.";
+  });
 }

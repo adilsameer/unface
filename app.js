@@ -149,6 +149,13 @@ function showLetter() {
     try { await navigator.clipboard.writeText(text); celebrate(t("Copied. Paste it into an email or their form.")); } catch { body.focus(); body.select(); toast(t("Press copy: the letter is selected.")); }
   } });
 
+  // Claude and ChatGPT get nothing from us. The letter is only copied, and you decide whether to paste it there.
+  const chase = (name, href) => Object.assign(out(t("Continue in {name}", { name }), href), { className: "button light small", onclick: e => {
+    const box = el("textarea", { className: "aside", value: `${t("Help me follow up this photo removal request. Check if the photo is still on the page, and use https://www.unface.tech/guides/website-ignored-removal-request/ for the time limits and the next letter. Here is what I sent.")}\n\nTo: ${to().join(", ")}\nSubject: ${subject.value}\n\n${body.value}` });
+    e.target.after(box); box.select(); const done = document.execCommand("copy"); box.remove(); if (done) { e.target.focus({ preventScroll: true }); toast(t("Copied. Now paste it into the chat.")); } else { e.preventDefault(); body.focus(); body.select(); toast(t("Press copy: the letter is selected.")); }
+  } });
+  const adult = !urgentFor(a) && !["minor", "child"].includes(a.who) && !reasons().includes("child"); // never for letters about children or intimate images
+
   const attach = el("input", { type: "checkbox", id: "attach", checked: letter.attach, onchange: () => {
     letter.attach = attach.checked; const fresh = write({ ...a, attach: attach.checked }).body, before = write({ ...a, attach: !attach.checked }).body;
     const line = (all, other) => all.split("\n\n").find(x => !other.split("\n\n").includes(x)); body.value = edited ? body.value.replace(line(before, fresh), line(fresh, before)) : hello() + fresh; fit(); links();
@@ -166,6 +173,7 @@ function showLetter() {
     english ? null : el("label", { className: "check" }, greet, el("span", { textContent: t("Add a short introduction in my language. The rest of the letter is in English, so any website's owner can deal with it.") })),
     el("div", { className: "sends" }, s.platform ? null : mailApp, s.platform ? null : gmail, s.platform ? null : outlook, copy),
     s.platform ? null : el("p", { className: "note", textContent: t("If your email app opens empty, use Copy instead.") }),
+    s.platform || !adult ? null : el("div", { className: "chase" }, el("h3", { textContent: t("Want it chased until the photo is gone?") }), el("p", { textContent: t("Go back to the chat after the reply date, and Claude or ChatGPT can check the page again and help with the next letter. We copy your letter and you paste it in, so the company behind the assistant sees it.") }), el("div", { className: "row" }, chase("Claude", "https://claude.ai/new"), chase("ChatGPT", "https://chatgpt.com/"))),
     el("div", { className: "more" },
       s.platform ? null : details("Find the real address", el("p", { textContent: t("A confirmed address beats a guess.") }), el("ul", {}, el("li", {}, out(t("Search this site for its privacy contact"), search)), el("li", {}, out(t("Look up who registered the domain"), `https://lookup.icann.org/en/lookup?name=${encodeURIComponent(s.domain)}`)), made.laws.some(l => l.id === "dmca") ? el("li", {}, out(t(LAWS.dmca.next[0]), LAWS.dmca.next[1])) : null)),
       details("Why these laws", made.laws.length ? el("ul", {}, ...made.laws.map(l => el("li", {}, out(l.name, l.source), ". " + t(l.gives)))) : el("p", { textContent: t("No specific law fits what you told us, so the letter doesn't claim one.") }), el("ul", {}, ...made.limits.map(x => el("li", { textContent: t(x) })))),

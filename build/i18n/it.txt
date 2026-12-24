@@ -92,6 +92,9 @@ Ricontrollala nella tua email, poi inviala.
 Copia
 Copiata. Incollala in un'email o nel loro modulo.
 Premi copia: la lettera è selezionata.
+Continua in {name}
+Aiutami a seguire questa richiesta di rimozione di una foto. Controlla se la foto è ancora sulla pagina e usa https://www.unface.tech/guides/website-ignored-removal-request/ per le scadenze e la prossima lettera. Ecco cosa ho inviato.
+Copiata. Ora incollala nella chat.
 Questa è una bozza, non una consulenza legale.
 Controlla ogni riga. Se la posta in gioco è alta, chiedi a un avvocato prima di inviarla.
 Usa il percorso ufficiale di {site}
@@ -103,6 +106,8 @@ Oggetto
 Messaggio
 Aggiungi una breve introduzione nella mia lingua. Il resto della lettera è in inglese, così il proprietario di qualsiasi sito può gestirla.
 Se l'app di posta si apre vuota, usa Copia.
+Vuoi insistere finché la foto non sparisce?
+Torna nella chat dopo la data di risposta: Claude o ChatGPT può ricontrollare la pagina e aiutarti con la prossima lettera. Noi copiamo la tua lettera e tu la incolli, quindi l'azienda dell'assistente la vede.
 Trova l'indirizzo giusto
 Un indirizzo confermato è meglio di un'ipotesi.
 Cerca il contatto privacy di questo sito

@@ -21,3 +21,5 @@
 .letter.prompt { background: #000; color: #fff } .letter.prompt .text { font-size: 19px; line-height: 1.5; overflow-wrap: anywhere } .letter.prompt .button { background: #fff; color: #000 } .read code { overflow-wrap: anywhere; font-size: .92em } .whole { white-space: nowrap }
 
 .group { margin-top: 64px } .group h2 { margin: 0 0 22px } .group .rows { border-top: 3px solid #000 } .group:last-child { margin-bottom: 110px }
+
+.opens { gap: 12px } .answer .asked, .read .asked { font-size: 16px; margin: 14px 0 0; min-height: 1.4em } .answer .asked { font-size: 17px }

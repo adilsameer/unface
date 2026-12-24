@@ -92,6 +92,9 @@ Revísala una vez más en tu correo y envíala.
 Copiar
 Copiada. Pégala en un correo o en su formulario.
 Pulsa copiar: la carta está seleccionada.
+Seguir en {name}
+Ayúdame a seguir esta solicitud para retirar una foto. Comprueba si la foto sigue en la página y usa https://www.unface.tech/guides/website-ignored-removal-request/ para los plazos y la siguiente carta. Esto es lo que envié.
+Copiada. Ahora pégala en el chat.
 Esto es un borrador, no asesoramiento legal.
 Revisa cada línea. Si hay mucho en juego, consulta a un abogado antes de enviarla.
 Usa la vía oficial de {site}
@@ -103,6 +106,8 @@ Asunto
 Mensaje
 Añadir una breve introducción en mi idioma. El resto de la carta va en inglés, para que pueda atenderla el dueño de cualquier web.
 Si tu app de correo se abre vacía, usa Copiar.
+¿Quieres insistir hasta que la foto desaparezca?
+Vuelve al chat cuando pase la fecha de respuesta: Claude o ChatGPT puede revisar la página otra vez y ayudarte con la siguiente carta. Nosotros copiamos tu carta y tú la pegas, así que la empresa del asistente la ve.
 Encuentra la dirección real
 Una dirección confirmada vale más que una suposición.
 Buscar el contacto de privacidad de este sitio

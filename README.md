@@ -25,7 +25,9 @@ There are also [guides for real situations](https://unface.tech/guides/): an old
 
 ## Use it inside an AI assistant
 
-There's a free plugin with the same rules. You describe the problem in a chat, and it finds the site's real contact and writes the same letter.
+**Nothing to install:** [open it in Claude or ChatGPT](https://www.unface.tech/assistants/) with a ready message.
+
+There's also a free plugin with the same rules. You describe the problem in a chat, and it finds the site's real contact and writes the same letter.
 
 - **Claude Code:** `/plugin install unface --marketplace adilsameer/unface`
 - **Claude app:** open Plugins, choose Add, then Add marketplace, and enter `adilsameer/unface`
